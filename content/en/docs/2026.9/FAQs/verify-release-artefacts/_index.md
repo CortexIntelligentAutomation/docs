@@ -46,7 +46,45 @@ For supply chain verification the artefacts received can be checked against thos
     OVERALL: PASS (...)
     ```
 
-    `OVERALL: Partial PASS` means that every artefact checked is genuine, but there are warnings: some artefacts in the release were not found in the folder, or the folder contains files that are not in the release. The warnings list these files.
+    For example, checking the 2026.9 release on a server with internet access shows:
+
+    ```text
+    CORTEX Release Artefact Hash Check
+    Date            : 2026-11-26 14:57:52 +00:00
+    Computer        : SERVER01
+    Hash Source     : https://raw.githubusercontent.com/CortexIntelligentAutomation/docs/main/content/static/release-artefact-hashes/2026.9/SHA256.txt
+    Artefact Folder : C:\Install\2026.9
+    Key Fingerprint : 15B0B3127F4D45D76CEC9E3022777EB9086735685BB592631FF86356F0D5D89F
+    Signature       : VALID
+
+    Artefact                                                         Result
+    --------                                                         ------
+    Cortex Innovation 2026.9 - AI Model Server Install Scripts.zip   PASS
+    Cortex Innovation 2026.9 - AI Model Server.zip                   PASS
+    Cortex Innovation 2026.9 - AI Model.zip                          PASS
+    Cortex Innovation 2026.9 - Align Repo With DB.zip                PASS
+    Cortex Innovation 2026.9 - App Server Install Scripts.zip        PASS
+    Cortex Innovation 2026.9 - App Services.zip                      PASS
+    Cortex Innovation 2026.9 - Block Packages.zip                    PASS
+    Cortex Innovation 2026.9 - Database Aligner.zip                  PASS
+    Cortex Innovation 2026.9 - Encryption Key Generator.zip          PASS
+    Cortex Innovation 2026.9 - Encryptor.zip                         PASS
+    Cortex Innovation 2026.9 - Flows Migrator.zip                    PASS
+    Cortex Innovation 2026.9 - Flows Upgrader.zip                    PASS
+    Cortex Innovation 2026.9 - Gateway.zip                           PASS
+    Cortex Innovation 2026.9 - Licence Fingerprint Generator.zip     PASS
+    Cortex Innovation 2026.9 - Portal Application Server Scripts.zip PASS
+    Cortex Innovation 2026.9 - Portal package.zip                    PASS
+    Cortex Innovation 2026.9 - Portal SDK.zip                        PASS
+    Cortex Innovation 2026.9 - Portal Studio packages.zip            PASS
+    Cortex Innovation 2026.9 - Web App Server Install Scripts.zip    PASS
+
+    OVERALL: PASS (19 of 19 artefacts checked, all hashes match and are verified CORTEX Release Artefacts published by WeAreCORTEX)
+    ```
+
+    {{% alert title="Note" %}}
+`OVERALL: Partial PASS` means that every artefact checked is genuine, but there are warnings: some artefacts in the release were not found in the folder, or the folder contains files that are not in the release. The warnings list these files.
+    {{% /alert %}}
 
 ## Patches and Hotfixes
 
