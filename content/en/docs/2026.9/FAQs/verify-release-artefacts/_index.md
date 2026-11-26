@@ -13,14 +13,10 @@ For supply chain verification the artefacts received can be checked against thos
 
 1. Download the {{< filedownload src="/release-artefact-hashes/Cortex.Innovation.VerifyReleaseArtefactHashes.ps1" name="Release Artefact Hash Check script" >}} and copy it to the server containing the artefacts.
 1. Open a Windows PowerShell (x64) window.
-1. Navigate PowerShell to the folder containing the script, and check that the script is genuine by running the following command and ensuring that the hash shown matches the one below:
+1. Navigate PowerShell to the folder containing the script, and check that the script is genuine by running the following command and ensuring that it shows `True`:
 
     ```powershell
-    Get-FileHash -Path .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -Algorithm SHA256
-    ```
-
-    ```text
-    7C8FEEDF211CC322485E88DEDFE5BF0910E90940B1F3DE23D5195CAD5C1DE682
+    (Get-FileHash -Path .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -Algorithm SHA256).Hash -eq "7C8FEEDF211CC322485E88DEDFE5BF0910E90940B1F3DE23D5195CAD5C1DE682"
     ```
 
 1. Ensure that the script has not been blocked by the operating system by running the following command:
