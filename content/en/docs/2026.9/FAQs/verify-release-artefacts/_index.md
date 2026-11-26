@@ -50,4 +50,9 @@ For supply chain verification the artefacts received can be checked against thos
 
 ## Patches and Hotfixes
 
-Hotfixes and patches are checked in the same way, using the release name given in their release notes, for example `-Release 2025.3.26111-HotFix.26461`.
+Patches and hotfixes are checked in the same way as a release:
+
+* If the server has internet access, use the release name given in their release notes, for example `-Release 2025.3.26111-HotFix.26461`.
+* If the server does not have internet access, request the `SHA256.txt` file for the patch or hotfix by raising a case in the [{{% ctx %}} Service Portal][CORTEX Service Portal], and use it with `-HashFile`.
+
+[CORTEX Service Portal]: {{< url path="Cortex.ServicePortal.MainDoc" >}}
