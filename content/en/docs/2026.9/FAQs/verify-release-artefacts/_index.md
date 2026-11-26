@@ -38,15 +38,7 @@ For supply chain verification the artefacts received can be checked against thos
         .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -HashFile "C:\Install\{{< version >}}\SHA256.txt"
         ```
 
-1. Check that the output shows the following lines, which confirm that the hashes were signed by WeAreCORTEX and that every artefact matches. The output can be kept as evidence that the artefacts have been checked.
-
-    ```text
-    Key Fingerprint : 15B0B3127F4D45D76CEC9E3022777EB9086735685BB592631FF86356F0D5D89F
-    Signature       : VALID
-    OVERALL: PASS (...)
-    ```
-
-    For example, checking the 2026.9 release on a server with internet access shows:
+1. Check that the output shows `Key Fingerprint : 15B0B3127F4D45D76CEC9E3022777EB9086735685BB592631FF86356F0D5D89F`, `Signature : VALID` and `OVERALL: PASS`, which confirm that the hashes were signed by WeAreCORTEX and that every artefact matches. The output can be kept as evidence that the artefacts have been checked. For example, checking the 2026.9 release on a server with internet access shows:
 
     ```text
     CORTEX Release Artefact Hash Check
