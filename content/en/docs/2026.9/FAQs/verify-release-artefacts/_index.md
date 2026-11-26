@@ -32,7 +32,7 @@ For supply chain verification the artefacts received can be checked against thos
         .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -Release "{{< version >}}" -ArtefactFolder "C:\Install\{{< version >}}"
         ```
 
-    * If the server does not have internet access, use the `SHA256.txt` file supplied with the artefacts:
+    * If the server does not have internet access, request the `SHA256.txt` file for the release by raising a case in the [{{% ctx %}} Service Portal][CORTEX Service Portal], copy it to the folder containing the artefacts, and run:
 
         ```powershell
         .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -HashFile "C:\Install\{{< version >}}\SHA256.txt"
