@@ -178,7 +178,7 @@ Metadata about the email's attachments. Populated when attachment details were r
 
 [Get Emails Using Microsoft 365][] returns emails in a dictionary keyed by this identifier, and the key is the same value as [Id][Id Property]. The [delete][Delete Email Using Microsoft 365], [move][Move Email Using Microsoft 365], [update][Update Email Using Microsoft 365] and [download][Download Attachment Using Microsoft 365] blocks take this identifier to act on the email.
 
-Third-party software that requires an Outlook id may not be compatible with these blocks. The id that other software may uses and this immutable id are different values for the same email, so one cannot be passed where the other is required. For further information, see [Obtain immutable identifiers for Outlook resources][].
+Third-party software that requires an Outlook id may not be compatible with these blocks. The id that other software may use and this immutable id can be different values for the same email, so one cannot be passed where the other is required. For further information, see [Obtain immutable identifiers for Outlook resources][].
 
 ### Create an OutlookEmail
 

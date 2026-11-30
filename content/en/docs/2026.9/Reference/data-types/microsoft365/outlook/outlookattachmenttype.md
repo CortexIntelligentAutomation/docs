@@ -38,7 +38,7 @@ The `OutlookAttachmentType` data type is the kind of an attachment on an Outlook
 |-|-|
 | **Name:**    | File |
 | **Value:**   | [Int32][] with value `0` |
-| **Notes:**   | A file whose content is stored in the email, such as a PDF or an image. This kind can be downloaded. |
+| **Notes:**   | A file whose content is stored in the email, such as a PDF, an image or a Word document. This kind can be downloaded with [Download Attachment Using Microsoft 365][] or [Download Attachments Using Microsoft 365][], and is saved under its own file name, such as `invoice.pdf`. |
 
 ### Item
 
@@ -46,7 +46,7 @@ The `OutlookAttachmentType` data type is the kind of an attachment on an Outlook
 |-|-|
 | **Name:**    | Item |
 | **Value:**   | [Int32][] with value `1` |
-| **Notes:**   | An Outlook item stored in the email, such as an attached email, event or contact. This kind can be downloaded. |
+| **Notes:**   | An Outlook item stored in the email, such as an attached email, calendar event or contact. This kind can be downloaded with [Download Attachment Using Microsoft 365][] or [Download Attachments Using Microsoft 365][]. It is saved as an `.ics` file for an event, a `.vcf` file for a contact, or an `.eml` file for an email or any other kind of item. The file name is the item's title as Microsoft 365 reports it, such as the subject of an attached email or the name of an attached contact. |
 
 ### Reference
 
@@ -54,7 +54,7 @@ The `OutlookAttachmentType` data type is the kind of an attachment on an Outlook
 |-|-|
 | **Name:**    | Reference |
 | **Value:**   | [Int32][] with value `2` |
-| **Notes:**   | A link to a file held somewhere else, such as OneDrive or SharePoint. The content is not stored in the email, so it cannot be downloaded. |
+| **Notes:**   | A link to a file held somewhere else, such as a OneDrive or SharePoint file shared as a link. The content is not stored in the email, so it cannot be downloaded. |
 
 ### Unknown
 

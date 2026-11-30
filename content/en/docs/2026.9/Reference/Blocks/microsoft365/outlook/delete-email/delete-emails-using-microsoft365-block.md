@@ -18,19 +18,65 @@ Each id is the immutable [Id][] returned by [Get Emails Using Microsoft 365][]. 
 
 ## Examples
 
-### Permanently delete the emails returned by Get Emails
+### Move several emails to Deleted Items
+
+This example moves the three emails `AAMkAGEmail1`, `AAMkAGEmail2` and `AAMkAGEmail3` in the mailbox of the user in the credentials to Deleted Items, where they can still be recovered in Outlook.
+
+The OAuth mechanism in this example uses certificate credentials. Therefore, for this example to work correctly:
+
+- [Credentials][Credentials Property] provided must be a [Microsoft365OAuthCertificateCredentials][]
+- [Certificate Path][] must be a path pointing to a certificate accessible from the server executing the flow
+
+For more information on:
+
+- What each of the properties in the [Microsoft365OAuthCertificateCredentials][] needs to be, see [Microsoft365OAuthCertificateCredentials][]
+- How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
 #### Properties
 
 | Property | Value | Notes |
 |--------------------|---------------------------|------------------------------------------|
-| [Message Ids][MessageIds Property] | `($)Emails.Keys` | The keys of the dictionary returned by [Get Emails Using Microsoft 365][]. |
-| [Deletion Type][DeletionType Property] | `EmailDeletionType.Permanent` | The emails can no longer be recovered in Outlook. |
-| [Credentials][Credentials Property] | `($)Credentials` | |
+| [Message Ids][MessageIds Property] | `($)MessageIds`, with value `["AAMkAGEmail1", "AAMkAGEmail2", "AAMkAGEmail3"]` | `($)MessageIds` is a variable of type [IEnumerable][]&lt;[String][]&gt;<br><br>The [Ids][Id] of [OutlookEmail][] values returned by [Get Emails Using Microsoft 365][], such as the keys of its `($)Emails` output (i.e. `($)Emails.Keys`). |
+| [Deletion Type][DeletionType Property] | `($)DeletionType`, with value `EmailDeletionType.MoveToDeletedItems` | `($)DeletionType` is a variable of type [EmailDeletionType][] |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 
 #### Result
 
-Each email is permanently deleted. An email that is already permanently deleted is left as it is. If any id fails, [OperationFailedException][] lists that failure in [Id Exceptions][] and the emails that succeeded stay deleted.
+Each email is moved to the Deleted Items folder, where it can still be recovered in Outlook. If a specified email doesn't exist or is already in the Deleted Items folder then no action is taken and the block continues to the next email. If any id fails, [OperationFailedException][] lists that failure in [Id Exceptions][] once every id has been attempted, and the emails that succeeded stay in Deleted Items.
+
+***
+
+### Permanently delete several emails
+
+This example permanently deletes the three emails `AAMkAGEmail1`, `AAMkAGEmail2` and `AAMkAGEmail3` in the mailbox of the user in the credentials, so they can no longer be recovered in Outlook.
+
+The OAuth mechanism in this example uses certificate credentials. Therefore, for this example to work correctly:
+
+- [Credentials][Credentials Property] provided must be a [Microsoft365OAuthCertificateCredentials][]
+- [Certificate Path][] must be a path pointing to a certificate accessible from the server executing the flow
+
+For more information on:
+
+- What each of the properties in the [Microsoft365OAuthCertificateCredentials][] needs to be, see [Microsoft365OAuthCertificateCredentials][]
+- How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
+
+#### Properties
+
+| Property | Value | Notes |
+|--------------------|---------------------------|------------------------------------------|
+| [Message Ids][MessageIds Property] | `($)MessageIds`, with value `["AAMkAGEmail1", "AAMkAGEmail2", "AAMkAGEmail3"]` | `($)MessageIds` is a variable of type [IEnumerable][]&lt;[String][]&gt;<br><br>The [Ids][Id] of [OutlookEmail][] values returned by [Get Emails Using Microsoft 365][], such as the keys of its `($)Emails` output (i.e. `($)Emails.Keys`). |
+| [Deletion Type][DeletionType Property] | `($)DeletionType`, with value `EmailDeletionType.Permanent` | `($)DeletionType` is a variable of type [EmailDeletionType][] |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+
+#### Result
+
+Each email is permanently deleted, wherever it is in the mailbox, including Deleted Items, and can no longer be recovered in Outlook. If a specified email doesn't exist then no action is taken and the block continues to the next email. If any id fails, [OperationFailedException][] lists that failure in [Id Exceptions][] once every id has been attempted, and the emails that succeeded stay deleted.
+
+For an example that uses client credentials, see the [Delete Email Using Microsoft 365 examples][Delete Email Using Microsoft 365 Examples].
 
 ***
 
@@ -38,7 +84,7 @@ Each email is permanently deleted. An email that is already permanently deleted 
 
 ### Message Ids
 
-The identifiers of the emails to delete. A duplicate is only processed at its first occurrence. A `null` or `""` entry is recorded as a failure and is not sent to Microsoft 365.
+The list of immutable [Ids][Id] of emails to delete, returned by [Get Emails Using Microsoft 365][]. See [Immutable identifier][]. A duplicate is only processed at its first occurrence, and any later occurrences are skipped. If the first occurrence fails, the block throws an [OperationFailedException][] once every id has been attempted. See [Exceptions][Exceptions Section]. A `null` or `""` entry is recorded as a failure and is not sent to Microsoft 365.
 
 | | |
 |----------|----------|
@@ -74,13 +120,24 @@ The mailbox holding the emails. An empty or `null` value uses the mailbox of the
 
 ### Credentials
 
-The credentials used to authenticate with Microsoft 365. Either [Microsoft365OAuthCredentials][] or [Microsoft365OAuthCertificateCredentials][].
+The [Credentials][Credentials Property] object that includes all of the information required to connect to an [SMTP][] server hosted by [Outlook][]. There are two data types that can be used, which depends on the desired OAuth mechanism:
 
-The block retrieves an access token when one does not exist or has expired, and reuses a valid token already held by the credentials object. Store the credentials in a [Variable][] when several Microsoft 365 blocks should share a token. A [Literal][] is evaluated again for every block, so each block requests its own token.
+- [Microsoft365OAuthCredentials][]: Using client credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCredentials][] needs to be, see [Microsoft365OAuthCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using client credentials][]
+- [Microsoft365OAuthCertificateCredentials][]: Using certificate credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCertificateCredentials][], see [Microsoft365OAuthCertificateCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
-For how to set up the application registration, see [Setting up an Outlook account for OAuth authentication using client credentials][] or [Setting up an Outlook account for OAuth authentication using certificate credentials][].
+Note that the Send Email Using Microsoft 365 block automatically handles retrieval of access tokens using the following rules:
 
-| | |
+- If an access token does not exist, a new access token will be retrieved and used when the block runs.
+- If an access token already exists but is expired, a new access token will be retrieved and used when the block runs.
+- If an access token already exists and is valid, it will be used when the block runs.
+
+It is recommended to use a [Variable][] for [Credentials][Credentials Property] when it will be used across multiple Send Email Using Microsoft 365 blocks, as using a variable will allow for reuse of the same access token. Using a [Literal][] to set the [Credentials][Credentials Property] will cause the access token to only be used once and a new acccess token will be requested for every Send Email Using Microsoft 365 block.
+
+|||
 |----------|----------|
 | Data Type | [Microsoft365Credentials][] |
 | Property Type | [Input][] |
@@ -113,8 +170,8 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 
 | Name | Description |
 |--------------------------------------|-------------|
-| [ArgumentException][] | Thrown when [Deletion Type][DeletionType Property] is not one of the [EmailDeletionType][] values. |
-| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value. |
+| [ArgumentException][] | Thrown when [Deletion Type][DeletionType Property] is not one of the [EmailDeletionType][] values (e.g. `(EmailDeletionType)99`). |
+| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value (e.g. `(ProxyType)99`). |
 | [CryptographicException][] | Thrown when an incorrect [Certificate Path][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | | Thrown when an incorrect [Certificate Password][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | [HttpRequestException][] | Thrown when [Proxy][Proxy Property] is set and the proxy host or port is unreachable, or nothing is listening on the port. |
@@ -137,6 +194,19 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 | | Thrown when a message id in [Message Ids][MessageIds Property] is `null`. See [Indexes Of Null Or Empty Ids][]. |
 | | Thrown when a message id in [Message Ids][MessageIds Property] is empty (i.e. `""`). See [Indexes Of Null Or Empty Ids][]. |
 | | Thrown when a message id in [Message Ids][MessageIds Property] is duplicated and deleting it failed. See [Indexes Of Duplicate Ids][]. |
+| [PropertyEmptyException][] | Thrown when [Message Ids][MessageIds Property] is empty (i.e. `[]`). |
+| | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyNullException][] | Thrown when [Message Ids][MessageIds Property] is `null`. |
 | | Thrown when [Credentials][Credentials Property] is `null`. |
 | | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is `null`. |
@@ -152,19 +222,6 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 | | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is `null`. |
-| [PropertyEmptyException][] | Thrown when [Message Ids][MessageIds Property] is empty (i.e. `[]`). |
-| | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyValueOutOfRangeException][] | Thrown when [Proxy][Proxy Property] is set and its [port][Port] is below `1` or above `65535`. For more information, see [Property Is Invalid][]. |
 
 ## Remarks
@@ -178,6 +235,7 @@ None
 [Mailbox Property]: {{< ref "#mailbox" >}}
 [Credentials Property]: {{< ref "#credentials" >}}
 [Proxy Property]: {{< ref "#proxy" >}}
+[Exceptions Section]: {{< ref "#exceptions" >}}
 
 [Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}
 [Advanced]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.AdvancedProperties.MainDoc" >}}
@@ -185,12 +243,18 @@ None
 [Literal]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.LiteralEditor.MainDoc" >}}
 [Setting up an Outlook account for OAuth authentication using client credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpClientCredentialsOutlook" >}}
 [Setting up an Outlook account for OAuth authentication using certificate credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpCertificateCredentialsOutlook" >}}
+[SMTP]: {{< url path="Cortex.Reference.Glossary.P-T.SMTP" >}}
+[Outlook]: {{< url path="Cortex.Reference.Glossary.K-O.Outlook" >}}
 [Expression]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.ExpressionEditor.MainDoc" >}}
+[Delete Email Using Microsoft 365 Examples]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail.DeleteEmailUsingMicrosoft365.Examples" >}}
+[EncryptedText]: {{< url path="Cortex.Reference.DataTypes.Text.EncryptedText.MainDoc" >}}
 
 [String]: {{< url path="Cortex.Reference.DataTypes.Text.String.MainDoc" >}}
 [IEnumerable]: {{< url path="Cortex.Reference.DataTypes.Collections.IEnumerable_TItem.MainDoc" >}}
 [EmailDeletionType]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailDeletionType.MainDoc" >}}
 [Id]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.Id" >}}
+[OutlookEmail]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.MainDoc" >}}
+[Immutable identifier]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.ImmutableIdentifier" >}}
 [Microsoft365Credentials]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Authentication.OAuth.Microsoft365Credentials.MainDoc" >}}
 [ProxySessionDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.MainDoc" >}}
 [ProxyServerDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.ServerDetails" >}}

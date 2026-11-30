@@ -84,7 +84,7 @@ The size of the attachment in bytes.
 
 ### Attachment Type
 
-The kind of the attachment: a file, an Outlook item such as an attached email, or a link to a file held elsewhere.
+The kind of the attachment: a file, an Outlook item such as an attached email, or a link to a file held elsewhere. For more information, see [Attachment types][].
 
 | | |
 |--------------------|---------------------------|
@@ -178,6 +178,7 @@ None
 [File]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.File" >}}
 [Item]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Item" >}}
 [Reference]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Reference" >}}
+[Attachment types]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.MainDoc" >}}
 [OutlookEmail]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.MainDoc" >}}
 
 [Advanced]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.AdvancedProperties.MainDoc" >}}

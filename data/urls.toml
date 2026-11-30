@@ -1679,23 +1679,31 @@
                     [Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail]
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail.DeleteEmailUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/delete-email/delete-email-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/delete-email/delete-email-using-microsoft365-block/#examples"
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail.DeleteEmailsUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/delete-email/delete-emails-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/delete-email/delete-emails-using-microsoft365-block/#examples"
                     [Cortex.Reference.Blocks.Microsoft365.Outlook.MoveEmail]
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.MoveEmail.MoveEmailUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/move-email/move-email-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/move-email/move-email-using-microsoft365-block/#examples"
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.MoveEmail.MoveEmailsUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/move-email/move-emails-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/move-email/move-emails-using-microsoft365-block/#examples"
                     [Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail]
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail.UpdateEmailUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/update-email/update-email-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/update-email/update-email-using-microsoft365-block/#examples"
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail.UpdateEmailsUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/update-email/update-emails-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/update-email/update-emails-using-microsoft365-block/#examples"
                     [Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment]
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/download-attachment/download-attachment-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/download-attachment/download-attachment-using-microsoft365-block/#examples"
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentsUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/download-attachment/download-attachments-using-microsoft365-block"
+                            Examples = "/docs/reference/blocks/microsoft365/outlook/download-attachment/download-attachments-using-microsoft365-block/#examples"
                             FilePaths = "/docs/reference/blocks/microsoft365/outlook/download-attachment/download-attachments-using-microsoft365-block/#file-paths"
             [Cortex.Reference.Blocks.Objects]
                 [Cortex.Reference.Blocks.Objects.CopyObject]
@@ -2508,6 +2516,7 @@
                     [Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail]
                         MainDoc = "/docs/reference/data-types/microsoft365/outlook/outlookemail"
                         Id = "/docs/reference/data-types/microsoft365/outlook/outlookemail/#id"
+                        ImmutableIdentifier = "/docs/reference/data-types/microsoft365/outlook/outlookemail/#immutable-identifier"
                         Body = "/docs/reference/data-types/microsoft365/outlook/outlookemail/#body"
                         BodyFormat = "/docs/reference/data-types/microsoft365/outlook/outlookemail/#body-format"
                         HasAttachments = "/docs/reference/data-types/microsoft365/outlook/outlookemail/#has-attachments"
@@ -3274,7 +3283,7 @@
                     [MSDocs.DotNet.Api.Microsoft.Graph.Models]
                         [MSDocs.DotNet.Api.Microsoft.Graph.Models.ODataErrors]
                             [MSDocs.DotNet.Api.Microsoft.Graph.Models.ODataErrors.ODataError]
-                                MainDoc = "https://learn.microsoft.com/en-us/dotnet/api/microsoft.graph.models.odataerrors.odataerror"
+                                MainDoc = "https://github.com/microsoftgraph/msgraph-sdk-dotnet/blob/main/docs/errors.md"
             [MSDocs.DotNet.Api.System]
                 ArgumentException = "https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception"
                 ArgumentNullException = "https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception"

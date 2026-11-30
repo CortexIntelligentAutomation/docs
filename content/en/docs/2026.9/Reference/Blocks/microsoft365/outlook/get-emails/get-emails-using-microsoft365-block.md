@@ -20,27 +20,36 @@ The block reads the mailbox through Microsoft Graph. This block only supports au
 
 ## Examples
 
-### Get unread emails whose subject contains "invoice"
+### Get unread supplier invoices with a PDF attached
 
-This example reads up to 10 unread emails from `Inbox`, newest first, whose subject contains the literal text `invoice`. Each email includes its body as plain text.
+This example reads up to 10 unread emails in `Inbox` that were received during September 2026, oldest first. An email is only returned when it was sent to an `accounts` address by a `contoso.com` address, its subject contains `invoice`, its body contains `amount due`, and it has an attachment whose name ends with `.pdf`. Each email includes its body as plain text and the details of its attachments.
 
 #### Properties
 
 | Property | Value | Notes |
 |--------------------|---------------------------|------------------------------------------|
-| [Mail Folder][MailFolder Property] | `($)MailFolder` with value `"Inbox"` | A well-known folder name. An empty folder uses `Inbox`. |
-| [Search][Search Property] | `($)Search` with value `new EmailSearchSettings(to: null, from: null, cc: null, bcc: null, subject: new TextToFindAdvanced(null, "invoice", null, SearchOptions.LiteralText), body: null, attachmentName: null, comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]. |
-| [Read State][ReadState Property] | `($)ReadState` with value `EmailReadState.Unread` | |
-| [Max Results][MaxResults Property] | `($)MaxResults` with value `10` | |
-| [Sort Order][SortOrder Property] | `($)SortOrder` with value `EmailSortOrder.NewestFirst` | |
-| [Include Body][IncludeBody Property] | `($)IncludeBody` with value `true` | |
-| [Body Format][BodyFormat Property] | `($)BodyFormat` with value `OutlookBodyFormat.Text` | |
-| [Credentials][Credentials Property] | `($)Credentials` | A [Microsoft365OAuthCredentials][] or [Microsoft365OAuthCertificateCredentials][] variable. Reuse the same variable across blocks so the access token can be reused. |
-| [Emails][Emails Property] | `($)Emails`, with no value | Set to the matching emails, keyed by immutable id. |
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Inbox"` | `($)MailFolder` is a variable of type [String][]<br><br>`Inbox` is a well-known folder name. |
+| [Search][Search Property] | `($)Search`, with value:<br><br>To: starts with `"accounts"`<br>From: ends with `"@contoso.com"`<br>Cc: `null`<br>Bcc: `null`<br>Subject: contains `"invoice"`<br>Body: contains `"amount due"`<br>Attachment Name: ends with `".pdf"`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>Each part that is set uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: new TextToFindAdvanced(startsWith: "accounts", contains: null, endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: new TextToFindAdvanced(startsWith: null, contains: null, endsWith: "@contoso.com", searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: new TextToFindAdvanced(startsWith: null, contains: "invoice", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: new TextToFindAdvanced(startsWith: null, contains: "amount due", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: new TextToFindAdvanced(startsWith: null, contains: null, endsWith: ".pdf", searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when every part that is set matches, ignoring case. For To and From, either the address or the display name can match. For Attachment Name, at least one attachment must match.<br><br>Cc and Bcc are `null`, so they are not searched. |
+| [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.Unread` | `($)ReadState` is a variable of type [EmailReadState][] |
+| [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-09-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Received Before][ReceivedBefore Property] | `($)ReceivedBefore`, with value of [DateTimeOffset][] that has a text representation of `2026-09-30T23:59:59+00:00` | `($)ReceivedBefore` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Max Results][MaxResults Property] | `($)MaxResults`, with value `10` | `($)MaxResults` is a variable of type [Nullable][]&lt;[Int32][]&gt; |
+| [Page Bookmark][PageBookmark Property] | `($)NextPageBookmark`, with value `null` | `($)NextPageBookmark` is a variable of type [String][]<br><br>As `($)NextPageBookmark` is `null`, the first page of matching emails is returned. |
+| [Next Page Bookmark][NextPageBookmark Property] | `($)NextPageBookmark`, with no value | `($)NextPageBookmark` is a variable that will only be set to a [String][] value when more emails match than [Max Results][MaxResults Property] (`10`). Otherwise it is set to `null`. |
+| [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.OldestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
+| [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `true` | `($)IncludeBody` is a variable of type [Boolean][] |
+| [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.Text` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][] |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `true` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][] |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [Emails][Emails Property] | `($)Emails`, with no value | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value |
 
 #### Result
 
-`($)Emails` contains 10 or fewer [OutlookEmail][] values. When 10 or fewer emails match, [Next Page Bookmark][NextPageBookmark Property] is `null`. When more emails match, pass that bookmark back in as [Page Bookmark][PageBookmark Property] on a later run, with the same mailbox, mail folder, search, read state and sort order, to read the next page.
+`($)Emails` is set to 10 or fewer matching emails, oldest first, keyed by their immutable [Id][]. Each [OutlookEmail][] has its [Body][] as plain text and its [Attachments][] set to the details of its attachments, which can be used to download them with [Download Attachment Using Microsoft 365][].
+
+When 10 or fewer emails match, `($)NextPageBookmark` is set to `null`. When more emails match, `($)NextPageBookmark` is set to a bookmark. Running the block again with the same mailbox, mail folder, search, read state and sort order reads the next page.
 
 ***
 
@@ -56,7 +65,7 @@ The folder can be:
 
 - A well-known folder name: `archive`, `clutter`, `conflicts`, `conversationhistory`, `deleteditems`, `drafts`, `inbox`, `junkemail`, `localfailures`, `msgfolderroot`, `outbox`, `recoverableitemsdeletions`, `scheduled`, `searchfolders`, `sentitems`, `serverfailures`, `syncissues`. These names are case-insensitive.
 - A display name, or a `/` separated path of display names, such as `Projects/Invoices`. Each segment is the display name of a folder under the previous one.
-- A folder id. A segment is used as an id when no folder has that display name and the segment is at least 40 characters, made up of letters, digits, `-`, `_` and `=`.
+- A folder id. A segment is used as an id when no folder has that display name and the segment is at least 40 characters, made up of letters, digits, `-`, `_` and `=`. Microsoft 365 supports folder ids, but no Microsoft 365 Outlook block currently outputs one. This may change in future releases.
 
 | | |
 |----------|----------|
@@ -264,13 +273,24 @@ The mailbox to search. An empty or `null` value searches the mailbox of the user
 
 ### Credentials
 
-The credentials used to authenticate with Microsoft 365. Either [Microsoft365OAuthCredentials][] or [Microsoft365OAuthCertificateCredentials][].
+The [Credentials][Credentials Property] object that includes all of the information required to connect to an [SMTP][] server hosted by [Outlook][]. There are two data types that can be used, which depends on the desired OAuth mechanism:
 
-The block retrieves an access token when one does not exist or has expired, and reuses a valid token already held by the credentials object. Store the credentials in a [Variable][] when several Microsoft 365 blocks should share a token. A [Literal][] is evaluated again for every block, so each block requests its own token.
+- [Microsoft365OAuthCredentials][]: Using client credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCredentials][] needs to be, see [Microsoft365OAuthCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using client credentials][]
+- [Microsoft365OAuthCertificateCredentials][]: Using certificate credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCertificateCredentials][], see [Microsoft365OAuthCertificateCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
-For how to set up the application registration, see [Setting up an Outlook account for OAuth authentication using client credentials][] or [Setting up an Outlook account for OAuth authentication using certificate credentials][].
+Note that the Send Email Using Microsoft 365 block automatically handles retrieval of access tokens using the following rules:
 
-| | |
+- If an access token does not exist, a new access token will be retrieved and used when the block runs.
+- If an access token already exists but is expired, a new access token will be retrieved and used when the block runs.
+- If an access token already exists and is valid, it will be used when the block runs.
+
+It is recommended to use a [Variable][] for [Credentials][Credentials Property] when it will be used across multiple Send Email Using Microsoft 365 blocks, as using a variable will allow for reuse of the same access token. Using a [Literal][] to set the [Credentials][Credentials Property] will cause the access token to only be used once and a new acccess token will be requested for every Send Email Using Microsoft 365 block.
+
+|||
 |----------|----------|
 | Data Type | [Microsoft365Credentials][] |
 | Property Type | [Input][] |
@@ -317,17 +337,17 @@ The exceptions thrown by the block can be found below:
 
 | Name | Description |
 |--------------------------------------|-------------|
-| [ArgumentException][] | Thrown when [Read State][ReadState Property] is not one of the [EmailReadState][] values (for example `(EmailReadState)99`). |
-| | Thrown when [Sort Order][SortOrder Property] is not one of the [EmailSortOrder][] values. |
-| | Thrown when [Body Format][BodyFormat Property] is not one of the [OutlookBodyFormat][] values. |
+| [ArgumentException][] | Thrown when [Read State][ReadState Property] is not one of the [EmailReadState][] values (e.g. `(EmailReadState)99`). |
+| | Thrown when [Sort Order][SortOrder Property] is not one of the [EmailSortOrder][] values (e.g. `(EmailSortOrder)99`). |
+| | Thrown when [Body Format][BodyFormat Property] is not one of the [OutlookBodyFormat][] values (e.g. `(OutlookBodyFormat)99`). |
+| | Thrown when [Comparison Type][] on [Search][Search Property] is not a [StringComparison][] value (e.g. `(StringComparison)99`). |
+| | Thrown when a query's [Search Options][] on [Search][Search Property] is not a [SearchOptions][] value (e.g. `(SearchOptions)99`). |
+| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value (e.g. `(ProxyType)99`). |
 | | Thrown when [Max Results][MaxResults Property] is set and is less than `1`. |
 | | Thrown when [Received After][ReceivedAfter Property] is later than [Received Before][ReceivedBefore Property]. |
-| | Thrown when [Comparison Type][] on [Search][Search Property] is not a [StringComparison][] value. |
-| | Thrown when a query's [Search Options][] on [Search][Search Property] is not a [SearchOptions][] value. |
 | | Thrown when [Mail Folder][MailFolder Property] names a folder that does not exist. |
 | | Thrown when [Page Bookmark][PageBookmark Property] was not returned by this block. |
 | | Thrown when [Page Bookmark][PageBookmark Property] was returned for a different mailbox, mail folder, search, read state or sort order. |
-| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value. |
 | [CryptographicException][] | Thrown when an incorrect [Certificate Path][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | | Thrown when an incorrect [Certificate Password][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | [HttpRequestException][] | Thrown when [Proxy][Proxy Property] is set and the proxy host or port is unreachable, or nothing is listening on the port. |
@@ -345,6 +365,18 @@ The exceptions thrown by the block can be found below:
 | | Thrown when an invalid [Object Id][ObjectId Client Credentials] is provided within [Microsoft365OAuthCredentials][]. |
 | | Thrown when an invalid [Object Id][ObjectId Certificate Credentials] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | | Thrown when the client application does not have rights to read mail on behalf of the user in the credentials, or in [Mailbox][Mailbox Property]. |
+| [PropertyEmptyException][] | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyNullException][] | Thrown when [Credentials][Credentials Property] is `null`. |
 | | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is `null`. |
 | | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is `null`. |
@@ -359,18 +391,6 @@ The exceptions thrown by the block can be found below:
 | | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is `null`. |
-| [PropertyEmptyException][] | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyValueOutOfRangeException][] | Thrown when [Proxy][Proxy Property] is set and its [port][Port] is below `1` or above `65535`. For more information, see [Property Is Invalid][]. |
 | [RegexMatchTimeoutException][] | Thrown when matching a part of [Search][Search Property] against an email takes longer than `30` seconds. |
 | [RegexParsingFailedException][] | Thrown when a part of [Search][Search Property] has [Search Options][] of `Regex` and its [Starts With][] is not a valid regular expression (e.g. `(`). |
@@ -386,6 +406,7 @@ The exceptions thrown by the block can be found below:
 ### Known Limitations
 
 - A Bcc search only matches in a folder that still holds the Bcc, such as Sent Items or Drafts. In a folder of received mail, a Bcc query matches nothing.
+- A [Mail Folder][MailFolder Property] can be given as a folder id, which Microsoft 365 supports, but no Microsoft 365 Outlook block currently outputs a folder id. This may change in future releases.
 
 [MailFolder Property]: {{< ref "#mail-folder" >}}
 [Search Property]: {{< ref "#search" >}}
@@ -410,6 +431,7 @@ The exceptions thrown by the block can be found below:
 [Variable]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.VariableEditor.MainDoc" >}}
 [Literal]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.LiteralEditor.MainDoc" >}}
 [Expression]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.ExpressionEditor.MainDoc" >}}
+[EncryptedText]: {{< url path="Cortex.Reference.DataTypes.Text.EncryptedText.MainDoc" >}}
 
 [String]: {{< url path="Cortex.Reference.DataTypes.Text.String.MainDoc" >}}
 [Boolean]: {{< url path="Cortex.Reference.DataTypes.ConditionalLogic.Boolean.MainDoc" >}}
@@ -476,3 +498,5 @@ The exceptions thrown by the block can be found below:
 [Download Attachment Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365.MainDoc" >}}
 [Setting up an Outlook account for OAuth authentication using client credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpClientCredentialsOutlook" >}}
 [Setting up an Outlook account for OAuth authentication using certificate credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpCertificateCredentialsOutlook" >}}
+[SMTP]: {{< url path="Cortex.Reference.Glossary.P-T.SMTP" >}}
+[Outlook]: {{< url path="Cortex.Reference.Glossary.K-O.Outlook" >}}

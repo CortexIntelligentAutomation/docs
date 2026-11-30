@@ -20,23 +20,37 @@ To update several emails with the same values, use [Update Emails Using Microsof
 
 ## Examples
 
-### Mark an email as read and flag it
+### Update several properties on an email
+
+This example updates the email `AAMkAGEmail1` in the mailbox of the user in the credentials. It marks the email as read, sets it to high importance, flags it for follow-up, shows it in the Focused tab of the Focused Inbox, and adds the `Invoices` category to the categories it already has.
+
+The OAuth mechanism in this example uses client credentials. Therefore, for this example to work correctly, the [Credentials][Credentials Property] provided must be a [Microsoft365OAuthCredentials][].
+
+For more information on:
+
+- What each of the properties in the [Microsoft365OAuthCredentials][] needs to be, see [Microsoft365OAuthCredentials][]
+- How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using client credentials][]
 
 #### Properties
 
 | Property | Value | Notes |
 |--------------------|---------------------------|------------------------------------------|
-| [Message Id][MessageId Property] | `($)MessageId` | The [Id][] of an [OutlookEmail][]. |
-| [Is Read][IsRead Property] | `true` | |
-| [Importance][Importance Property] | `null` | This property will not be changed due to the null value. |
-| [Flag][Flag Property] | `new AddOrUpdateEmailFlag(startDateTime: DateTimeOffset.UtcNow, dueDateTime: DateTimeOffset.UtcNow.AddDays(2))` | An [AddOrUpdateEmailFlag][]. |
-| [Focus][Focus Property] | `null` | This property will not be changed due to the null value. |
-| [Categories][Categories Property] | `null` | This property will not be changed due to the null value. |
-| [Credentials][Credentials Property] | `($)Credentials` | |
+| [Message Id][MessageId Property] | `($)MessageId`, with value `"AAMkAGEmail1"` | `($)MessageId` is a variable of type [String][]<br><br>The [Id][] of an [OutlookEmail][] returned by [Get Emails Using Microsoft 365][]. |
+| [Is Read][IsRead Property] | `($)IsRead`, with value `true` | `($)IsRead` is a variable of type [Nullable][]&lt;[Boolean][]&gt; |
+| [Importance][Importance Property] | `($)Importance`, with value `EmailMessagePriority.Urgent` | `($)Importance` is a variable of type [Nullable][]&lt;[EmailMessagePriority][]&gt;<br><br>`Urgent` is set as high importance. |
+| [Flag][Flag Property] | `($)Flag`, with value `{"StartDateTime": "2026-11-17T12:00:00+00:00", "DueDateTime": "2026-11-19T12:00:00+00:00"}`<br><br>In this example `($)Flag` has been set up using the following [Expression][]:<br><br>`new AddOrUpdateEmailFlag(startDateTime: new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero), dueDateTime: new DateTimeOffset(2026, 11, 19, 12, 0, 0, TimeSpan.Zero))` | `($)Flag` is a variable of type [AddOrUpdateEmailFlag][] |
+| [Focus][Focus Property] | `($)Focus`, with value `EmailFocus.Focused` | `($)Focus` is a variable of type [Nullable][]&lt;[EmailFocus][]&gt; |
+| [Categories][Categories Property] | `($)Categories`, with value `["Invoices"]` | `($)Categories` is a variable of type [IEnumerable][]&lt;[String][]&gt; |
+| [Append Categories][AppendCategories Property] | `($)AppendCategories`, with value `true` | `($)AppendCategories` is a variable of type [Boolean][]<br><br>As `($)AppendCategories` is `true`, `Invoices` is added to the categories the email already has. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is used. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 
 #### Result
 
-The email is marked read and flagged, with a follow-up that starts now and is due in two days. Importance, focus and categories are unchanged.
+The email is marked read, set to high importance, flagged for follow-up starting on 17 November 2026 and due on 19 November 2026, and shown in the Focused tab of the Focused Inbox. `Invoices` is added to its categories, unless it already has that category.
+
+For an example that uses certificate credentials, see the [Update Emails Using Microsoft 365 examples][Update Emails Using Microsoft 365 Examples].
 
 ***
 
@@ -44,7 +58,7 @@ The email is marked read and flagged, with a follow-up that starts now and is du
 
 ### Message Id
 
-The identifier of the email to update.
+The immutable [Id][] of the email to update, returned by [Get Emails Using Microsoft 365][]. See [Immutable identifier][].
 
 | | |
 |----------|----------|
@@ -144,13 +158,24 @@ The mailbox holding the email. An empty or `null` value uses the mailbox of the 
 
 ### Credentials
 
-The credentials used to authenticate with Microsoft 365. Either [Microsoft365OAuthCredentials][] or [Microsoft365OAuthCertificateCredentials][].
+The [Credentials][Credentials Property] object that includes all of the information required to connect to an [SMTP][] server hosted by [Outlook][]. There are two data types that can be used, which depends on the desired OAuth mechanism:
 
-The block retrieves an access token when one does not exist or has expired, and reuses a valid token already held by the credentials object. Store the credentials in a [Variable][] when several Microsoft 365 blocks should share a token. A [Literal][] is evaluated again for every block, so each block requests its own token.
+- [Microsoft365OAuthCredentials][]: Using client credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCredentials][] needs to be, see [Microsoft365OAuthCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using client credentials][]
+- [Microsoft365OAuthCertificateCredentials][]: Using certificate credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCertificateCredentials][], see [Microsoft365OAuthCertificateCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
-For how to set up the application registration, see [Setting up an Outlook account for OAuth authentication using client credentials][] or [Setting up an Outlook account for OAuth authentication using certificate credentials][].
+Note that the Send Email Using Microsoft 365 block automatically handles retrieval of access tokens using the following rules:
 
-| | |
+- If an access token does not exist, a new access token will be retrieved and used when the block runs.
+- If an access token already exists but is expired, a new access token will be retrieved and used when the block runs.
+- If an access token already exists and is valid, it will be used when the block runs.
+
+It is recommended to use a [Variable][] for [Credentials][Credentials Property] when it will be used across multiple Send Email Using Microsoft 365 blocks, as using a variable will allow for reuse of the same access token. Using a [Literal][] to set the [Credentials][Credentials Property] will cause the access token to only be used once and a new acccess token will be requested for every Send Email Using Microsoft 365 block.
+
+|||
 |----------|----------|
 | Data Type | [Microsoft365Credentials][] |
 | Property Type | [Input][] |
@@ -183,10 +208,10 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 
 | Name | Description |
 |--------------------------------------|-------------|
-| [ArgumentException][] | Thrown when [Importance][Importance Property] is not one of the [EmailMessagePriority][] values. |
+| [ArgumentException][] | Thrown when [Importance][Importance Property] is not one of the [EmailMessagePriority][] values (e.g. `(EmailMessagePriority)99`). |
+| | Thrown when [Focus][Focus Property] is not one of the [EmailFocus][] values (e.g. `(EmailFocus)99`). |
+| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value (e.g. `(ProxyType)99`). |
 | | Thrown when [Flag][Flag Property] is an [AddOrUpdateEmailFlag][] whose start date is later than its due date. |
-| | Thrown when [Focus][Focus Property] is not one of the [EmailFocus][] values. |
-| | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value. |
 | [CryptographicException][] | Thrown when an incorrect [Certificate Path][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | | Thrown when an incorrect [Certificate Password][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | [HttpRequestException][] | Thrown when [Proxy][Proxy Property] is set and the proxy host or port is unreachable, or nothing is listening on the port. |
@@ -207,6 +232,19 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 | | Thrown when the client application does not have rights to modify mail on behalf of the user in the credentials, or in [Mailbox][Mailbox Property]. |
 | [PropertyContainsNullOrEmptyItemException][] | Thrown when [Categories][Categories Property] contains a `null` item. |
 | | Thrown when [Categories][Categories Property] contains an empty item (i.e. `""`). |
+| [PropertyEmptyException][] | Thrown when [Message Id][MessageId Property] is empty (i.e. `""`). |
+| | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
+| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyNullException][] | Thrown when [Message Id][MessageId Property] is `null`. |
 | | Thrown when [Credentials][Credentials Property] is `null`. |
 | | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is `null`. |
@@ -222,19 +260,6 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 | | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is `null`. |
 | | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is `null`. |
-| [PropertyEmptyException][] | Thrown when [Message Id][MessageId Property] is empty (i.e. `""`). |
-| | Thrown when the [Client Id][ClientId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Secret][ClientSecret Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Client Credentials] within [Microsoft365OAuthCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Path][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Certificate Password][] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Client Id][ClientId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Tenant Id][TenantId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when the [Object Id][ObjectId Certificate Credentials] within [Microsoft365OAuthCertificateCredentials][] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its [host][Host] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [username][Username] is empty (i.e. `""`). |
-| | Thrown when [Proxy][Proxy Property] is set and its credentials are [ProxyUserCredentials][] and the [password][Password] is empty (i.e. `""`). |
 | [PropertyValueOutOfRangeException][] | Thrown when [Proxy][Proxy Property] is set and its [port][Port] is below `1` or above `65535`. For more information, see [Property Is Invalid][]. |
 
 ## Remarks
@@ -249,6 +274,7 @@ None
 [Flag Property]: {{< ref "#flag" >}}
 [Focus Property]: {{< ref "#focus" >}}
 [Categories Property]: {{< ref "#categories" >}}
+[AppendCategories Property]: {{< ref "#append-categories" >}}
 [Mailbox Property]: {{< ref "#mailbox" >}}
 [Credentials Property]: {{< ref "#credentials" >}}
 [Proxy Property]: {{< ref "#proxy" >}}
@@ -260,7 +286,11 @@ None
 [Switching Type]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.LiteralEditor.SwitchingType" >}}
 [Setting up an Outlook account for OAuth authentication using client credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpClientCredentialsOutlook" >}}
 [Setting up an Outlook account for OAuth authentication using certificate credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpCertificateCredentialsOutlook" >}}
+[SMTP]: {{< url path="Cortex.Reference.Glossary.P-T.SMTP" >}}
+[Outlook]: {{< url path="Cortex.Reference.Glossary.K-O.Outlook" >}}
 [Expression]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.ExpressionEditor.MainDoc" >}}
+[Update Emails Using Microsoft 365 Examples]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail.UpdateEmailsUsingMicrosoft365.Examples" >}}
+[EncryptedText]: {{< url path="Cortex.Reference.DataTypes.Text.EncryptedText.MainDoc" >}}
 
 [String]: {{< url path="Cortex.Reference.DataTypes.Text.String.MainDoc" >}}
 [Boolean]: {{< url path="Cortex.Reference.DataTypes.ConditionalLogic.Boolean.MainDoc" >}}
@@ -274,6 +304,7 @@ None
 [EmailFocus]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailFocus.MainDoc" >}}
 [OutlookEmail]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.MainDoc" >}}
 [Id]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.Id" >}}
+[Immutable identifier]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.ImmutableIdentifier" >}}
 [Microsoft365Credentials]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Authentication.OAuth.Microsoft365Credentials.MainDoc" >}}
 [ProxySessionDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.MainDoc" >}}
 [ProxyServerDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.ServerDetails" >}}

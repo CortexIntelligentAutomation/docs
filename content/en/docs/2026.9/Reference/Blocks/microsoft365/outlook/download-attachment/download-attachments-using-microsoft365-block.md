@@ -14,28 +14,44 @@ description: "Downloads the attachments of one or more Outlook emails into a fol
 
 Downloads the attachments of each email in [Attachment Ids][AttachmentIds Property] into [Destination Folder Path][DestinationFolderPath Property], authenticating with the provided [Credentials][Credentials Property].
 
-[Attachment Ids][AttachmentIds Property] is an [IDictionary][]&lt;[String][], [IEnumerable][]&lt;[String][]&gt;&gt;. Each key is a message id. The value is the attachment ids to download from that email, or `null` to download every attachment on that email that can be downloaded.
+[Attachment Ids][AttachmentIds Property] is an [IDictionary][]&lt;[String][], [IEnumerable][]&lt;[String][]&gt;&gt;. Each key is the immutable [Id][] of an [OutlookEmail][]. The value is the [Ids][Attachment Id] of the [OutlookAttachment][] values to download from that email, or `null` to download every downloadable attachment on that email. Both ids are returned by [Get Emails Using Microsoft 365][].
+
+A [File][Attachment Type File] attachment is saved under its file name. An [Item][] attachment is saved as an `.eml`, `.ics` or `.vcf` file, chosen from the content. A [Reference][] attachment is a link to a file held elsewhere and cannot be downloaded. See [Attachment types][].
 
 The block sets [File Paths][FilePaths Property] to the paths of the files that were saved, keyed by message id and then by attachment id. Files saved before a failure are still output. One email failing does not stop the others. When any email fails, the block throws [OperationFailedException][] after it has attempted every email. To download one attachment, use [Download Attachment Using Microsoft 365][].
 
 ## Examples
 
-### Download every attachment from the emails just read
+### Download every attachment from the emails returned by Get Emails
+
+This example saves every attachment that can be downloaded, other than inline attachments, from each email returned by a [Get Emails Using Microsoft 365][] block into `C:\Attachments`. A file that already has an attachment's name is kept, and the attachment is saved under the next free name. The paths of the saved files are output, keyed by message id and then by attachment id.
+
+The OAuth mechanism in this example uses certificate credentials. Therefore, for this example to work correctly:
+
+- [Credentials][Credentials Property] provided must be a [Microsoft365OAuthCertificateCredentials][]
+- [Certificate Path][] must be a path pointing to a certificate accessible from the server executing the flow
+
+For more information on:
+
+- What each of the properties in the [Microsoft365OAuthCertificateCredentials][] needs to be, see [Microsoft365OAuthCertificateCredentials][]
+- How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
 #### Properties
 
 | Property | Value | Notes |
 |--------------------|---------------------------|------------------------------------------|
-| [Attachment Ids][AttachmentIds Property] | `($)Emails.ToDictionary(email => email.Key, email => (IEnumerable<string>)null)` | A `null` value downloads every downloadable attachment on that email. |
-| [Destination Folder Path][DestinationFolderPath Property] | `@"C:\Attachments"` | Created when it does not exist. |
-| [Include Inline Attachments][IncludeInlineAttachments Property] | `false` | Inline images embedded in the body are skipped when the value for an email is `null`. An attachment asked for by id is downloaded whether or not it is inline. |
-| [Overwrite][Overwrite Property] | `null` | A name that is already taken is saved as `name (1).ext`. |
-| [Credentials][Credentials Property] | `($)Credentials` | |
-| [File Paths][FilePaths Property] | `($)FilePaths`, with no value | Keyed by message id, then by attachment id. |
+| [Attachment Ids][AttachmentIds Property] | `($)AttachmentIds`, with value `{"AAMkAGEmail1": null, "AAMkAGEmail2": null}`<br><br>In this example `($)AttachmentIds` has been set up using the following [Expression][]:<br><br>`($)Emails.ToDictionary(email => email.Key, email => (IEnumerable<string>)null)` | `($)AttachmentIds` is a variable of type [IDictionary][]&lt;[String][], [IEnumerable][]&lt;[String][]&gt;&gt;<br><br>`($)Emails` is the output of a [Get Emails Using Microsoft 365][] block, a dictionary keyed by each email's id. In this example it holds the emails `AAMkAGEmail1` and `AAMkAGEmail2`.<br><br>As the value for each email is `null`, every attachment on that email that can be downloaded is downloaded. For other ways to build this value, see [Setting up Attachment Ids][]. |
+| [Destination Folder Path][DestinationFolderPath Property] | `($)DestinationFolderPath`, with value `@"C:\Attachments"` | `($)DestinationFolderPath` is a variable of type [String][]<br><br>The folder is created when it does not exist. See [File & Folder Paths][]. |
+| [Include Inline Attachments][IncludeInlineAttachments Property] | `($)IncludeInlineAttachments`, with value `false` | `($)IncludeInlineAttachments` is a variable of type [Boolean][]<br><br>As `($)IncludeInlineAttachments` is `false`, inline attachments, such as images embedded in the body of `AAMkAGEmail1`, are skipped. An attachment asked for by id is downloaded whether or not it is inline. |
+| [Overwrite][Overwrite Property] | `($)Overwrite`, with value `null` | `($)Overwrite` is a variable of type [Nullable][]&lt;[Boolean][]&gt;<br><br>As `($)Overwrite` is `null`, a file that already has an attachment's name is kept, and the attachment is saved as `name (1).ext`. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [File Paths][FilePaths Property] | `($)FilePaths`, with no value | `($)FilePaths` is a variable that will be set to an [IDictionary][]&lt;[String][], [IDictionary][]&lt;[String][], [String][]&gt;&gt; value |
 
 #### Result
 
-Each downloadable attachment is saved under `C:\Attachments`. When two emails are downloaded, the first with two attachments and the second with one, `($)FilePaths` is updated to the following. The outer key is the message id, and each inner key is the attachment id:
+The two attachments on `AAMkAGEmail1` that are not inline, `invoice.pdf` and `receipt.pdf`, and the only attachment on `AAMkAGEmail2`, `agenda.ics`, are saved under `C:\Attachments`. `($)FilePaths` is set to the following. The outer key is the message id, and each inner key is the attachment id:
 
 ```json
 {
@@ -49,13 +65,15 @@ Each downloadable attachment is saved under `C:\Attachments`. When two emails ar
 }
 ```
 
+For an example that uses client credentials, see the [Download Attachment Using Microsoft 365 examples][Download Attachment Using Microsoft 365 Examples].
+
 ***
 
 ## Properties
 
 ### Attachment Ids
 
-The attachments to download, keyed by the email holding them. A `null` value for a specific key downloads every attachment on that email that can be downloaded, in the order they are on the email, and skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`. An attachment asked for by its id is downloaded whether or not it is inline. A [Reference][] attachment asked for by id fails. For examples of how to build this value from a `($)Emails` output from a [Get Emails Using Microsoft 365][] block, see [Setting up Attachment Ids][].
+The attachments to download, keyed by the message id of the email holding them. The value for each key is an [IEnumerable][]&lt;[String][]&gt;, which can be a list of attachment ids to download specific attachments, or `null` to download every attachment on that email that can be downloaded, in the order they are on the email. A `null` value skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`. An attachment asked for by its id is downloaded whether or not it is inline. A duplicate attachment id in an email's list is only processed at its first occurrence, and any later occurrences are skipped. If the first occurrence fails, the block throws an [OperationFailedException][] once every email has been attempted. See [Exceptions][Exceptions Section]. A [Reference][] attachment asked for by its id cannot be downloaded, so the block throws an [OperationFailedException][] once every email has been attempted. See [Exceptions][Exceptions Section]. For examples of how to build this value from a `($)Emails` output from a [Get Emails Using Microsoft 365][] block, see [Setting up Attachment Ids][].
 
 | | |
 |----------|----------|
@@ -101,7 +119,11 @@ The path of the folder to save the attachments into. The folder is created befor
 
 ### Overwrite
 
-What happens when a file with an attachment's name already exists. The same rules as [Download Attachment Using Microsoft 365][]: `null` chooses the next free name, `true` replaces a file that is not read-only or hidden, and `false` fails when the file exists.
+What happens when a file with an attachment's name already exists.
+
+- `null` keeps the existing file and saves the attachment as `name (1).ext`, then `name (2).ext`, and so on. A folder with that name counts as taken too.
+- `true` replaces the existing file. A file that is read-only, hidden or in use by another application, or a folder with the attachment's name, is not replaced, so the block throws an [OperationFailedException][] once every email has been attempted. See [Exceptions][Exceptions Section].
+- `false` does not save the attachment when the file already exists, so the block throws an [OperationFailedException][] once every email has been attempted. See [Exceptions][Exceptions Section].
 
 | | |
 |----------|----------|
@@ -125,13 +147,24 @@ The mailbox holding the emails. An empty or `null` value uses the mailbox of the
 
 ### Credentials
 
-The credentials used to authenticate with Microsoft 365. Either [Microsoft365OAuthCredentials][] or [Microsoft365OAuthCertificateCredentials][].
+The [Credentials][Credentials Property] object that includes all of the information required to connect to an [SMTP][] server hosted by [Outlook][]. There are two data types that can be used, which depends on the desired OAuth mechanism:
 
-The block retrieves an access token when one does not exist or has expired, and reuses a valid token already held by the credentials object. Store the credentials in a [Variable][] when several Microsoft 365 blocks should share a token. A [Literal][] is evaluated again for every block, so each block requests its own token.
+- [Microsoft365OAuthCredentials][]: Using client credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCredentials][] needs to be, see [Microsoft365OAuthCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using client credentials][]
+- [Microsoft365OAuthCertificateCredentials][]: Using certificate credentials. For information on:
+  - What each of the properties in the [Microsoft365OAuthCertificateCredentials][], see [Microsoft365OAuthCertificateCredentials][]
+  - How to set up an [Outlook][] account so that this authentication mechanism can be used, see [Setting up an Outlook account for OAuth authentication using certificate credentials][]
 
-For how to set up the application registration, see [Setting up an Outlook account for OAuth authentication using client credentials][] or [Setting up an Outlook account for OAuth authentication using certificate credentials][].
+Note that the Send Email Using Microsoft 365 block automatically handles retrieval of access tokens using the following rules:
 
-| | |
+- If an access token does not exist, a new access token will be retrieved and used when the block runs.
+- If an access token already exists but is expired, a new access token will be retrieved and used when the block runs.
+- If an access token already exists and is valid, it will be used when the block runs.
+
+It is recommended to use a [Variable][] for [Credentials][Credentials Property] when it will be used across multiple Send Email Using Microsoft 365 blocks, as using a variable will allow for reuse of the same access token. Using a [Literal][] to set the [Credentials][Credentials Property] will cause the access token to only be used once and a new acccess token will be requested for every Send Email Using Microsoft 365 block.
+
+|||
 |----------|----------|
 | Data Type | [Microsoft365Credentials][] |
 | Property Type | [Input][] |
@@ -162,7 +195,7 @@ Optional HTTP forward proxy for Microsoft 365 authentication and Graph API traff
 
 ### File Paths
 
-The paths of the files the attachments were saved to, keyed by the email and then by the attachment. When the block throws, this is still set to the files saved before the failure, unless the block was stopped.
+The paths of the files the attachments were saved to, keyed by message id and then by attachment id. When the block throws, this is still set to the files saved before the failure, unless execution was stopped.
 
 | | |
 |----------|----------|
@@ -178,7 +211,7 @@ The exceptions thrown by the block can be found below:
 
 | Name     | Description |
 |----------|----------|
-| [ArgumentException][] | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value. |
+| [ArgumentException][] | Thrown when [Proxy][Proxy Property] is set and its type is not a named [ProxyType][] value (e.g. `(ProxyType)99`). |
 | [CryptographicException][] | Thrown when an incorrect [Certificate Path][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | | Thrown when an incorrect [Certificate Password][] is provided within [Microsoft365OAuthCertificateCredentials][]. |
 | [HttpRequestException][] | Thrown when [Proxy][Proxy Property] is set and the proxy host or port is unreachable, or nothing is listening on the port. |
@@ -204,20 +237,20 @@ The exceptions thrown by the block can be found below:
 |                              | A message id in [Attachment Ids][AttachmentIds Property] is `""`. |
 |                              | An attachment id is `null`. |
 |                              | An attachment id is empty (i.e. `""`). |
+|                              | An attachment id is not a valid identifier. |
 |                              | An attachment id is duplicated and downloading the first occurrence failed. |
 |                              | An attachment id is not an attachment of that email. |
-|                              | An attachment id is not a valid identifier. |
 |                              | An attachment asked for by its id has an [Attachment Type][] of [Reference][]. |
 |                              | An attachment asked for by its id has an [Attachment Type][] of [Unknown][]. |
 |                              | The [Destination Folder Path][DestinationFolderPath Property] is invalid (for example, it is on an unmapped drive). |
 |                              | The network name in the [Destination Folder Path][DestinationFolderPath Property] is unknown. |
 |                              | The user the flow is executing as does not have the required permissions to create the [Destination Folder Path][DestinationFolderPath Property]. |
+|                              | The user the flow is executing as does not have the required permissions to write an attachment into the [Destination Folder Path][DestinationFolderPath Property]. |
 |                              | There is not enough space to save an attachment. |
 |                              | The file an attachment would be saved to is in use by another application. |
-|                              | A file with an attachment's name already exists and [Overwrite][Overwrite Property] is `false`. |
 |                              | An attachment's file name is longer than 255 characters. |
 |                              | An unexpected error occurs when saving an attachment. |
-|                              | The user the flow is executing as does not have the required permissions to write an attachment into the [Destination Folder Path][DestinationFolderPath Property]. |
+|                              | A file with an attachment's name already exists and [Overwrite][Overwrite Property] is `false`. |
 |                              | A file with an attachment's name already exists, is read-only, and [Overwrite][Overwrite Property] is `true`. |
 |                              | A file with an attachment's name already exists, is hidden, and [Overwrite][Overwrite Property] is `true`. |
 |                              | A folder with an attachment's name already exists in the [Destination Folder Path][DestinationFolderPath Property]. |
@@ -257,17 +290,23 @@ The exceptions thrown by the block can be found below:
 
 ### Handling of Exceptions
 
-If downloading an attachment fails, the exception is recorded and the block continues with the remaining attachments and emails. Once all of them have been processed, the recorded exceptions are thrown within an [OperationFailedException][]. [Id Exceptions][] is keyed by message id. When an email's attachments failed, that value is an `OperationFailedException` whose [Id Exceptions][] are keyed by attachment id. [File Paths][FilePaths Property] still contains the files that were saved.
+If an attachment cannot be downloaded, the exception is recorded and the block carries on with the remaining attachments and emails. Once every email has been attempted, all of the recorded exceptions are thrown together within one [OperationFailedException][]. [File Paths][FilePaths Property] still contains the files that were saved.
+
+The [Id Exceptions][] property within the [OperationFailedException][] contains all failures encountered by block:
+
+- The [Id Exceptions][] has one entry for each email that failed, keyed by message id.
+- When the email itself could not be read, for example because its message id is not valid, the value of that key is the exception thrown for that email.
+- When one or more of the email's attachments failed, the value is another [OperationFailedException][]. Its own [Id Exceptions][] has one entry for each attachment that failed, keyed by attachment id, with the value being the exception thrown when downloading that attachment.
+
+For example, if `AAMkAGAttachment9` is not an attachment of `AAMkAGEmail1`, the [OperationFailedException's][OperationFailedException] [Id Exceptions][] dictionary would have the key `AAMkAGEmail1` and its value would be another [OperationFailedException][], which would have the [Id Exceptions][] dictionary with the key `AAMkAGAttachment9` and its value the [ODataError][] returned by Microsoft 365.
 
 A problem creating the [Destination Folder Path][DestinationFolderPath Property] is recorded against every email, and nothing is downloaded.
 
 ### Setting up Attachment Ids
 
-[Get Emails Using Microsoft 365][] returns `($)Emails` as a dictionary keyed by each email's id. Run it with [Include Attachment Details][] turned on, otherwise each email's [Attachments][] list is empty.
+In the following examples, `($)Emails` is the output of a [Get Emails Using Microsoft 365][] block with [Include Attachment Details][] set to `true`.
 
-[Attachment Ids][AttachmentIds Property] uses those ids as its keys. A `null` value downloads every downloadable attachment on that email. A list of ids downloads those attachments, including an inline attachment. An empty list downloads nothing for that email. A [Reference][] attachment included by id fails.
-
-#### Every attachment on every email
+#### Download every attachment on every email
 
 ```csharp
 ($)Emails.ToDictionary(
@@ -277,7 +316,9 @@ A problem creating the [Destination Folder Path][DestinationFolderPath Property]
 
 A `null` value skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`.
 
-#### Every downloadable attachment on one email
+#### Download every downloadable attachment on one email
+
+`($)MessageId` is the message id of the email to download the attachments from.
 
 ```csharp
 ($)Emails
@@ -289,7 +330,7 @@ A `null` value skips inline attachments unless [Include Inline Attachments][Incl
             .Select(attachment => attachment.Id))
 ```
 
-#### Attachments of one type
+#### Download attachments of one type on every email
 
 This keeps [File][Attachment Type File] attachments. The same expression with `OutlookAttachmentType.Item` keeps attached emails, events and contacts.
 
@@ -303,7 +344,7 @@ This keeps [File][Attachment Type File] attachments. The same expression with `O
             .Select(attachment => attachment.Id))
 ```
 
-#### Attachments with a specific name
+#### Download attachments with a specific name on every email
 
 ```csharp
 ($)Emails
@@ -315,7 +356,7 @@ This keeps [File][Attachment Type File] attachments. The same expression with `O
             .Select(attachment => attachment.Id))
 ```
 
-#### Attachments with a specific extension
+#### Download attachments with a specific extension on every email
 
 ```csharp
 ($)Emails
@@ -331,13 +372,13 @@ This keeps [File][Attachment Type File] attachments. The same expression with `O
 
 The file is named after the attachment. Microsoft 365 returns that name as the sender's system gave it, so it can contain characters Windows does not allow in a file name. This is most common for an attached email, whose name is its subject, for example `RE: Budget?`.
 
-Each of `"`, `<`, `>`, `|`, `:`, `*`, `?`, `\`, `/` and the characters `0`–`31` is replaced with `_`. `RE: Budget?` is saved as `RE_ Budget_.eml`. A colon is replaced because Windows saves the file under only the part of the name before the colon, so that attachment would be saved as `RE`.
+Each of `"`, `<`, `>`, `|`, `:`, `*`, `?`, `\`, `/` and the characters `0`–`31` is replaced with `_`. `RE: Budget?` is saved as `RE_ Budget_.eml`.
 
 Trailing spaces and periods are removed, because Windows drops them from a file name. A name that is empty once those characters are removed is saved as `attachment`.
 
 A file name Windows reserves, such as `con.pdf`, is saved with `_` inserted before the extension, for example `con_.pdf`. The reserved names are `CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9` and `LPT0`–`LPT9`, in any case, with or without an extension.
 
-The characters are replaced before the name is compared with the files already in the folder, so `a:b.pdf` and `a?b.pdf` are both saved as `a_b.pdf`. [Overwrite][Overwrite Property] decides that clash the same way as any other. An attached item has no extension of its own, so `.eml`, `.ics` or `.vcf` is added after the characters are replaced.
+The characters are replaced before the name is compared with the files already in the folder, so `a:b.pdf` and `a?b.pdf` are both saved as `a_b.pdf`. [Overwrite][Overwrite Property] decides that clash the same way as any other. An [Item][] attachment, such as an attached email, event or contact, has no extension of its own, so the block chooses one from its content once the characters have been replaced: `.ics` for an event, `.vcf` for a contact, and `.eml` for an email or any other kind of item. For example, an attached email with the subject `RE: Budget?` is saved as `RE_ Budget_.eml`.
 
 ### Known Limitations
 
@@ -351,6 +392,7 @@ The characters are replaced before the name is compared with the files already i
 [Mailbox Property]: {{< ref "#mailbox" >}}
 [Credentials Property]: {{< ref "#credentials" >}}
 [Proxy Property]: {{< ref "#proxy" >}}
+[Exceptions Section]: {{< ref "#exceptions" >}}
 [FilePaths Property]: {{< ref "#file-paths" >}}
 
 [Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}
@@ -360,16 +402,26 @@ The characters are replaced before the name is compared with the files already i
 [Literal]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.LiteralEditor.MainDoc" >}}
 [Setting up an Outlook account for OAuth authentication using client credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpClientCredentialsOutlook" >}}
 [Setting up an Outlook account for OAuth authentication using certificate credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpCertificateCredentialsOutlook" >}}
+[SMTP]: {{< url path="Cortex.Reference.Glossary.P-T.SMTP" >}}
+[Outlook]: {{< url path="Cortex.Reference.Glossary.K-O.Outlook" >}}
 [Expression]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.ExpressionEditor.MainDoc" >}}
+[Download Attachment Using Microsoft 365 Examples]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365.Examples" >}}
+[EncryptedText]: {{< url path="Cortex.Reference.DataTypes.Text.EncryptedText.MainDoc" >}}
 
 [String]: {{< url path="Cortex.Reference.DataTypes.Text.String.MainDoc" >}}
 [Boolean]: {{< url path="Cortex.Reference.DataTypes.ConditionalLogic.Boolean.MainDoc" >}}
 [Nullable]: {{< url path="Cortex.Reference.DataTypes.Other.Nullable.MainDoc" >}}
 [IDictionary]: {{< url path="Cortex.Reference.DataTypes.Collections.IDictionary.MainDoc" >}}
 [IEnumerable]: {{< url path="Cortex.Reference.DataTypes.Collections.IEnumerable_TItem.MainDoc" >}}
+[OutlookEmail]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.MainDoc" >}}
+[OutlookAttachment]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachment.MainDoc" >}}
+[Id]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.Id" >}}
+[Attachment Id]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachment.Id" >}}
 [Reference]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Reference" >}}
 [Unknown]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Unknown" >}}
 [Attachment Type]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachment.AttachmentType" >}}
+[Attachment types]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.MainDoc" >}}
+[Item]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Item" >}}
 [Microsoft365Credentials]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Authentication.OAuth.Microsoft365Credentials.MainDoc" >}}
 [ProxySessionDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.MainDoc" >}}
 [ProxyServerDetails]: {{< url path="Cortex.Reference.DataTypes.Proxy.ProxySessionDetails.ServerDetails" >}}
@@ -407,6 +459,5 @@ The characters are replaced before the name is compared with the files already i
 [File & Folder Paths]: {{< url path="Cortex.Reference.Concepts.WorkingWith.FilesAndFolders.Paths.MainDoc" >}}
 [Get Emails Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.MainDoc" >}}
 [Include Attachment Details]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.IncludeAttachmentDetails" >}}
-[Attachments]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.Attachments" >}}
 [Attachment Type File]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.File" >}}
 [Download Attachment Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365.MainDoc" >}}
