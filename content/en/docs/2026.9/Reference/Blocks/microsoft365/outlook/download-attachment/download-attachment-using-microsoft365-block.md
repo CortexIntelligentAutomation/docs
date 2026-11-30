@@ -39,7 +39,7 @@ For more information on:
 | [Attachment Id][AttachmentId Property] | `($)AttachmentId`, with value `"AAMkAGAttachment1"` | `($)AttachmentId` is a variable of type [String][]<br><br>The [Id][Attachment Id] of an [OutlookAttachment][] on that email whose [Is Downloadable][] is `true`. In this example it is a PDF named `invoice.pdf`. |
 | [Destination Folder Path][DestinationFolderPath Property] | `($)DestinationFolderPath`, with value `@"C:\Attachments"` | `($)DestinationFolderPath` is a variable of type [String][]<br><br>The folder is created when it does not exist. See [File & Folder Paths][]. |
 | [Overwrite][Overwrite Property] | `($)Overwrite`, with value `true` | `($)Overwrite` is a variable of type [Nullable][]&lt;[Boolean][]&gt;<br><br>As `($)Overwrite` is `true`, a file that already has the attachment's name is replaced. |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is used. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is used. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 | [File Path][FilePath Property] | `($)FilePath`, with no value | `($)FilePath` is a variable that will be set to a [String][] value |
@@ -113,6 +113,12 @@ What happens when a file with the attachment's name already exists.
 ### Mailbox
 
 The mailbox holding the email. An empty or `null` value uses the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials.
+
+The mailbox can be:
+
+- The email address (primary SMTP address) of a user or shared mailbox, such as `orders@contoso.com`.
+- The user principal name of a user or shared mailbox, such as `orders@contoso.onmicrosoft.com`.
+- The object id of a user or shared mailbox, such as `9a5c0f6e-1b2d-4c3e-8f7a-6d5b4c3a2e1f`.
 
 | | |
 |----------|----------|
@@ -357,3 +363,4 @@ The characters are replaced before the name is compared with the files already i
 [File & Folder Paths]: {{< url path="Cortex.Reference.Concepts.WorkingWith.FilesAndFolders.Paths.MainDoc" >}}
 [Get Emails Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.MainDoc" >}}
 [Download Attachments Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentsUsingMicrosoft365.MainDoc" >}}
+[Shared Mailbox Example]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.SharedMailboxExample" >}}

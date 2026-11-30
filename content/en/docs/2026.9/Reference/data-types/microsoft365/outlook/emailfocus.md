@@ -10,7 +10,7 @@ description: "The Focused Inbox tab an email is shown in."
 
 ## Summary
 
-The `EmailFocus` data type is the tab of the Focused Inbox that [Update Email Using Microsoft 365][] and [Update Emails Using Microsoft 365][] can place an email in.
+The `EmailFocus` data type represents the tab of the Focused Inbox that [Update Email Using Microsoft 365][] and [Update Emails Using Microsoft 365][] can place an email in.
 
 `EmailFocus` is an [enum][Working with Enums] data type, which means it has a defined set of values, where each value has an associated [String][] name and [Int32][] value.
 

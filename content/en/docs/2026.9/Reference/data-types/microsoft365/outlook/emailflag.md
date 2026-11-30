@@ -10,15 +10,7 @@ description: "The follow-up flag that can be set on an Outlook email."
 
 ## Summary
 
-The `EmailFlag` data type is the follow-up flag that [Update Email Using Microsoft 365][] and [Update Emails Using Microsoft 365][] can set on an email.
-
-`EmailFlag` is abstract. Create one of the types that extend it, each of which only takes the dates that apply to it:
-
-- [AddOrUpdateEmailFlag][] flags an email, or replaces the flag it already has
-- [CompleteEmailFlag][] marks the follow-up as complete
-- [RemoveEmailFlag][] removes the flag and all of its dates
-
-A `null` flag leaves the email's flag unchanged.
+The `EmailFlag` data type is the follow-up flag that [Update Email Using Microsoft 365][] and [Update Emails Using Microsoft 365][] can set on an email. A `null` flag leaves the email's flag unchanged.
 
 | | |
 |-|-|
@@ -33,15 +25,29 @@ A `null` flag leaves the email's flag unchanged.
 
 ## Remarks
 
-### Create or convert an EmailFlag
+### Most Common EmailFlag Data Types
 
-`EmailFlag` cannot be created or converted to text. Create and convert [AddOrUpdateEmailFlag][], [CompleteEmailFlag][] or [RemoveEmailFlag][].
+Any of the following data types can be used where an `EmailFlag` is required:
 
-### Property Editor Support
+- [AddOrUpdateEmailFlag][] flags an email, or replaces the flag it already has
+- [CompleteEmailFlag][] marks the follow-up as complete
+- [RemoveEmailFlag][] removes the flag and all of its dates
 
-- The Expression Editor is available for [Input][] properties where the data type is `EmailFlag`.
-- The Literal Editor is available for [Input][] properties where the data type is `EmailFlag`.
-- The Variable Editor is available for [Input][], [InputOutput][] and [Output][] properties where the data type is `EmailFlag`.
+### Create an EmailFlag
+
+For some of the ways that an `EmailFlag` can be created, please see each of the `EmailFlag` data types:
+
+- [AddOrUpdateEmailFlag][]
+- [CompleteEmailFlag][]
+- [RemoveEmailFlag][]
+
+### Convert EmailFlag to Text
+
+For some of the ways that an `EmailFlag` can be converted to text, please see each of the `EmailFlag` data types:
+
+- [AddOrUpdateEmailFlag][]
+- [CompleteEmailFlag][]
+- [RemoveEmailFlag][]
 
 ### Known Limitations
 
@@ -65,10 +71,6 @@ A `null` flag leaves the email's flag unchanged.
 ### External Documentation
 
 None
-
-[Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}
-[InputOutput]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.InputOutput" >}}
-[Output]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Output" >}}
 
 [AddOrUpdateEmailFlag]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.AddOrUpdateEmailFlag.MainDoc" >}}
 [CompleteEmailFlag]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.CompleteEmailFlag.MainDoc" >}}

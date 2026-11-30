@@ -129,14 +129,14 @@ An `EmailSearchSettings` can also be created using the Literal Editor by filling
 
 | Property | Data Type | Example | Notes |
 |-|-|-|-|
-| `To` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `From` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `Cc` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `Bcc` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `Subject` | `TextToFindAdvanced` | `new TextToFindAdvanced(null, "invoice", null, SearchOptions.LiteralText)` | Matches a subject that contains `invoice`. |
-| `Body` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `AttachmentName` | `TextToFindAdvanced` | `null` | Not matched on. |
-| `ComparisonType` | `StringComparison` | `OrdinalIgnoreCase` | Applied to every query. |
+| `To` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: "accounts", contains: null, endsWith: null, searchOptions: SearchOptions.LiteralText)` | [To][To Property] matches a recipient whose address or display name starts with `accounts`. |
+| `From` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: null, contains: null, endsWith: "@contoso.com", searchOptions: SearchOptions.LiteralText)` | [From][From Property] matches a sender whose address or display name ends with `@contoso.com`. |
+| `Cc` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: null, contains: "finance", endsWith: null, searchOptions: SearchOptions.LiteralText)` | [Cc][Cc Property] matches a Cc recipient whose address or display name contains `finance`. |
+| `Bcc` | `TextToFindAdvanced` | `null` | [Bcc][Bcc Property] is not matched on. |
+| `Subject` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: null, contains: @"INV-\d{6}", endsWith: null, searchOptions: SearchOptions.Regex)` | [Subject][Subject Property] matches a subject that contains an invoice number, such as `INV-004213`. The text is used as a regular expression because the search options are [Regex][]. |
+| `Body` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: null, contains: "amount due", endsWith: null, searchOptions: SearchOptions.LiteralText)` | [Body][Body Property] matches a body that contains `amount due`. |
+| `AttachmentName` | `TextToFindAdvanced` | `new TextToFindAdvanced(startsWith: null, contains: null, endsWith: ".pdf", searchOptions: SearchOptions.LiteralText)` | [Attachment Name][AttachmentName Property] matches an email with at least one attachment whose name ends with `.pdf`. |
+| `ComparisonType` | `StringComparison` | `OrdinalIgnoreCase` | [Comparison Type][ComparisonType Property] is applied to every query, so case is ignored. |
 
 ### Convert EmailSearchSettings to Text
 
@@ -158,9 +158,9 @@ An `EmailSearchSettings` can also be created using the Literal Editor by filling
 
 ### Related Data Types
 
-- [TextToFindAdvanced][]
 - [SearchOptions][]
 - [StringComparison][]
+- [TextToFindAdvanced][]
 
 ### Related Blocks
 
@@ -174,6 +174,15 @@ An `EmailSearchSettings` can also be created using the Literal Editor by filling
 
 None
 
+[To Property]: {{< ref "#to" >}}
+[From Property]: {{< ref "#from" >}}
+[Cc Property]: {{< ref "#cc" >}}
+[Bcc Property]: {{< ref "#bcc" >}}
+[Subject Property]: {{< ref "#subject" >}}
+[Body Property]: {{< ref "#body" >}}
+[AttachmentName Property]: {{< ref "#attachment-name" >}}
+[ComparisonType Property]: {{< ref "#comparison-type" >}}
+
 [Starts With]: {{< url path="Cortex.Reference.DataTypes.Text.TextToFindAdvanced.StartsWith" >}}
 [Contains]: {{< url path="Cortex.Reference.DataTypes.Text.TextToFindAdvanced.Contains" >}}
 [Ends With]: {{< url path="Cortex.Reference.DataTypes.Text.TextToFindAdvanced.EndsWith" >}}
@@ -184,6 +193,7 @@ None
 
 [TextToFindAdvanced]: {{< url path="Cortex.Reference.DataTypes.Text.TextToFindAdvanced.MainDoc" >}}
 [SearchOptions]: {{< url path="Cortex.Reference.DataTypes.Text.SearchOptions.MainDoc" >}}
+[Regex]: {{< url path="Cortex.Reference.DataTypes.Text.SearchOptions.Regex" >}}
 [StringComparison]: {{< url path="Cortex.Reference.DataTypes.Text.StringComparison.MainDoc" >}}
 
 [Advanced]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.AdvancedProperties.MainDoc" >}}

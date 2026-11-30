@@ -10,7 +10,7 @@ description: "The kind of an attachment on an Outlook email."
 
 ## Summary
 
-The `OutlookAttachmentType` data type is the kind of an attachment on an Outlook email, as Microsoft 365 reports it.
+The `OutlookAttachmentType` data type represesents the type of an attachment on an Outlook email, as Microsoft 365 reports it.
 
 `OutlookAttachmentType` is an [enum][Working with Enums] data type, which means it has a defined set of values, where each value has an associated [String][] name and [Int32][] value.
 
@@ -149,8 +149,8 @@ None
 
 ### Related Data Types
 
-- [OutlookAttachment][]
 - [Int32][]
+- [OutlookAttachment][]
 - [String][]
 
 ### Related Blocks

@@ -30,7 +30,7 @@ It is the query used by each part of an [EmailSearchSettings][]. A query whose [
 
 ### Starts With
 
-What the text to find should start with.
+[Starts With][StartsWith Property] is used to define the [String][] a valid match should start with.
 
 | | |
 |--------------------|---------------------------|
@@ -41,7 +41,7 @@ What the text to find should start with.
 
 ### Contains
 
-What the text to find should contain.
+[Contains][Contains Property] is used to define the [String][] a valid match should contain between [Starts With][StartsWith Property] and [Ends With][EndsWith Property].
 
 | | |
 |--------------------|---------------------------|
@@ -52,7 +52,7 @@ What the text to find should contain.
 
 ### Ends With
 
-What the text to find should end with.
+[Ends With][EndsWith Property] is used to define the [String][] a valid match should end with.
 
 | | |
 |--------------------|---------------------------|
@@ -63,7 +63,7 @@ What the text to find should end with.
 
 ### Search Options
 
-The [SearchOptions][] applied to [Starts With][StartsWith Property], [Contains][Contains Property] and [Ends With][EndsWith Property].
+[Search Options][SearchOptions Property] is used to define the [SearchOptions][] that determine how [Starts With][StartsWith Property], [Contains][Contains Property] and [Ends With][EndsWith Property] are interpreted.
 
 | | |
 |--------------------|---------------------------|

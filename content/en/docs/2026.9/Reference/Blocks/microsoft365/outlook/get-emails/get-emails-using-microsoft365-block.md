@@ -22,13 +22,13 @@ The block reads the mailbox through Microsoft Graph. This block only supports au
 
 ### Get unread supplier invoices with a PDF attached
 
-This example reads up to 10 unread emails in `Inbox` that were received during September 2026, oldest first. An email is only returned when it was sent to an `accounts` address by a `contoso.com` address, its subject contains `invoice`, its body contains `amount due`, and it has an attachment whose name ends with `.pdf`. Each email includes its body as plain text and the details of its attachments.
+This example reads up to 10 unread emails in `Inbox` that were received during September 2026, oldest first. An email is only returned when it was sent to an `accounts` address by a `contoso.com` address, its subject contains `invoice`, its body contains `amount due`, and it has an attachment whose name ends with `.pdf`. Each email includes its body as plain text, but not the details of its attachments.
 
 #### Properties
 
 | Property | Value | Notes |
 |--------------------|---------------------------|------------------------------------------|
-| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Inbox"` | `($)MailFolder` is a variable of type [String][]<br><br>`Inbox` is a well-known folder name. |
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Inbox"` | `($)MailFolder` is a variable of type [String][]<br><br>`Inbox` is a well-known folder name. A folder is also commonly given as a `/` separated path of folder display names, such as `Projects/Invoices`. For all the ways a folder can be given, see [Mail Folder][MailFolder Property]. |
 | [Search][Search Property] | `($)Search`, with value:<br><br>To: starts with `"accounts"`<br>From: ends with `"@contoso.com"`<br>Cc: `null`<br>Bcc: `null`<br>Subject: contains `"invoice"`<br>Body: contains `"amount due"`<br>Attachment Name: ends with `".pdf"`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>Each part that is set uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: new TextToFindAdvanced(startsWith: "accounts", contains: null, endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: new TextToFindAdvanced(startsWith: null, contains: null, endsWith: "@contoso.com", searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: new TextToFindAdvanced(startsWith: null, contains: "invoice", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: new TextToFindAdvanced(startsWith: null, contains: "amount due", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: new TextToFindAdvanced(startsWith: null, contains: null, endsWith: ".pdf", searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when every part that is set matches, ignoring case. For To and From, either the address or the display name can match. For Attachment Name, at least one attachment must match.<br><br>Cc and Bcc are `null`, so they are not searched. |
 | [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.Unread` | `($)ReadState` is a variable of type [EmailReadState][] |
 | [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-09-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
@@ -39,17 +39,240 @@ This example reads up to 10 unread emails in `Inbox` that were received during S
 | [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.OldestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
 | [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `true` | `($)IncludeBody` is a variable of type [Boolean][] |
 | [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.Text` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][] |
-| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `true` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][] |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `false` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][]<br><br>As `($)IncludeAttachmentDetails` is `false`, the [Attachments][] of each email is empty. [Has Attachments][] is still set. The attachment names are still read so that Attachment Name in `($)Search` can be matched. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 | [Emails][Emails Property] | `($)Emails`, with no value | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value |
 
 #### Result
 
-`($)Emails` is set to 10 or fewer matching emails, oldest first, keyed by their immutable [Id][]. Each [OutlookEmail][] has its [Body][] as plain text and its [Attachments][] set to the details of its attachments, which can be used to download them with [Download Attachment Using Microsoft 365][].
+`($)Emails` is set to 10 or fewer matching emails, oldest first, keyed by their immutable [Id][]. Each [OutlookEmail][] has its [Body][] as plain text. Its [Attachments][] is empty, as `($)IncludeAttachmentDetails` is `false`. For an example that includes the details of the attachments, see [Get emails with their attachment details][Attachment Details Example].
 
-When 10 or fewer emails match, `($)NextPageBookmark` is set to `null`. When more emails match, `($)NextPageBookmark` is set to a bookmark. Running the block again with the same mailbox, mail folder, search, read state and sort order reads the next page.
+When 10 or fewer emails match, `($)NextPageBookmark` is set to `null`. When more emails match, `($)NextPageBookmark` is set to a bookmark. Running the block again with the same mailbox, mail folder, search, read state and sort order reads the next page. For an example, see [Get emails one page at a time][Paging Example].
+
+***
+
+### Get emails one page at a time
+
+This example reads the emails in `Projects/Invoices` that were received during October 2026 and whose subject contains `invoice`, 25 at a time, newest first. In this example, 40 emails match.
+
+The block is run twice. The first run returns the first page and a bookmark. The second run passes that bookmark back in and returns the next page. In a flow, the block would typically be ran in a loop until `($)NextPageBookmark` is `null`.
+
+#### First Run
+
+The first run starts from the first page, because `($)NextPageBookmark` has no bookmark yet.
+
+##### Properties
+
+| Property | Value | Notes |
+|--------------------|---------------------------|------------------------------------------|
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Projects/Invoices"` | `($)MailFolder` is a variable of type [String][]<br><br>The folder is commonly given as a `/` separated path of folder display names, as it is here. For all the ways a folder can be given, see [Mail Folder][MailFolder Property]. |
+| [Search][Search Property] | `($)Search`, with value:<br><br>To: `null`<br>From: `null`<br>Cc: `null`<br>Bcc: `null`<br>Subject: contains `"invoice"`<br>Body: `null`<br>Attachment Name: `null`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>Subject uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: new TextToFindAdvanced(startsWith: null, contains: "invoice", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when its subject contains `invoice`, ignoring case.<br><br>The other parts are `null`, so they are not searched. |
+| [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.All` | `($)ReadState` is a variable of type [EmailReadState][] |
+| [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-10-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Received Before][ReceivedBefore Property] | `($)ReceivedBefore`, with value of [DateTimeOffset][] that has a text representation of `2026-10-31T23:59:59+00:00` | `($)ReceivedBefore` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Max Results][MaxResults Property] | `($)MaxResults`, with value `25` | `($)MaxResults` is a variable of type [Nullable][]&lt;[Int32][]&gt; |
+| [Page Bookmark][PageBookmark Property] | `($)NextPageBookmark`, with value `null` | `($)NextPageBookmark` is a variable of type [String][]<br><br>As `($)NextPageBookmark` is `null`, the first page of matching emails is returned. |
+| [Next Page Bookmark][NextPageBookmark Property] | `($)NextPageBookmark`, with no value | `($)NextPageBookmark` is a variable that will be set to a [String][] value, because more emails match than [Max Results][MaxResults Property] (`25`). |
+| [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.NewestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
+| [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `true` | `($)IncludeBody` is a variable of type [Boolean][] |
+| [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.Html` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][] |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `false` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][]<br><br>As `($)IncludeAttachmentDetails` is `false`, the [Attachments][] of each email is empty. [Has Attachments][] is still set. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [Emails][Emails Property] | `($)Emails`, with no value | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value |
+
+##### Result
+
+`($)Emails` is set to the 25 newest matching emails, keyed by their immutable [Id][]. Each [OutlookEmail][] has its [Body][] as HTML.
+
+As 40 emails match, which is more than [Max Results][MaxResults Property] (`25`), `($)NextPageBookmark` is set to a bookmark for the next page, such as `"eyJ0IjoiMjAyNi0xMC0xOFQwOTo0MjoxNyswMDowMCIsInMiOjAsImkiOlsiS1hJemV6TTZMVEQzIl0sImYiOiI0MVduOU1BTUJmb3o2Y3hrTDd5b0dnPT0ifQ=="`.
+
+#### Second Run
+
+The block is run again with the same properties. `($)NextPageBookmark` now holds the bookmark returned by the first run, so the block carries on from where the first page ended.
+
+Before the second run, the emails in `($)Emails` should be processed or copied to a different variable as the next run will overwrite `($)Emails`.
+
+##### Properties
+
+| Property | Value | Notes |
+|--------------------|---------------------------|------------------------------------------|
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Projects/Invoices"` | `($)MailFolder` is a variable of type [String][]<br><br>The folder is commonly given as a `/` separated path of folder display names, as it is here. For all the ways a folder can be given, see [Mail Folder][MailFolder Property]. |
+| [Search][Search Property] | `($)Search`, with value:<br><br>To: `null`<br>From: `null`<br>Cc: `null`<br>Bcc: `null`<br>Subject: contains `"invoice"`<br>Body: `null`<br>Attachment Name: `null`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>Subject uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: new TextToFindAdvanced(startsWith: null, contains: "invoice", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when its subject contains `invoice`, ignoring case.<br><br>The other parts are `null`, so they are not searched. |
+| [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.All` | `($)ReadState` is a variable of type [EmailReadState][] |
+| [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-10-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Received Before][ReceivedBefore Property] | `($)ReceivedBefore`, with value of [DateTimeOffset][] that has a text representation of `2026-10-31T23:59:59+00:00` | `($)ReceivedBefore` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Max Results][MaxResults Property] | `($)MaxResults`, with value `25` | `($)MaxResults` is a variable of type [Nullable][]&lt;[Int32][]&gt; |
+| [Page Bookmark][PageBookmark Property] | `($)NextPageBookmark`, with value `"eyJ0IjoiMjAyNi0xMC0xOFQwOTo0MjoxNyswMDowMCIsInMiOjAsImkiOlsiS1hJemV6TTZMVEQzIl0sImYiOiI0MVduOU1BTUJmb3o2Y3hrTDd5b0dnPT0ifQ=="` | `($)NextPageBookmark` is a variable of type [String][]<br><br>`($)NextPageBookmark` holds the bookmark returned by the first run, so the block carries on from the last email on the first page. The bookmark must be passed back as it was returned.<br><br>A bookmark can only be used with the same [Mailbox][Mailbox Property], [Mail Folder][MailFolder Property], [Search][Search Property], [Read State][ReadState Property] and [Sort Order][SortOrder Property] it was returned for. |
+| [Next Page Bookmark][NextPageBookmark Property] | `($)NextPageBookmark`, with value `"eyJ0IjoiMjAyNi0xMC0xOFQwOTo0MjoxNyswMDowMCIsInMiOjAsImkiOlsiS1hJemV6TTZMVEQzIl0sImYiOiI0MVduOU1BTUJmb3o2Y3hrTDd5b0dnPT0ifQ=="` | `($)NextPageBookmark` is an output variable that will be set to `null`, because only 15 matching emails are left, which is fewer than [Max Results][MaxResults Property] (`25`). |
+| [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.NewestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
+| [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `true` | `($)IncludeBody` is a variable of type [Boolean][] |
+| [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.Html` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][] |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `false` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][]<br><br>As `($)IncludeAttachmentDetails` is `false`, the [Attachments][] of each email is empty. [Has Attachments][] is still set. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [Emails][Emails Property] | `($)Emails`, with value of the 25 emails returned by the first run | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value, replacing the emails returned by the first run |
+
+##### Result
+
+`($)Emails` is set to the remaining 15 matching emails, newest first, replacing the 25 emails returned by the first run.
+
+As fewer than [Max Results][MaxResults Property] (`25`) matching emails were left, `($)NextPageBookmark` is set to `null`, so there are no more pages.
+
+***
+
+### Get emails with their attachment details
+
+This example reads the emails in `Inbox` that were sent by a `fabrikam.com` address during November 2026, newest first. Each email includes the details of its attachments, but not its body. In this example, 2 emails match.
+
+#### Properties
+
+| Property | Value | Notes |
+|--------------------|---------------------------|------------------------------------------|
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Inbox"` | `($)MailFolder` is a variable of type [String][]<br><br>`Inbox` is a well-known folder name. A folder is also commonly given as a `/` separated path of folder display names, such as `Projects/Invoices`. For all the ways a folder can be given, see [Mail Folder][MailFolder Property]. |
+| [Search][Search Property] | `($)Search`, with value:<br><br>To: `null`<br>From: ends with `"@fabrikam.com"`<br>Cc: `null`<br>Bcc: `null`<br>Subject: `null`<br>Body: `null`<br>Attachment Name: `null`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>From uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: new TextToFindAdvanced(startsWith: null, contains: null, endsWith: "@fabrikam.com", searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when its sender's address or display name ends with `@fabrikam.com`, ignoring case.<br><br>The other parts are `null`, so they are not searched. |
+| [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.All` | `($)ReadState` is a variable of type [EmailReadState][] |
+| [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-11-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Received Before][ReceivedBefore Property] | `($)ReceivedBefore`, with value of [DateTimeOffset][] that has a text representation of `2026-11-30T23:59:59+00:00` | `($)ReceivedBefore` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Max Results][MaxResults Property] | `($)MaxResults`, with value `10` | `($)MaxResults` is a variable of type [Nullable][]&lt;[Int32][]&gt; |
+| [Page Bookmark][PageBookmark Property] | `($)NextPageBookmark`, with value `null` | `($)NextPageBookmark` is a variable of type [String][]<br><br>As `($)NextPageBookmark` is `null`, the first page of matching emails is returned. |
+| [Next Page Bookmark][NextPageBookmark Property] | `($)NextPageBookmark`, with no value | `($)NextPageBookmark` is a variable that will be set to `null`, because only 2 emails match, which is fewer than [Max Results][MaxResults Property] (`10`). |
+| [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.NewestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
+| [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `false` | `($)IncludeBody` is a variable of type [Boolean][]<br><br>As `($)IncludeBody` is `false`, the [Body][] and [Body Format][OutlookEmail Body Format] of each email are `null`. |
+| [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.AsStored` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][]<br><br>As `($)IncludeBody` is `false` and `($)Search` does not match on the body, the body is not read, so `($)BodyFormat` is not used. |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `true` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][]<br><br>As `($)IncludeAttachmentDetails` is `true`, the [Attachments][] of each email are set to the details of its attachments. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials is searched. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [Emails][Emails Property] | `($)Emails`, with no value | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value |
+
+#### Result
+
+`($)Emails` is set to the following, newest first. Each key is the immutable [Id][] of the email:
+
+```json
+{
+  "AAMkAGEmail1": {
+    "Id": "AAMkAGEmail1",
+    "From": {"Name": "Fabrikam Billing", "Address": "billing@fabrikam.com"},
+    "To": [{"Name": "Accounts", "Address": "accounts@contoso.com"}],
+    "Cc": [],
+    "Bcc": [],
+    "Subject": "Invoice INV-004213",
+    "BodyFormat": null,
+    "Body": null,
+    "Importance": "EmailMessagePriority.Normal",
+    "ReceivedDateTime": "2026-11-17T09:15:42+00:00",
+    "IsRead": false,
+    "HasAttachments": true,
+    "Attachments": [
+      {
+        "Id": "AAMkAGAttachment1",
+        "Name": "invoice.pdf",
+        "ContentType": "application/pdf",
+        "Size": 48213,
+        "IsInline": false,
+        "AttachmentType": "OutlookAttachmentType.File",
+        "IsDownloadable": true
+      },
+      {
+        "Id": "AAMkAGAttachment2",
+        "Name": "receipt.pdf",
+        "ContentType": "application/pdf",
+        "Size": 20517,
+        "IsInline": false,
+        "AttachmentType": "OutlookAttachmentType.File",
+        "IsDownloadable": true
+      },
+      {
+        "Id": "AAMkAGAttachment4",
+        "Name": "logo.png",
+        "ContentType": "image/png",
+        "Size": 7342,
+        "IsInline": true,
+        "AttachmentType": "OutlookAttachmentType.File",
+        "IsDownloadable": true
+      }
+    ]
+  },
+  "AAMkAGEmail2": {
+    "Id": "AAMkAGEmail2",
+    "From": {"Name": "Fabrikam Accounts", "Address": "accounts@fabrikam.com"},
+    "To": [{"Name": "Accounts", "Address": "accounts@contoso.com"}],
+    "Cc": [],
+    "Bcc": [],
+    "Subject": "Quarterly review meeting",
+    "BodyFormat": null,
+    "Body": null,
+    "Importance": "EmailMessagePriority.Normal",
+    "ReceivedDateTime": "2026-11-16T14:03:10+00:00",
+    "IsRead": true,
+    "HasAttachments": true,
+    "Attachments": [
+      {
+        "Id": "AAMkAGAttachment3",
+        "Name": "agenda",
+        "ContentType": null,
+        "Size": 15872,
+        "IsInline": false,
+        "AttachmentType": "OutlookAttachmentType.Item",
+        "IsDownloadable": true
+      }
+    ]
+  }
+}
+```
+
+The attachments on these emails are:
+
+- `invoice.pdf` and `receipt.pdf` are [File][] attachments.
+- `logo.png` is a [File][] attachment that is inline, as it is an image shown in the body of the email.
+- `agenda` is an [Item][] attachment, an attached event. It has no extension and no content type of its own.
+
+The [Body][] and [Body Format][OutlookEmail Body Format] of each email are `null`, as `($)IncludeBody` is `false`.
+
+As only 2 emails match, which is fewer than [Max Results][MaxResults Property] (`10`), `($)NextPageBookmark` is set to `null`.
+
+The [Id][] of each email and the [Id][Attachment Id] of each attachment can be used to download the attachments with [Download Attachment Using Microsoft 365][] or [Download Attachments Using Microsoft 365][].
+
+***
+
+### Get emails from a shared mailbox
+
+This example reads up to 10 unread emails in the `Inbox` of the shared mailbox `orders@contoso.com` that were received during November 2026 and whose subject contains `order`, newest first. Each email includes its body as plain text.
+
+#### Properties
+
+| Property | Value | Notes |
+|--------------------|---------------------------|------------------------------------------|
+| [Mail Folder][MailFolder Property] | `($)MailFolder`, with value `"Inbox"` | `($)MailFolder` is a variable of type [String][]<br><br>`Inbox` is a well-known folder name. A folder is also commonly given as a `/` separated path of folder display names, such as `Projects/Invoices`. For all the ways a folder can be given, see [Mail Folder][MailFolder Property]. |
+| [Search][Search Property] | `($)Search`, with value:<br><br>To: `null`<br>From: `null`<br>Cc: `null`<br>Bcc: `null`<br>Subject: contains `"order"`<br>Body: `null`<br>Attachment Name: `null`<br>Comparison Type: `StringComparison.OrdinalIgnoreCase`<br><br>Subject uses `SearchOptions.LiteralText`.<br><br>In this example `($)Search` has been set up using the following [Expression][]:<br><br>`new EmailSearchSettings(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`to: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`from: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`cc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`bcc: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`subject: new TextToFindAdvanced(startsWith: null, contains: "order", endsWith: null, searchOptions: SearchOptions.LiteralText),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`body: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`attachmentName: null,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`comparisonType: StringComparison.OrdinalIgnoreCase)` | `($)Search` is a variable of type [EmailSearchSettings][]<br><br>An email is only returned when its subject contains `order`, ignoring case.<br><br>The other parts are `null`, so they are not searched. |
+| [Read State][ReadState Property] | `($)ReadState`, with value `EmailReadState.Unread` | `($)ReadState` is a variable of type [EmailReadState][] |
+| [Received After][ReceivedAfter Property] | `($)ReceivedAfter`, with value of [DateTimeOffset][] that has a text representation of `2026-11-01T00:00:00+00:00` | `($)ReceivedAfter` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Received Before][ReceivedBefore Property] | `($)ReceivedBefore`, with value of [DateTimeOffset][] that has a text representation of `2026-11-30T23:59:59+00:00` | `($)ReceivedBefore` is a variable of type [Nullable][]&lt;[DateTimeOffset][]&gt; |
+| [Max Results][MaxResults Property] | `($)MaxResults`, with value `10` | `($)MaxResults` is a variable of type [Nullable][]&lt;[Int32][]&gt; |
+| [Page Bookmark][PageBookmark Property] | `($)NextPageBookmark`, with value `null` | `($)NextPageBookmark` is a variable of type [String][]<br><br>As `($)NextPageBookmark` is `null`, the first page of matching emails is returned. |
+| [Next Page Bookmark][NextPageBookmark Property] | `($)NextPageBookmark`, with no value | `($)NextPageBookmark` is a variable that will only be set to a [String][] value when more emails match than [Max Results][MaxResults Property] (`10`). Otherwise it is set to `null`. |
+| [Sort Order][SortOrder Property] | `($)SortOrder`, with value `EmailSortOrder.NewestFirst` | `($)SortOrder` is a variable of type [EmailSortOrder][] |
+| [Include Body][IncludeBody Property] | `($)IncludeBody`, with value `true` | `($)IncludeBody` is a variable of type [Boolean][] |
+| [Body Format][BodyFormat Property] | `($)BodyFormat`, with value `OutlookBodyFormat.Text` | `($)BodyFormat` is a variable of type [OutlookBodyFormat][] |
+| [Include Attachment Details][IncludeAttachmentDetails Property] | `($)IncludeAttachmentDetails`, with value `false` | `($)IncludeAttachmentDetails` is a variable of type [Boolean][]<br><br>As `($)IncludeAttachmentDetails` is `false`, the [Attachments][] of each email is empty. [Has Attachments][] is still set. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `"orders@contoso.com"` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is set, the shared mailbox `orders@contoso.com` is searched, rather than the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials. The mailbox is commonly given as the email address of a user or shared mailbox, as it is here. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property].<br><br>The client application in the credentials must have rights to read mail in this mailbox. |
+| [Credentials][Credentials Property] | `($)Credentials`, with value `{"ClientId": "clientId", "ClientSecret": "encryptedClientSecret", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCredentials(clientId: "clientId", clientSecret: "encryptedClientSecret", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCredentials][]<br><br>The [ClientSecret][ClientSecret Client Credentials] property in the [Microsoft365OAuthCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
+| [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
+| [Emails][Emails Property] | `($)Emails`, with no value | `($)Emails` is a variable that will be set to an [IDictionary][]&lt;[String][], [OutlookEmail][]&gt; value |
+
+#### Result
+
+`($)Emails` is set to 10 or fewer matching emails from the `Inbox` of `orders@contoso.com`, newest first, keyed by their immutable [Id][]. Each [OutlookEmail][] has its [Body][] as plain text.
+
+When 10 or fewer emails match, `($)NextPageBookmark` is set to `null`. When more emails match, `($)NextPageBookmark` is set to a bookmark. A bookmark returned for this mailbox can only be used to read the next page of this mailbox.
+
+To act on these emails with the [Delete Email Using Microsoft 365][], [Move Email Using Microsoft 365][], [Update Email Using Microsoft 365][] or [Download Attachment Using Microsoft 365][] blocks, set the Mailbox property of those blocks to the same shared mailbox.
 
 ***
 
@@ -263,6 +486,12 @@ The format the body of each email is requested in. See [OutlookBodyFormat][]. Us
 
 The mailbox to search. An empty or `null` value searches the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials.
 
+The mailbox can be:
+
+- The email address (primary SMTP address) of a user or shared mailbox, such as `orders@contoso.com`.
+- The user principal name of a user or shared mailbox, such as `orders@contoso.onmicrosoft.com`.
+- The object id of a user or shared mailbox, such as `9a5c0f6e-1b2d-4c3e-8f7a-6d5b4c3a2e1f`.
+
 | | |
 |----------|----------|
 | Data Type | [String][] |
@@ -401,7 +630,7 @@ The exceptions thrown by the block can be found below:
 
 ### Paging
 
-[Max Results][MaxResults Property] is the number of matching emails on one page, not the number of emails read from Microsoft 365 in one request. The block keeps reading until the page is full or the folder runs out of candidates. Pass [Next Page Bookmark][NextPageBookmark Property] back in as [Page Bookmark][PageBookmark Property] to continue. The folder is resolved again on every page, so a bookmark cannot choose a different folder.
+[Max Results][MaxResults Property] is the number of matching emails on one page, not the number of emails read from Microsoft 365 in one request. The block keeps reading until the page is full or the folder runs out of candidates. Pass [Next Page Bookmark][NextPageBookmark Property] back in as [Page Bookmark][PageBookmark Property] to continue. The folder is resolved again on every page, so a bookmark cannot choose a different folder. For an example, see [Get emails one page at a time][Paging Example].
 
 ### Known Limitations
 
@@ -424,6 +653,9 @@ The exceptions thrown by the block can be found below:
 [Credentials Property]: {{< ref "#credentials" >}}
 [Proxy Property]: {{< ref "#proxy" >}}
 [Emails Property]: {{< ref "#emails" >}}
+[Paging Example]: {{< ref "#get-emails-one-page-at-a-time" >}}
+[Attachment Details Example]: {{< ref "#get-emails-with-their-attachment-details" >}}
+[Shared Mailbox Example]: {{< ref "#get-emails-from-a-shared-mailbox" >}}
 
 [Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}
 [Output]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Output" >}}
@@ -450,6 +682,9 @@ The exceptions thrown by the block can be found below:
 [Has Attachments]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.HasAttachments" >}}
 [Attachments]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.Attachments" >}}
 [OutlookAttachment]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachment.MainDoc" >}}
+[Attachment Id]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachment.Id" >}}
+[File]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.File" >}}
+[Item]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.Item" >}}
 [EmailSearchSettings]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailSearchSettings.MainDoc" >}}
 [Comparison Type]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailSearchSettings.ComparisonType" >}}
 [EmailReadState]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailReadState.MainDoc" >}}
@@ -496,6 +731,7 @@ The exceptions thrown by the block can be found below:
 [Move Email Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.MoveEmail.MoveEmailUsingMicrosoft365.MainDoc" >}}
 [Update Email Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail.UpdateEmailUsingMicrosoft365.MainDoc" >}}
 [Download Attachment Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365.MainDoc" >}}
+[Download Attachments Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentsUsingMicrosoft365.MainDoc" >}}
 [Setting up an Outlook account for OAuth authentication using client credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpClientCredentialsOutlook" >}}
 [Setting up an Outlook account for OAuth authentication using certificate credentials]: {{< url path="Cortex.Reference.Concepts.WorkingWith.Email.Authentication.SettingUpCertificateCredentialsOutlook" >}}
 [SMTP]: {{< url path="Cortex.Reference.Glossary.P-T.SMTP" >}}

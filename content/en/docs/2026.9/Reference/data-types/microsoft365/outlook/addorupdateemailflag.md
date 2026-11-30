@@ -27,7 +27,7 @@ The `AddOrUpdateEmailFlag` data type is an [EmailFlag][] that flags an email, or
 
 ### Start Date Time
 
-The date and time the follow-up is due to start. Optional. Defaults to `DateTimeOffset.UtcNow`.
+The date and time the follow-up is due to start. Optional.
 
 | | |
 |--------------------|---------------------------|
@@ -38,7 +38,7 @@ The date and time the follow-up is due to start. Optional. Defaults to `DateTime
 
 ### Due Date Time
 
-The date and time the follow-up is due to be finished by. Optional. Defaults to `DateTimeOffset.UtcNow.AddDays(0)`.
+The date and time the follow-up is due to be finished by. Optional.
 
 | | |
 |--------------------|---------------------------|
@@ -62,9 +62,18 @@ Both dates are sent in UTC.
 
 ### Create an AddOrUpdateEmailFlag
 
+The following table shows some of the ways that an `AddOrUpdateEmailFlag` can be created.
+
 | Method | Example | Result | Editor&nbsp;Support | Notes |
 |-|-|-|-|-|
 | Use an `AddOrUpdateEmailFlag` constructor | `new AddOrUpdateEmailFlag(startDateTime: new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero), dueDateTime: new DateTimeOffset(2026, 11, 19, 12, 0, 0, TimeSpan.Zero))` | `{"StartDateTime": "2026-11-17T12:00:00+00:00", "DueDateTime": "2026-11-19T12:00:00+00:00"}` | Expression | [Start Date Time][StartDateTime Property] must be earlier than or equal to [Due Date Time][DueDateTime Property]. |
+
+An `AddOrUpdateEmailFlag` can also be created using the Literal Editor by filling in the necessary values for the following properties:
+
+| Property | Data Type | Example | Notes |
+|-|-|-|-|
+| `StartDateTime` | `Nullable<DateTimeOffset>` | `new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero)` | [Start Date Time][StartDateTime Property] defines the date and time the follow-up is due to start. It must be earlier than or equal to [Due Date Time][DueDateTime Property]. |
+| `DueDateTime` | `Nullable<DateTimeOffset>` | `new DateTimeOffset(2026, 11, 19, 12, 0, 0, TimeSpan.Zero)` | [Due Date Time][DueDateTime Property] defines the date and time the follow-up is due to be finished by. |
 
 ### Convert AddOrUpdateEmailFlag to Text
 
@@ -86,8 +95,10 @@ None
 
 ### Related Data Types
 
-- [EmailFlag][]
+- [CompleteEmailFlag][]
 - [DateTimeOffset][]
+- [EmailFlag][]
+- [RemoveEmailFlag][]
 
 ### Related Blocks
 
@@ -108,6 +119,8 @@ None
 [Nullable]: {{< url path="Cortex.Reference.DataTypes.Other.Nullable.MainDoc" >}}
 [DateTimeOffset]: {{< url path="Cortex.Reference.DataTypes.DateAndTime.DateTimeOffset.MainDoc" >}}
 [EmailFlag]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.EmailFlag.MainDoc" >}}
+[CompleteEmailFlag]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.CompleteEmailFlag.MainDoc" >}}
+[RemoveEmailFlag]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.RemoveEmailFlag.MainDoc" >}}
 
 [Advanced]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.AdvancedProperties.MainDoc" >}}
 [Expression]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.PropertyEditors.ExpressionEditor.MainDoc" >}}

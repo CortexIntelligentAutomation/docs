@@ -114,6 +114,18 @@ An `OutlookAttachment` is normally returned by [Get Emails Using Microsoft 365][
 |-|-|-|-|-|
 | Use an `OutlookAttachment` constructor | `new OutlookAttachment(id: "attachment-id", name: "invoice.pdf", contentType: "application/pdf", size: 1200, isInline: false, attachmentType: OutlookAttachmentType.File, isDownloadable: true)` | `{"Id": "attachment-id", "Name": "invoice.pdf", "ContentType": "application/pdf", "Size": 1200, "IsInline": false, "AttachmentType": 0, "IsDownloadable": true}` | Expression | |
 
+An `OutlookAttachment` can also be created using the Literal Editor by filling in the necessary values for the following properties:
+
+| Property | Data Type | Example | Notes |
+|-|-|-|-|
+| `Id` | `String` | `"attachment-id"` | [Id][Id Property] defines the identifier of the attachment, used to download it. |
+| `Name` | `String` | `"invoice.pdf"` | [Name][Name Property] defines the file name of the attachment. |
+| `ContentType` | `String` | `"application/pdf"` | [Content Type][Content Type Property] defines the MIME content type of the attachment. |
+| `Size` | `Int64` | `1200` | [Size][Size Property] defines the size of the attachment in bytes. |
+| `IsInline` | `Boolean` | `false` | [Is Inline][IsInline Property] defines whether the attachment is inline. |
+| `AttachmentType` | `OutlookAttachmentType` | `File` | [Attachment Type][AttachmentType Property] defines the kind of the attachment. |
+| `IsDownloadable` | `Boolean` | `true` | [Is Downloadable][IsDownloadable Property] defines whether the attachment has content that can be downloaded. |
+
 ### Convert OutlookAttachment to Text
 
 | Method | Example | Result | Editor&nbsp;Support | Notes |
@@ -122,7 +134,7 @@ An `OutlookAttachment` is normally returned by [Get Emails Using Microsoft 365][
 
 ### Content types
 
-[Content Type][Content Type Property] is the MIME type Microsoft 365 reports for the attachment. A file attachment has the type of that file. A [Reference][] attachment has the type of the file it links to. An [Item][] attachment has no content type.
+[Content Type][Content Type Property] is the MIME type Microsoft 365 reports for the attachment. A file attachment has the type of that file. A [Reference][] attachment has the type of the file it links to. An [Item][] attachment has no content type, so it is `null`.
 
 | Content type | Attachment |
 |-|-|
@@ -131,6 +143,7 @@ An `OutlookAttachment` is normally returned by [Get Emails Using Microsoft 365][
 | `image/jpeg` | A JPEG image. |
 | `text/plain` | A plain-text file. |
 | `application/vnd.openxmlformats-officedocument.wordprocessingml.document` | A Word document (`.docx`). |
+| `null` | An [Item][] attachment, such as an attached email, event or contact. |
 
 ### Property Editor Support
 
@@ -164,7 +177,12 @@ None
 None
 
 [Id Property]: {{< ref "#id" >}}
+[Name Property]: {{< ref "#name" >}}
 [Content Type Property]: {{< ref "#content-type" >}}
+[Size Property]: {{< ref "#size" >}}
+[IsInline Property]: {{< ref "#is-inline" >}}
+[AttachmentType Property]: {{< ref "#attachment-type" >}}
+[IsDownloadable Property]: {{< ref "#is-downloadable" >}}
 [Content types]: {{< ref "#content-types" >}}
 
 [Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}

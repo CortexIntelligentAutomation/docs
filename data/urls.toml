@@ -1676,6 +1676,7 @@
                             PageBookmark = "/docs/reference/blocks/microsoft365/outlook/get-emails/get-emails-using-microsoft365-block/#page-bookmark"
                             NextPageBookmark = "/docs/reference/blocks/microsoft365/outlook/get-emails/get-emails-using-microsoft365-block/#next-page-bookmark"
                             IncludeAttachmentDetails = "/docs/reference/blocks/microsoft365/outlook/get-emails/get-emails-using-microsoft365-block/#include-attachment-details"
+                            SharedMailboxExample = "/docs/reference/blocks/microsoft365/outlook/get-emails/get-emails-using-microsoft365-block/#get-emails-from-a-shared-mailbox"
                     [Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail]
                         [Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail.DeleteEmailUsingMicrosoft365]
                             MainDoc = "/docs/reference/blocks/microsoft365/outlook/delete-email/delete-email-using-microsoft365-block"

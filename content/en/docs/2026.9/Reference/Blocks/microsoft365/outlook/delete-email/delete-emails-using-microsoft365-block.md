@@ -38,7 +38,7 @@ For more information on:
 |--------------------|---------------------------|------------------------------------------|
 | [Message Ids][MessageIds Property] | `($)MessageIds`, with value `["AAMkAGEmail1", "AAMkAGEmail2", "AAMkAGEmail3"]` | `($)MessageIds` is a variable of type [IEnumerable][]&lt;[String][]&gt;<br><br>The [Ids][Id] of [OutlookEmail][] values returned by [Get Emails Using Microsoft 365][], such as the keys of its `($)Emails` output (i.e. `($)Emails.Keys`). |
 | [Deletion Type][DeletionType Property] | `($)DeletionType`, with value `EmailDeletionType.MoveToDeletedItems` | `($)DeletionType` is a variable of type [EmailDeletionType][] |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 
@@ -68,7 +68,7 @@ For more information on:
 |--------------------|---------------------------|------------------------------------------|
 | [Message Ids][MessageIds Property] | `($)MessageIds`, with value `["AAMkAGEmail1", "AAMkAGEmail2", "AAMkAGEmail3"]` | `($)MessageIds` is a variable of type [IEnumerable][]&lt;[String][]&gt;<br><br>The [Ids][Id] of [OutlookEmail][] values returned by [Get Emails Using Microsoft 365][], such as the keys of its `($)Emails` output (i.e. `($)Emails.Keys`). |
 | [Deletion Type][DeletionType Property] | `($)DeletionType`, with value `EmailDeletionType.Permanent` | `($)DeletionType` is a variable of type [EmailDeletionType][] |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 
@@ -109,6 +109,12 @@ How each email is deleted. See [EmailDeletionType][]. The same value is applied 
 ### Mailbox
 
 The mailbox holding the emails. An empty or `null` value uses the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials. The mailbox is read once before any email is deleted, so a mailbox that does not exist fails the block once rather than once per email.
+
+The mailbox can be:
+
+- The email address (primary SMTP address) of a user or shared mailbox, such as `orders@contoso.com`.
+- The user principal name of a user or shared mailbox, such as `orders@contoso.onmicrosoft.com`.
+- The object id of a user or shared mailbox, such as `9a5c0f6e-1b2d-4c3e-8f7a-6d5b4c3a2e1f`.
 
 | | |
 |----------|----------|
@@ -292,3 +298,4 @@ None
 
 [Get Emails Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.MainDoc" >}}
 [Delete Email Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DeleteEmail.DeleteEmailUsingMicrosoft365.MainDoc" >}}
+[Shared Mailbox Example]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.SharedMailboxExample" >}}

@@ -41,11 +41,11 @@ For more information on:
 | [Message Ids][MessageIds Property] | `($)MessageIds`, with value `["AAMkAGEmail1", "AAMkAGEmail2", "AAMkAGEmail3"]` | `($)MessageIds` is a variable of type [IEnumerable][]&lt;[String][]&gt;<br><br>The [Ids][Id] of [OutlookEmail][] values returned by [Get Emails Using Microsoft 365][], such as the keys of its `($)Emails` output (i.e. `($)Emails.Keys`). |
 | [Is Read][IsRead Property] | `($)IsRead`, with value `true` | `($)IsRead` is a variable of type [Nullable][]&lt;[Boolean][]&gt; |
 | [Importance][Importance Property] | `($)Importance`, with value `EmailMessagePriority.Urgent` | `($)Importance` is a variable of type [Nullable][]&lt;[EmailMessagePriority][]&gt;<br><br>`Urgent` is set as high importance. |
-| [Flag][Flag Property] | `($)Flag`, with value `{"StartDateTime": "2026-11-17T12:00:00+00:00", "DueDateTime": "2026-11-19T12:00:00+00:00"}`<br><br>In this example `($)Flag` has been set up using the following [Expression][]:<br><br>`new AddOrUpdateEmailFlag(startDateTime: new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero), dueDateTime: new DateTimeOffset(2026, 11, 19, 12, 0, 0, TimeSpan.Zero))` | `($)Flag` is a variable of type [AddOrUpdateEmailFlag][] |
+| [Flag][Flag Property] | `($)Flag`, with value `{"StartDateTime": "2026-11-17T12:00:00+00:00", "DueDateTime": "2026-11-19T12:00:00+00:00"}`<br><br>In this example `($)Flag` has been set up using the following [Expression][]:<br><br>`new AddOrUpdateEmailFlag(startDateTime: new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero), dueDateTime: new DateTimeOffset(2026, 11, 19, 12, 0, 0, TimeSpan.Zero))` | `($)Flag` is a variable of type [AddOrUpdateEmailFlag][]<br><br>Other flag types are available, such as one to complete or remove the flag. For all the flag types that can be used, see [Flag][Flag Property]. |
 | [Focus][Focus Property] | `($)Focus`, with value `EmailFocus.Focused` | `($)Focus` is a variable of type [Nullable][]&lt;[EmailFocus][]&gt; |
 | [Categories][Categories Property] | `($)Categories`, with value `["Invoices"]` | `($)Categories` is a variable of type [IEnumerable][]&lt;[String][]&gt; |
 | [Append Categories][AppendCategories Property] | `($)AppendCategories`, with value `true` | `($)AppendCategories` is a variable of type [Boolean][]<br><br>As `($)AppendCategories` is `true`, `Invoices` is added to the categories each email already has. |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 
@@ -97,7 +97,7 @@ The importance to set on each email. `null` leaves it unchanged. See [EmailMessa
 
 ### Flag
 
-The follow-up flag to set on each email. `null` leaves each flag unchanged. See [EmailFlag][], [AddOrUpdateEmailFlag][], [CompleteEmailFlag][] and [RemoveEmailFlag][].
+The follow-up flag to set on each email. `null` leaves each flag unchanged. See [AddOrUpdateEmailFlag][], [CompleteEmailFlag][] and [RemoveEmailFlag][].
 
 A flag can be set up using the [Literal Editor][Literal] by choosing [AddOrUpdateEmailFlag][], [CompleteEmailFlag][] or [RemoveEmailFlag][] and filling in its properties. See [Switching Type][].
 
@@ -148,6 +148,12 @@ The categories to set on each email. `null` leaves them unchanged.
 ### Mailbox
 
 The mailbox holding the emails. An empty or `null` value uses the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials. The mailbox is read once before any email is updated.
+
+The mailbox can be:
+
+- The email address (primary SMTP address) of a user or shared mailbox, such as `orders@contoso.com`.
+- The user principal name of a user or shared mailbox, such as `orders@contoso.onmicrosoft.com`.
+- The object id of a user or shared mailbox, such as `9a5c0f6e-1b2d-4c3e-8f7a-6d5b4c3a2e1f`.
 
 | | |
 |----------|----------|
@@ -348,3 +354,4 @@ None
 [Immutable identifier]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookEmail.ImmutableIdentifier" >}}
 [Get Emails Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.MainDoc" >}}
 [Update Email Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.UpdateEmail.UpdateEmailUsingMicrosoft365.MainDoc" >}}
+[Shared Mailbox Example]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.SharedMailboxExample" >}}

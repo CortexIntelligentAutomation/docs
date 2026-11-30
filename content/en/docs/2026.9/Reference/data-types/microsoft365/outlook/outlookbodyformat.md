@@ -38,7 +38,7 @@ The `OutlookBodyFormat` data type sets the format in which [Get Emails Using Mic
 |-|-|
 | **Name:**    | AsStored |
 | **Value:**   | [Int32][] with value `0` |
-| **Notes:**   | Returns the body in the format it is stored in, without converting it. |
+| **Notes:**   | Returns the body in the format it is stored in Outlook as, without converting it. |
 
 ### Text
 

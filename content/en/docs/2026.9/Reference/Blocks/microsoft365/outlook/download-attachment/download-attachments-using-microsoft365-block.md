@@ -44,7 +44,7 @@ For more information on:
 | [Destination Folder Path][DestinationFolderPath Property] | `($)DestinationFolderPath`, with value `@"C:\Attachments"` | `($)DestinationFolderPath` is a variable of type [String][]<br><br>The folder is created when it does not exist. See [File & Folder Paths][]. |
 | [Include Inline Attachments][IncludeInlineAttachments Property] | `($)IncludeInlineAttachments`, with value `false` | `($)IncludeInlineAttachments` is a variable of type [Boolean][]<br><br>As `($)IncludeInlineAttachments` is `false`, inline attachments, such as images embedded in the body of `AAMkAGEmail1`, are skipped. An attachment asked for by id is downloaded whether or not it is inline. |
 | [Overwrite][Overwrite Property] | `($)Overwrite`, with value `null` | `($)Overwrite` is a variable of type [Nullable][]&lt;[Boolean][]&gt;<br><br>As `($)Overwrite` is `null`, a file that already has an attachment's name is kept, and the attachment is saved as `name (1).ext`. |
-| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. |
+| [Mailbox][Mailbox Property] | `($)Mailbox`, with value `null` | `($)Mailbox` is a variable of type [String][]<br><br>As `($)Mailbox` is `null`, the mailbox of the user in [Object Id][ObjectId Certificate Credentials] on the credentials is used. A mailbox is also commonly given as the email address of a user or shared mailbox, such as `orders@contoso.com`. For all the ways a mailbox can be given, see [Mailbox][Mailbox Property]. For an example that accesses a different mailbox, see [Get emails from a shared mailbox][Shared Mailbox Example]. |
 | [Credentials][Credentials Property] | `($)Credentials`, with value `{"CertificatePath": "C:\\certificate.pfx", "CertificatePassword": "encryptedPassword", "ClientId": "clientId", "TenantId": "tenantId", "ObjectId": "objectId"}`<br><br>In this example `($)Credentials` has been set up using the following [Expression][]:<br><br> `new Microsoft365OAuthCertificateCredentials(certificatePath: @"C:\certificate.pfx", certificatePassword: "encryptedPassword", clientId: "clientId", tenantId: "tenantId", objectId: "objectId")` | `($)Credentials` is a variable of type [Microsoft365OAuthCertificateCredentials][]<br><br>The [Certificate Password][] property in the [Microsoft365OAuthCertificateCredentials][] must be encrypted, for more information on how to encrypt the password, see [EncryptedText][]. |
 | [Proxy][Proxy Property] | `($)Proxy`, with value `null` | `($)Proxy` is a variable of type [ProxySessionDetails][]<br><br>As `($)Proxy` is `null`, the requests are sent to Microsoft 365 directly. |
 | [File Paths][FilePaths Property] | `($)FilePaths`, with no value | `($)FilePaths` is a variable that will be set to an [IDictionary][]&lt;[String][], [IDictionary][]&lt;[String][], [String][]&gt;&gt; value |
@@ -136,6 +136,12 @@ What happens when a file with an attachment's name already exists.
 ### Mailbox
 
 The mailbox holding the emails. An empty or `null` value uses the mailbox of the user in [Object Id][ObjectId Client Credentials] on the credentials. The mailbox is read once before any attachment is downloaded.
+
+The mailbox can be:
+
+- The email address (primary SMTP address) of a user or shared mailbox, such as `orders@contoso.com`.
+- The user principal name of a user or shared mailbox, such as `orders@contoso.onmicrosoft.com`.
+- The object id of a user or shared mailbox, such as `9a5c0f6e-1b2d-4c3e-8f7a-6d5b4c3a2e1f`.
 
 | | |
 |----------|----------|
@@ -302,72 +308,6 @@ For example, if `AAMkAGAttachment9` is not an attachment of `AAMkAGEmail1`, the 
 
 A problem creating the [Destination Folder Path][DestinationFolderPath Property] is recorded against every email, and nothing is downloaded.
 
-### Setting up Attachment Ids
-
-In the following examples, `($)Emails` is the output of a [Get Emails Using Microsoft 365][] block with [Include Attachment Details][] set to `true`.
-
-#### Download every attachment on every email
-
-```csharp
-($)Emails.ToDictionary(
-    email => email.Key,
-    email => (IEnumerable<string>)null)
-```
-
-A `null` value skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`.
-
-#### Download every downloadable attachment on one email
-
-`($)MessageId` is the message id of the email to download the attachments from.
-
-```csharp
-($)Emails
-    .Where(email => email.Key == ($)MessageId)
-    .ToDictionary(
-        email => email.Key,
-        email => email.Value.Attachments
-            .Where(attachment => attachment.IsDownloadable)
-            .Select(attachment => attachment.Id))
-```
-
-#### Download attachments of one type on every email
-
-This keeps [File][Attachment Type File] attachments. The same expression with `OutlookAttachmentType.Item` keeps attached emails, events and contacts.
-
-```csharp
-($)Emails
-    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File))
-    .ToDictionary(
-        email => email.Key,
-        email => email.Value.Attachments
-            .Where(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File)
-            .Select(attachment => attachment.Id))
-```
-
-#### Download attachments with a specific name on every email
-
-```csharp
-($)Emails
-    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && string.Equals(attachment.Name, "invoice.pdf", StringComparison.OrdinalIgnoreCase)))
-    .ToDictionary(
-        email => email.Key,
-        email => email.Value.Attachments
-            .Where(attachment => attachment.IsDownloadable && string.Equals(attachment.Name, "invoice.pdf", StringComparison.OrdinalIgnoreCase))
-            .Select(attachment => attachment.Id))
-```
-
-#### Download attachments with a specific extension on every email
-
-```csharp
-($)Emails
-    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)))
-    .ToDictionary(
-        email => email.Key,
-        email => email.Value.Attachments
-            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
-            .Select(attachment => attachment.Id))
-```
-
 ### File names
 
 The file is named after the attachment. Microsoft 365 returns that name as the sender's system gave it, so it can contain characters Windows does not allow in a file name. This is most common for an attached email, whose name is its subject, for example `RE: Budget?`.
@@ -379,6 +319,352 @@ Trailing spaces and periods are removed, because Windows drops them from a file 
 A file name Windows reserves, such as `con.pdf`, is saved with `_` inserted before the extension, for example `con_.pdf`. The reserved names are `CON`, `PRN`, `AUX`, `NUL`, `COM0`–`COM9` and `LPT0`–`LPT9`, in any case, with or without an extension.
 
 The characters are replaced before the name is compared with the files already in the folder, so `a:b.pdf` and `a?b.pdf` are both saved as `a_b.pdf`. [Overwrite][Overwrite Property] decides that clash the same way as any other. An [Item][] attachment, such as an attached email, event or contact, has no extension of its own, so the block chooses one from its content once the characters have been replaced: `.ics` for an event, `.vcf` for a contact, and `.eml` for an email or any other kind of item. For example, an attached email with the subject `RE: Budget?` is saved as `RE_ Budget_.eml`.
+
+### Setting up Attachment Ids
+
+In the following examples, `($)Emails` is the output of a [Get Emails Using Microsoft 365][] block with [Include Attachment Details][] set to `true`.
+
+Each expression that picks attachments by their details only keeps attachments whose `IsDownloadable` is `true`, because a [Reference][] attachment asked for by its id cannot be downloaded.
+
+#### All emails
+
+These examples download attachments from every email in `($)Emails`. When attachments are picked by their details, emails without a matching attachment are left out.
+
+##### Every attachment
+
+```csharp
+($)Emails.ToDictionary(
+    email => email.Key,
+    email => (IEnumerable<string>)null)
+```
+
+A `null` value downloads every attachment on the email that can be downloaded. It skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`.
+
+##### Attachments whose name contains text
+
+This downloads the attachments whose name contains `invoice`, ignoring case.
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase)))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments with a specific extension
+
+This downloads the attachments whose name ends with `.pdf`, ignoring case.
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments of one type
+
+This downloads the [File][Attachment Type File] attachments. The same expression with `OutlookAttachmentType.Item` downloads the [Item][] attachments, such as attached emails, events and contacts. [Reference][] and [Unknown][] attachments cannot be downloaded, so they are left out by `attachment.IsDownloadable`. For all the attachment types, see [Attachment types][].
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File)
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments up to a size
+
+This downloads the attachments that are 5 MB or smaller. The size of an attachment is in bytes, so 5 MB is `5 * 1024 * 1024`.
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.Size <= 5 * 1024 * 1024))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Size <= 5 * 1024 * 1024)
+            .Select(attachment => attachment.Id))
+```
+
+For a different size, replace `attachment.Size <= 5 * 1024 * 1024` in both places with one of the following:
+
+| Attachments | Condition |
+|-|-|
+| 500 KB or smaller | `attachment.Size <= 500 * 1024` |
+| 1 MB or smaller | `attachment.Size <= 1024 * 1024` |
+| 25 MB or smaller | `attachment.Size <= 25 * 1024 * 1024` |
+| Larger than 10 MB | `attachment.Size > 10 * 1024 * 1024` |
+| Between 1 MB and 5 MB | `attachment.Size >= 1024 * 1024 && attachment.Size <= 5 * 1024 * 1024` |
+
+##### Inline attachments
+
+This downloads only the inline attachments, such as images shown in the body of the email. An attachment asked for by its id is downloaded whether or not it is inline, so [Include Inline Attachments][IncludeInlineAttachments Property] does not need to be `true`.
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.IsInline))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.IsInline)
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments matching several details
+
+This downloads the attachments whose name contains `invoice`, ignoring case, that are 5 MB or smaller, and that are not inline. The details are joined with `&&`, so an attachment is only downloaded when it matches all of them. Any of the details in the examples above can be combined in the same way.
+
+```csharp
+($)Emails
+    .Where(email => email.Value.Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase) && attachment.Size <= 5 * 1024 * 1024 && !attachment.IsInline))
+    .ToDictionary(
+        email => email.Key,
+        email => email.Value.Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase) && attachment.Size <= 5 * 1024 * 1024 && !attachment.IsInline)
+            .Select(attachment => attachment.Id))
+```
+
+#### Several emails
+
+In these examples, `($)MessageIds` is a list of the message ids of the emails to download the attachments from, such as `new List<string>(){ "AAMkAGEmail1", "AAMkAGEmail2" }`. Each message id must be one of the keys in `($)Emails`, and must only appear once. When attachments are picked by their details, emails without a matching attachment are left out.
+
+##### Every attachment
+
+```csharp
+($)MessageIds.ToDictionary(
+    messageId => messageId,
+    messageId => (IEnumerable<string>)null)
+```
+
+A `null` value downloads every attachment on the email that can be downloaded. It skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`. This expression does not use `($)Emails`, so [Include Attachment Details][] does not need to be `true`.
+
+##### Attachments whose name contains text
+
+This downloads the attachments whose name contains `invoice`, ignoring case.
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase)))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments with a specific extension
+
+This downloads the attachments whose name ends with `.pdf`, ignoring case.
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments of one type
+
+This downloads the [File][Attachment Type File] attachments. The same expression with `OutlookAttachmentType.Item` downloads the [Item][] attachments, such as attached emails, events and contacts. [Reference][] and [Unknown][] attachments cannot be downloaded, so they are left out by `attachment.IsDownloadable`. For all the attachment types, see [Attachment types][].
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File)
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments up to a size
+
+This downloads the attachments that are 5 MB or smaller. The size of an attachment is in bytes, so 5 MB is `5 * 1024 * 1024`.
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.Size <= 5 * 1024 * 1024))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Size <= 5 * 1024 * 1024)
+            .Select(attachment => attachment.Id))
+```
+
+For a different size, replace `attachment.Size <= 5 * 1024 * 1024` in both places with one of the following:
+
+| Attachments | Condition |
+|-|-|
+| 500 KB or smaller | `attachment.Size <= 500 * 1024` |
+| 1 MB or smaller | `attachment.Size <= 1024 * 1024` |
+| 25 MB or smaller | `attachment.Size <= 25 * 1024 * 1024` |
+| Larger than 10 MB | `attachment.Size > 10 * 1024 * 1024` |
+| Between 1 MB and 5 MB | `attachment.Size >= 1024 * 1024 && attachment.Size <= 5 * 1024 * 1024` |
+
+##### Inline attachments
+
+This downloads only the inline attachments, such as images shown in the body of the email. An attachment asked for by its id is downloaded whether or not it is inline, so [Include Inline Attachments][IncludeInlineAttachments Property] does not need to be `true`.
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.IsInline))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.IsInline)
+            .Select(attachment => attachment.Id))
+```
+
+##### Attachments matching several details
+
+This downloads the attachments whose name contains `invoice`, ignoring case, that are 5 MB or smaller, and that are not inline. The details are joined with `&&`, so an attachment is only downloaded when it matches all of them. Any of the details in the examples above can be combined in the same way.
+
+```csharp
+($)MessageIds
+    .Where(messageId => ($)Emails[messageId].Attachments.Any(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase) && attachment.Size <= 5 * 1024 * 1024 && !attachment.IsInline))
+    .ToDictionary(
+        messageId => messageId,
+        messageId => ($)Emails[messageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase) && attachment.Size <= 5 * 1024 * 1024 && !attachment.IsInline)
+            .Select(attachment => attachment.Id))
+```
+
+#### One email
+
+In these examples, `($)MessageId` is the message id of the email to download the attachments from, such as `"AAMkAGEmail1"`, and must be one of the keys in `($)Emails`. When no attachment on the email matches, nothing is downloaded and the entry for the email in [File Paths][FilePaths Property] is empty.
+
+##### Every attachment
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        null
+    }
+}
+```
+
+A `null` value downloads every attachment on the email that can be downloaded. It skips inline attachments unless [Include Inline Attachments][IncludeInlineAttachments Property] is `true`. This is the default value of [Attachment Ids][AttachmentIds Property], and does not use `($)Emails`.
+
+##### Attachments whose name contains text
+
+This downloads the attachments whose name contains `invoice`, ignoring case.
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id)
+    }
+}
+```
+
+##### Attachments with a specific extension
+
+This downloads the attachments whose name ends with `.pdf`, ignoring case.
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+            .Select(attachment => attachment.Id)
+    }
+}
+```
+
+##### Attachments of one type
+
+This downloads the [File][Attachment Type File] attachments. The same expression with `OutlookAttachmentType.Item` downloads the [Item][] attachments, such as attached emails, events and contacts. [Reference][] and [Unknown][] attachments cannot be downloaded, so they are left out by `attachment.IsDownloadable`. For all the attachment types, see [Attachment types][].
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.AttachmentType == OutlookAttachmentType.File)
+            .Select(attachment => attachment.Id)
+    }
+}
+```
+
+##### Attachments up to a size
+
+This downloads the attachments that are 5 MB or smaller. The size of an attachment is in bytes, so 5 MB is `5 * 1024 * 1024`.
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Size <= 5 * 1024 * 1024)
+            .Select(attachment => attachment.Id)
+    }
+}
+```
+
+For a different size, replace `attachment.Size <= 5 * 1024 * 1024` with one of the following:
+
+| Attachments | Condition |
+|-|-|
+| 500 KB or smaller | `attachment.Size <= 500 * 1024` |
+| 1 MB or smaller | `attachment.Size <= 1024 * 1024` |
+| 25 MB or smaller | `attachment.Size <= 25 * 1024 * 1024` |
+| Larger than 10 MB | `attachment.Size > 10 * 1024 * 1024` |
+| Between 1 MB and 5 MB | `attachment.Size >= 1024 * 1024 && attachment.Size <= 5 * 1024 * 1024` |
+
+##### Inline attachments
+
+This downloads only the inline attachments, such as images shown in the body of the email. An attachment asked for by its id is downloaded whether or not it is inline, so [Include Inline Attachments][IncludeInlineAttachments Property] does not need to be `true`.
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.IsInline)
+            .Select(attachment => attachment.Id)
+    }
+}
+```
+
+##### Attachments matching several details
+
+This downloads the attachments whose name contains `invoice`, ignoring case, that are 5 MB or smaller, and that are not inline. The details are joined with `&&`, so an attachment is only downloaded when it matches all of them. Any of the details in the examples above can be combined in the same way.
+
+```csharp
+new Dictionary<string, IEnumerable<string>>()
+{
+    {
+        ($)MessageId,
+        ($)Emails[($)MessageId].Attachments
+            .Where(attachment => attachment.IsDownloadable && attachment.Name != null && attachment.Name.Contains("invoice", StringComparison.OrdinalIgnoreCase) && attachment.Size <= 5 * 1024 * 1024 && !attachment.IsInline)
+            .Select(attachment => attachment.Id)
+    }
+}
+```
 
 ### Known Limitations
 
@@ -461,3 +747,4 @@ The characters are replaced before the name is compared with the files already i
 [Include Attachment Details]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.IncludeAttachmentDetails" >}}
 [Attachment Type File]: {{< url path="Cortex.Reference.DataTypes.Microsoft365.Outlook.OutlookAttachmentType.File" >}}
 [Download Attachment Using Microsoft 365]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.DownloadAttachment.DownloadAttachmentUsingMicrosoft365.MainDoc" >}}
+[Shared Mailbox Example]: {{< url path="Cortex.Reference.Blocks.Microsoft365.Outlook.GetEmails.GetEmailsUsingMicrosoft365.SharedMailboxExample" >}}

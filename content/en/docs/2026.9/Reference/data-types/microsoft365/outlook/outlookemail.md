@@ -58,7 +58,7 @@ The [EmailAddress][] values the email was sent to.
 | Data Type | [IList][]&lt;[EmailAddress][]&gt; |
 | Is [Advanced][] | `false` |
 | Default Editor | [Expression][] |
-| Default Value | an empty list when the constructor is given `null` |
+| Default Value | [IList][]&lt;[EmailAddress][]&gt; with value `[]` |
 
 ### Cc
 
@@ -69,7 +69,7 @@ The [EmailAddress][] values on the email's Cc.
 | Data Type | [IList][]&lt;[EmailAddress][]&gt; |
 | Is [Advanced][] | `false` |
 | Default Editor | [Expression][] |
-| Default Value | an empty list when the constructor is given `null` |
+| Default Value | [IList][]&lt;[EmailAddress][]&gt; with value `[]` |
 
 ### Bcc
 
@@ -80,7 +80,7 @@ The [EmailAddress][] values on the email's Bcc. Microsoft 365 only records the B
 | Data Type | [IList][]&lt;[EmailAddress][]&gt; |
 | Is [Advanced][] | `false` |
 | Default Editor | [Expression][] |
-| Default Value | an empty list when the constructor is given `null` |
+| Default Value | [IList][]&lt;[EmailAddress][]&gt; with value `[]` |
 
 ### Subject
 
@@ -168,7 +168,7 @@ Metadata about the email's attachments. Populated when attachment details were r
 | Data Type | [IList][]&lt;[OutlookAttachment][]&gt; |
 | Is [Advanced][] | `false` |
 | Default Editor | [Expression][] |
-| Default Value | an empty list when the constructor is given `null` |
+| Default Value | [IList][]&lt;[OutlookAttachment][]&gt; with value `[]` |
 
 ## Remarks
 
@@ -187,6 +187,24 @@ An `OutlookEmail` is normally returned by [Get Emails Using Microsoft 365][]. Th
 | Method | Example | Result | Editor&nbsp;Support | Notes |
 |-|-|-|-|-|
 | Use an `OutlookEmail` constructor | `new OutlookEmail(id: "AAMkAGEmail1", from: new EmailAddress("sender@outlook.com"), to: new List<EmailAddress>(){ new EmailAddress("recipient@outlook.com") }, cc: null, bcc: null, subject: "Invoice", bodyFormat: EmailMessageBodyFormat.Text, body: "Example email body", importance: EmailMessagePriority.Normal, receivedDateTime: new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero), isRead: false, hasAttachments: true, attachments: null)` | `{"Id": "AAMkAGEmail1", "From": {"Name": null, "Address": "sender@outlook.com"}, "To": [{"Name": null, "Address": "recipient@outlook.com"}], "Cc": [], "Bcc": [], "Subject": "Invoice", "BodyFormat": 0, "Body": "Example email body", "Importance": 0, "ReceivedDateTime": "2026-11-17T12:00:00+00:00", "IsRead": false, "HasAttachments": true, "Attachments": []}` | Expression | |
+
+An `OutlookEmail` can also be created using the Literal Editor by filling in the necessary values for the following properties:
+
+| Property | Data Type | Example | Notes |
+|-|-|-|-|
+| `Id` | `String` | `"AAMkAGEmail1"` | [Id][Id Property] defines the immutable identifier of the email. |
+| `From` | `EmailAddress` | Name: `Sender`<br>Address: `sender@outlook.com` | [From][From Property] defines the address the email was sent from. |
+| `To` | `IList<EmailAddress>` | `new List<EmailAddress>(){ new EmailAddress("recipient@outlook.com") }` | [To][] defines the addresses the email was sent to. |
+| `Cc` | `IList<EmailAddress>` | `null` | [Cc][] defines the addresses on the email's Cc. `null` is stored as an empty list. |
+| `Bcc` | `IList<EmailAddress>` | `null` | [Bcc][] defines the addresses on the email's Bcc. `null` is stored as an empty list. |
+| `Subject` | `String` | `"Invoice"` | [Subject][Subject Property] defines the subject of the email. |
+| `BodyFormat` | `Nullable<EmailMessageBodyFormat>` | `Text` | [Body Format][BodyFormat Property] defines the format the body is written in. |
+| `Body` | `String` | `"Example email body"` | [Body][Body Property] defines the body of the email. |
+| `Importance` | `Nullable<EmailMessagePriority>` | `Normal` | [Importance][Importance Property] defines the importance of the email. |
+| `ReceivedDateTime` | `Nullable<DateTimeOffset>` | `new DateTimeOffset(2026, 11, 17, 12, 0, 0, TimeSpan.Zero)` | [Received Date Time][ReceivedDateTime Property] defines the date and time the email was received. |
+| `IsRead` | `Boolean` | `false` | [Is Read][IsRead Property] defines whether the email has been read. |
+| `HasAttachments` | `Boolean` | `true` | [Has Attachments][HasAttachments Property] defines whether the email has one or more attachments. |
+| `Attachments` | `IList<OutlookAttachment>` | `null` | [Attachments][] defines the metadata about the email's attachments. `null` is stored as an empty list. |
 
 ### Convert OutlookEmail to Text
 
@@ -208,11 +226,11 @@ None
 
 ### Related Data Types
 
+- [DateTimeOffset][]
 - [EmailAddress][]
 - [EmailMessageBodyFormat][]
 - [EmailMessagePriority][]
 - [OutlookAttachment][]
-- [DateTimeOffset][]
 
 ### Related Blocks
 
@@ -240,6 +258,14 @@ None
 [Cc]: {{< ref "#cc" >}}
 [Bcc]: {{< ref "#bcc" >}}
 [Attachments]: {{< ref "#attachments" >}}
+[From Property]: {{< ref "#from" >}}
+[Subject Property]: {{< ref "#subject" >}}
+[BodyFormat Property]: {{< ref "#body-format" >}}
+[Body Property]: {{< ref "#body" >}}
+[Importance Property]: {{< ref "#importance" >}}
+[ReceivedDateTime Property]: {{< ref "#received-date-time" >}}
+[IsRead Property]: {{< ref "#is-read" >}}
+[HasAttachments Property]: {{< ref "#has-attachments" >}}
 
 [Input]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.Input" >}}
 [InputOutput]: {{< url path="Cortex.Reference.Concepts.Fundamentals.Blocks.BlockProperties.WhatIsABlockProperty.InputOutput" >}}
