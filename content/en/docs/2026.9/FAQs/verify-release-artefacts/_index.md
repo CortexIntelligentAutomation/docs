@@ -16,7 +16,7 @@ For supply chain verification the artefacts received can be checked against thos
 1. Navigate PowerShell to the folder containing the script, and check that the script is genuine by running the following command and ensuring that it shows `True`:
 
     ```powershell
-    (Get-FileHash -Path .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -Algorithm SHA256).Hash -eq "7C8FEEDF211CC322485E88DEDFE5BF0910E90940B1F3DE23D5195CAD5C1DE682"
+    (Get-FileHash -Path .\Cortex.Innovation.VerifyReleaseArtefactHashes.ps1 -Algorithm SHA256).Hash -eq "5741DF1A0FC3216362ED9EC5827CA00BDBEA6F7F62B369FCC9D768A6521B4F82"
     ```
 
 1. Ensure that the script has not been blocked by the operating system by running the following command:
