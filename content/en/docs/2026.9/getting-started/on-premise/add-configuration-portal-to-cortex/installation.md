@@ -316,8 +316,6 @@ On the Web Application Server:
 These steps are only needed if the {{% ctx %}} Interaction Portal is not already installed.
 {{< /alert >}}
 
-Include the IIS site origin that serves the {{% ctx %}} Configuration Portal, for example `https://cortexwebapp-machine.domain.com`. The CORS origin is the scheme and host on the IIS HTTPS port, without `/ConfigurationPortal`. Port `8722` is the API Gateway listener and is not the browser origin.
-
 {{< alert color="warning" title="Important" >}}
 These steps will need to be repeated on all Application Servers.
 {{< /alert >}}
