@@ -25,7 +25,7 @@ When a browser is open in the Cursor sidebar, Design Mode can be used while maki
 Review the generated code before committing it.
 
 1. Use the agent that created the application, or create a new agent.
-1. Use the `/cortex-portal-code-review` skill.
+1. In the Agent chat, type `/cortex-portal-code-review` and press Enter.
 
 ## Remove a micro-application
 
@@ -34,7 +34,7 @@ Removing an application that has not been committed to Git cannot be restored.
 {{% /alert %}}
 
 1. Use the agent that created the application, or create a new agent.
-1. Use the `/cortex-portal-remove-app` skill.
+1. In the Agent chat, type `/cortex-portal-remove-app` and press Enter.
 
 The skill deletes `apps/microApplications/<id>/` and the staged copy of that application after you confirm.
 
@@ -71,7 +71,7 @@ Compare the full name, including the `CN`, `OU`, and `DC` components. `hasPermis
 
 Onboard User (`apps/microApplications/onboard-user`) is the reference application. To pause a flow for a person:
 
-1. In `/cortex-portal-create-app`, answer yes to whether the application requires Human In The Loop. To add it to an existing application, use `/cortex-portal-develop-app`. The application then includes `./HitlView`.
+1. In the Agent chat, type `/cortex-portal-create-app` and press Enter. When the skill asks whether the application requires Human In The Loop, answer `yes`. To add Human In The Loop to an existing application, type `/cortex-portal-develop-app` in the Agent chat and press Enter. The application then includes `./HitlView`.
 1. When the application starts the process with `invokeFlow`, pass `_ProcessId` and `_ProcessName`. `_ProcessId` is the catalogue id. `_ProcessName` is the catalogue title. Take both from the application manifest so Studio receives the title from the micro-application.
 1. In Studio, keep `_ProcessId` on the parameters of every human step. The UI page names in Studio must match `activeTask.uiPageName` in `./HitlView`.
 1. Approve the catalogue id before a task page can load the application.

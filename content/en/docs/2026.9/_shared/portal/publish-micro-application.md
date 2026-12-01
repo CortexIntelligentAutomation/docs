@@ -2,7 +2,14 @@ Publish a micro-application after it has been implemented under `apps/microAppli
 
 ## Verify
 
-1. In Cursor, use the `/cortex-portal-verify-app` skill, or from the workspace folder run:
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. In the Agent chat, type `/cortex-portal-verify-app` and press Enter, or type the following command into PowerShell:
 
     ```powershell
     pnpm verify
@@ -12,11 +19,18 @@ Publish a micro-application after it has been implemented under `apps/microAppli
 
 ## Publish and approve
 
-1. Use the `/cortex-portal-publish-app` skill.
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. In the Agent chat, type `/cortex-portal-publish-app` and press Enter.
     * When the skill asks to add the application to the local catalogue, answer `yes`.
     * When the skill asks to approve the application, answer `yes`. The application is then listed for signed-in users.
 
-    The same actions can be run from the workspace folder. Replace `<id>` with the application id:
+    The same actions can be run from the workspace folder. Replace `<id>` with the application id. Type the following commands into the same PowerShell window:
 
     ```powershell
     pnpm --filter @cortex/<id> build
@@ -31,7 +45,18 @@ Publish a micro-application after it has been implemented under `apps/microAppli
 
 ## Where the files go
 
-Run `node scripts/portal-workspace-profile.mjs` to list the staging folders for this workspace.
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Type the following command into PowerShell to list the staging folders for this workspace.
+
+    ```powershell
+    node scripts/portal-workspace-profile.mjs
+    ```
 
 | What | Where |
 |------|--------|
@@ -50,7 +75,23 @@ Keep source changes in `apps/microApplications/<id>/`. The staged files and the 
 
 ### After a portal upgrade
 
-Replace the workspace, or take a new SDK drop. Copy only `apps/microApplications/` into the new workspace, run `pnpm install` and `pnpm build`, then verify and publish each application again. Approve the applications again when the new workspace does not already list them as approved.
+Replace the workspace, or take a new SDK drop. Copy only `apps/microApplications/` into the new workspace.
+
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Type the following commands into PowerShell:
+
+    ```powershell
+    pnpm install
+    pnpm build
+    ```
+
+Verify and publish each application again. Approve the applications again when the new workspace does not already list them as approved.
 
 ### Known Limitations
 

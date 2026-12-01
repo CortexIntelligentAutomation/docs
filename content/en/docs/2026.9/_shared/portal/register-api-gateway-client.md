@@ -1,10 +1,10 @@
 The {{% ctx %}} Portal cannot list micro-applications or invoke flows until its client is registered with the {{% ctx %}} API Gateway. Until registration is complete, a signed-in user is sent to `Portal Setup - API Gateway client`. Sign-in stays available. Catalogue and flow calls stay blocked. Only a user with the `Platform.Admin` role can complete the page.
 
-Register the installed portal and each Portal SDK workspace separately. Each one has its own BFF.
+Register the {{% ctx %}} Portal and each Portal SDK workspace separately. Each one has its own BFF.
 
 Complete this after the portal website and its health endpoint have been checked. See [Try it out][].
 
-## Installed portal
+## Register {{% ctx %}} Portal
 
 1. In a browser, open the {{% ctx %}} Portal, for example `https://localhost/portal`.
 1. Sign in with a domain account that has the `Platform.Admin` role. The username `dev` exists only in a Portal SDK workspace.
@@ -12,7 +12,7 @@ Complete this after the portal website and its health endpoint have been checked
 1. On that page, register the portal's client with the {{% ctx %}} API Gateway.
 1. Sign out, then sign in with the domain account that will use the portal. The catalogue is available once registration is complete.
 
-## Portal SDK workspace
+## Register Portal SDK Workspace
 
 1. Start the workspace with `pnpm dev`, as described in [Set up the developer workspace][].
 1. Open `http://localhost:5173` and sign in with username `dev` and password `dev-password`. This account exists only on that workstation, has the `Platform.Admin` role, and never calls the gateway.

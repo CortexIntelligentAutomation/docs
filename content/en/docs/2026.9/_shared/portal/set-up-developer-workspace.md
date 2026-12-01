@@ -2,12 +2,17 @@ Use these steps on a developer workstation after the portal installation has bee
 
 {{< section "/portal/developer-workstation-requirements.md" >}}
 
-Run every command from the folder where the SDK was extracted.
-
 ## Extract the SDK and initialise Git
 
-1. Extract `Cortex Innovation {{< version >}} - Portal SDK.zip` to a folder on the workstation.
-1. If the Git host rejects files larger than 100 MB, track the prebuilt host with Git LFS before the first commit. The workspace commits `eng/bff-host/`, including `Cortex.Portal.Bff.exe` (about 107 MB), so a teammate who clones the repository can run `pnpm dev` without the zip. GitHub is one host that rejects files over 100 MB.
+1. Extract `Cortex Innovation {{< version >}} - Portal SDK.zip` to a folder on the workstation, for example `C:\Install\Cortex Innovation {{< version >}} - Portal SDK`.
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. If the Git host rejects files larger than 100 MB, track the prebuilt host with Git LFS before the first commit. The workspace commits `eng/bff-host/`, including `Cortex.Portal.Bff.exe` (about 107 MB), so a teammate who clones the repository can run `pnpm dev` without the zip. GitHub is one host that rejects files over 100 MB. Type the following commands into PowerShell:
 
     ```powershell
     git lfs install
@@ -15,7 +20,7 @@ Run every command from the folder where the SDK was extracted.
     git add .gitattributes
     ```
 
-1. Initialise the repository and commit the workspace:
+1. Initialise the repository and commit the workspace. Type the following commands into the same PowerShell window:
 
     ```powershell
     git init -b main
@@ -34,7 +39,14 @@ To use a remote repository, follow the instructions from the repository provider
 
 ## Install PNPM and dependencies
 
-1. Install and activate PNPM 11.21.0, then install the workspace dependencies:
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Install and activate PNPM 11.21.0, then install the workspace dependencies. Type the following commands into PowerShell:
 
     ```powershell
     npm install -g corepack
@@ -49,7 +61,19 @@ To use a remote repository, follow the instructions from the repository provider
 
 This Base URL belongs to the workspace. The portal on the Web Application Server receives its Base URL from [Configure {{% ctx %}} Portal Installation Script][].
 
-1. Run `pnpm dev` once, then stop it with Ctrl+C. This creates `eng/bff-host/appsettings.json` from the template.
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Type the following command into PowerShell, then stop it with Ctrl+C. This creates `eng/bff-host/appsettings.json` from the template.
+
+    ```powershell
+    pnpm dev
+    ```
+
 1. Open `eng/bff-host/appsettings.json`.
 1. Set `Cortex > ApiGateway > BaseUrl` to the {{% ctx %}} API Gateway, for example `https://server.domain.com:8722`.
 
@@ -59,7 +83,14 @@ To override the file without editing it, set the `Cortex__ApiGateway__BaseUrl` e
 
 The catalogue lists only applications that have been built and staged. `pnpm dev` does not discover them on its own.
 
-1. Build and stage Calculator and Onboard User:
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Build and stage Calculator and Onboard User. Type the following command into PowerShell:
 
     ```powershell
     pnpm build
@@ -69,7 +100,14 @@ The catalogue lists only applications that have been built and staged. `pnpm dev
 
 ## Start the workspace
 
-1. Start the workspace:
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Start the workspace. Type the following command into PowerShell:
 
     ```powershell
     pnpm dev
@@ -108,14 +146,25 @@ Calculator and Onboard User call flows on the {{% ctx %}} API Gateway. Import an
 1. Confirm that the catalogue lists Calculator and Onboard User.
 1. Open an application by selecting its name.
 
-Calculator is an example. It can be removed later with `/cortex-portal-remove-app`.
+Calculator is an example. It can be removed later. In the Agent chat, type `/cortex-portal-remove-app` and press Enter.
 
 ## What to read in the workspace
 
 1. Open `portal-release.json` and confirm `releaseVersion`, `gitCommit`, and the component versions.
 1. Read `AGENTS.md` and the blueprint pair in `docs/ai/`.
 1. See `docs/testing.md` for the verify commands.
-1. Run `node scripts/portal-workspace-profile.mjs` to list the BFF content root and the staging paths.
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
+    ```
+
+1. Type the following command into PowerShell to list the BFF content root and the staging paths.
+
+    ```powershell
+    node scripts/portal-workspace-profile.mjs
+    ```
 
 Creating, changing, and removing micro-applications is covered in [Develop micro-applications][].
 

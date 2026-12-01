@@ -410,7 +410,7 @@
                 PublishMicroApplication = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application"
                 PublishMicroApplicationUpgrade = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application#after-a-portal-upgrade"
                 RegisterApiGatewayClient = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client"
-                RegisterApiGatewayClientSdk = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client#portal-sdk-workspace"
+                RegisterApiGatewayClientSdk = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client#register-portal-sdk-workspace"
                 Requirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements"
                 SetUpDeveloperWorkspace = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace"
                 TryItOut = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/try-it-out"
