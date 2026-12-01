@@ -26,6 +26,7 @@
 
 .PARAMETER Release
     The name of the delivery folder, e.g. 2026.9 for a release, or 2025.3.26111-HotFix.26461 for a hotfix or patch.
+    Upper and lower case are treated the same.
 
 .PARAMETER HashFile
     The path to the SHA256.txt delivered with the files.
@@ -127,7 +128,8 @@ $keyFingerprint = -join ($sha256.ComputeHash($publicKey.Modulus) | ForEach-Objec
 $sha256.Dispose()
 
 if ($PSCmdlet.ParameterSetName -eq 'Online') {
-    $hashSource = "$HashBaseUrl/$Release/SHA256.txt"
+    # The published folder names are lower case, so any casing of the release name finds them.
+    $hashSource = "$HashBaseUrl/$($Release.ToLowerInvariant())/SHA256.txt"
 
     # Windows PowerShell 5.1 does not use TLS 1.2 by default, which GitHub requires.
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
