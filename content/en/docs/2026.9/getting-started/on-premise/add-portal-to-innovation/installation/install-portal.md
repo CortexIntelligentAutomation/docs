@@ -74,6 +74,7 @@ This guide describes how to install the {{% ctx %}} Portal on the Web Applicatio
 
 1. Run the PowerShell command to install the {{% ctx %}} Portal.
 1. If `ImportCertificate` is set to $true, and the file is of type `.pfx`, a prompt will appear for the certificate password. This should be entered, and then hit `Enter`.
+1. A prompt may appear to set a password for the `Local Portal Admin User`. The default user name is `PortalAdmin`.
 1. A prompt will appear to enter the password for the user specified to run the {{% ctx %}} Portal application pool. This should be entered, and then hit `Enter`.
 1. Check that there have been no errors in the script; these would appear in red in the console.
 

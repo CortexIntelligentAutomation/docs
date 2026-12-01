@@ -7,10 +7,10 @@ Complete this after the portal website and its health endpoint have been checked
 ## Register {{% ctx %}} Portal
 
 1. In a browser, open the {{% ctx %}} Portal, for example `https://localhost/portal`.
-1. Sign in with a domain account that has the `Platform.Admin` role. The username `dev` exists only in a Portal SDK workspace.
+1. Sign in with the `Local Portal Admin` account.
 1. The portal opens `Portal Setup - API Gateway client`. The address is `/api-gateway-client` on the portal, for example `https://localhost/portal/api-gateway-client`. If `ApplicationName` is not `portal`, use the name configured in [Configure {{% ctx %}} Portal Installation Script][] in both addresses.
 1. On that page, register the portal's client with the {{% ctx %}} API Gateway.
-1. Sign out, then sign in with the domain account that will use the portal. The catalogue is available once registration is complete.
+1. The catalogue is available once the registration is complete.
 
 ## Register Portal SDK Workspace
 
