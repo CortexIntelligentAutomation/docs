@@ -46,4 +46,4 @@ Revert the platform files. The skills are expected to change `apps/microApplicat
 [Prepare the reference flows]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PrepareReferenceFlows" >}}
 [Publish a micro-application]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PublishMicroApplication" >}}
 [Register the API Gateway client]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.RegisterApiGatewayClient" >}}
-[Set up the developer workspace]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace" >}}
+[Set up the developer workspace]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" >}}
