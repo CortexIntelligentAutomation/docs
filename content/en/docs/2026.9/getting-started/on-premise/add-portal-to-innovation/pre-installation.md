@@ -12,13 +12,14 @@ This guide describes how to perform the steps required before starting the insta
 ## Make Installation Artefacts Available
 
 1. Copy the following artefacts to a folder on the server:
-   * Portal Application Server Scripts.zip
-   * Cortex Innovation 2026.9 - Portal.zip
-1. Extract the `Portal Application Server Scripts.zip` file to a folder with the same name.
-1. Extract the `Cortex Innovation 2026.9 - Portal.zip` file to a folder with the same name.
+   * Cortex Innovation {{< version >}} - Portal Application Server Scripts.zip
+   * Cortex Innovation {{< version >}} - Portal package.zip
+1. Extract the `Cortex Innovation {{< version >}} - Portal Application Server Scripts.zip` file to a folder with the same name.
+1. Extract the `Cortex Innovation {{< version >}} - Portal package.zip` file to a folder with the same name.
 
 {{% alert title="Note" %}}
-`Cortex Innovation {{< version >}} - Portal SDK.zip` is for micro-application development on a workstation. It is not copied to the Web Application Server. The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace" title="Set up the developer workspace" >}}.
+`Cortex Innovation {{< version >}} - Portal SDK.zip` is for micro-application development on a workstation. It is not copied to the Web Application Server. The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace" title="Set up the developer workspace" >}}.  
+`Cortex Innovation 2026.9 - Portal Studio packages.zip` contains the flows required by the example applications. It is not copied to the Web Application Server.  The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace" title="Set up the developer workspace" >}}.  
 {{% /alert %}}
 
 ## Install the .NET 10 Hosting Bundle
@@ -37,13 +38,6 @@ To install the .NET 10 Hosting Bundle:
 1. Download the [.NET 10 Hosting Bundle][NET 10 Hosting Bundle] installer.
 1. Double-click on the installer file to run it.
 1. Follow the wizard to complete the installation.
-1. When the installer finishes, open Windows PowerShell as an administrator and run:
-
-    ```powershell
-    iisreset
-    ```
-
-    `iisreset` loads the ASP.NET Core Module that the hosting bundle registers with IIS.
 
 ## Next Steps?
 

@@ -13,24 +13,15 @@ The requirements for an installation of the {{% ctx %}} Portal (as described in 
 The {{% ctx %}} Portal must be installed on the Web Application Server where {{% ctx %}} Gateway is installed. For any other installation scenario, please contact {{< ahref path="Cortex.ServicePortal.MainDoc" title="CORTEX Service Portal" >}}.
 {{% /alert %}}
 
-## Server Requirements
-
-The Web Application Server must:
-
-* Have {{% ctx %}} Gateway installed and working.
-* Be able to connect to the {{% ctx %}} API Gateway endpoint configured during installation.
-
 ## Security Requirements
 
 ### Installation User
 
-A domain user with the necessary administrative permissions to log on to the Web Application Server via Remote Desktop and execute PowerShell scripts.
+A domain user which is a member of the Local Administrators group on the server must be available to run the installation scripts. This is a prerequisite of Microsoft Service Fabric, which is the platform that CORTEX is built upon.
 
 ## Micro-application development
 
 The server requirements above apply to the Web Application Server. Developing micro-applications uses a separate workstation.
-
-{{< section "/portal/developer-workstation-requirements.md" >}}
 
 Follow [Set up the developer workspace][] after the installation has been tested and the installed portal's API Gateway client has been registered.
 
