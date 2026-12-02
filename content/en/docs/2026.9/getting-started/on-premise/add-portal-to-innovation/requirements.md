@@ -13,11 +13,47 @@ The requirements for an installation of the {{% ctx %}} Portal (as described in 
 The {{% ctx %}} Portal must be installed on the Web Application Server where {{% ctx %}} Gateway is installed. For any other installation scenario, please contact {{< ahref path="Cortex.ServicePortal.MainDoc" title="CORTEX Service Portal" >}}.
 {{% /alert %}}
 
+## Hardware Requirements
+
+## Software Requirements
+
+## Domain Requirements
+
+## Active Directory Requirements
+
+## DNS Requirements
+
+## Licensing Requirements
+
+## Web Browser Requirements
+
+Portal supports the latest versions of the following browsers:
+
+* Chrome
+* Edge
+* Firefox
+
+## Filesystem Requirements
+
+## Service Requirements
+
 ## Security Requirements
 
 ### Installation User
 
-A domain user which is a member of the Local Administrators group on the server must be available to run the installation scripts. This is a prerequisite of Microsoft Service Fabric, which is the platform that CORTEX is built upon.
+A domain user which is a member of the Local Administrators group on the server must be available to run the installation scripts.
+
+### IIS Application Pool User
+
+### Antivirus Exclusions
+
+### Port Requirements
+
+### Certificate Requirements
+
+### TLS Requirements
+
+### Encryption Requirements
 
 ## Micro-application development
 
