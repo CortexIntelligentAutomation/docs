@@ -35,7 +35,7 @@ To find whether the .NET 10 Hosting Bundle is installed:
 
 To install the .NET 10 Hosting Bundle:
 
-1. Download the [.NET 10 Hosting Bundle][NET 10 Hosting Bundle] installer.
+1. Download the [.NET 10 Hosting Bundle][NET 10 Hosting Bundle] installer by clicking `Hosting Bundle` under the `ASP.NET Core Runtime 10.X.X` section.
 1. Double-click on the installer file to run it.
 1. Follow the wizard to complete the installation.
 

@@ -119,8 +119,16 @@ The catalogue lists only applications that have been built and staged. `pnpm dev
 
 The workspace has its own BFF, so register it here as well.
 
-1. Sign in with username `dev` and password `dev-password`. This account exists only on this workstation, has the `Platform.Admin` role, and never calls the gateway.
-1. Complete [API Gateway client setup for the SDK][Register the API Gateway client for the SDK] at `http://localhost:5173/api-gateway-client`.
+1. Sign in with username `dev` and password `dev-password`. This account exists only on this workstation, has the `Platform.Admin` role.
+1. Open `http://localhost:5173/api-gateway-client` and register the workspace client with the {{% ctx %}} API Gateway as follows:
+    | Name                              | Description                                                                                                                                                                                                                             |
+    |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | `API Gateway basic auth username` | Configure this value with a username that can be used to make HTTPS requests to the API Gateway Service using Basic Authentication. This username will be used by {{% ctx %}} Portal for all HTTPS requests to the API Gateway Service. |
+    | `API Gateway basic auth password` | Configure this value with the password for the username specified for `PI Gateway basic auth username`.                                                                                                                                 |
+    | `Credential kind`                 | Select between `Client secret` and `Client certificate`.                                                                                                                                                                                |
+    | `Client secret`                   | If `Credential Kind` is `Client secret`, configure this value with a secret. Store it for future use.                                                                                                                                   |
+    | `Client certificate (PEM)`        | If `Credential Kind` is `Client certificate`, configure this value with the client certificate.                                                                                                                                         |
+    | `Private key (PEM)`               | If `Credential Kind` is `Client certificate`, configure this value with the private key.                                                                                                                                                |
 
 Until that setup is complete, this workspace blocks the catalogue and flows.
 
