@@ -2,7 +2,8 @@ Use these checks when a micro-application does not build, load, or call a flow.
 
 ## ESLint reports `no-direct-http` or `no-direct-primereact`
 
-Call the portal through `@platform/sdk`, and build the UI with `@platform/ui-kit`. See [Develop micro-applications][].
+Call the portal through `@platform/sdk`, and build the UI with `@platform/ui-kit`.  
+To resolve the issue, use the `/cortex-portal-develop-app`, providing the error.
 
 ## ESLint reports `no-native-form-controls`
 
@@ -20,21 +21,19 @@ The application manifest does not match the portal that is running. This is expe
 
 The catalogue address for the application must be `/apps/<id>/remoteEntry.js`. The portal may append a `?v=` query string. In the browser network tab, confirm that `remoteEntry.js` is requested from that path and that the response is successful.
 
-## A published micro-application still shows the previous version
-
-Reload the portal with the browser Reload command. The catalogue returns a cache-busted `remoteEntry.js` address.
-
 ## `invokeFlow` returns Problem Details
 
-Either API Gateway client setup is incomplete, or the flow is not imported and published on the gateway. Check [API Gateway client setup][Register the API Gateway client] and [Prepare the reference flows][] when the failure is from Calculator or Onboard User. For an application you have added, confirm that its package is published and that the signed-in user is allowed to invoke the flow.
+Either API Gateway client setup is incomplete, or the studio package is not configured properly on {{% ctx %}} Gateway.  
+Check [API Gateway client setup][Register the API Gateway client] and [Prepare the reference flows][] when the failure is from Calculator or Onboard User.  
+For an application you have added, confirm that its package is published and that the signed-in user is allowed to invoke the flow.
 
 ## The application is missing from the catalogue
 
-The application has not been staged, it is not approved, or `pnpm dev` was not restarted after staging. See [Publish a micro-application][]. `pnpm build` keeps existing approval flags. Staging with `--apps` and without `--approve` leaves the application unapproved, so the catalogue omits it.
+The application has not been staged, it is not approved, or `pnpm dev` was not restarted after staging. See [Publish a micro-application][]. `pnpm build` keeps existing approval flags.
 
 ## Git rejects `Cortex.Portal.Bff.exe` on push
 
-The prebuilt host executable is about 107 MB. Hosts such as GitHub reject files over 100 MB unless they are tracked with Git LFS. See [Set up the developer workspace][].
+The prebuilt host executable is about 107 MB. Hosts such as GitHub reject files over 100 MB unless they are tracked with Git LFS.
 
 ## An agent changed files outside the micro-application
 
@@ -46,4 +45,3 @@ Revert the platform files. The skills are expected to change `apps/microApplicat
 [Prepare the reference flows]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PrepareReferenceFlows" >}}
 [Publish a micro-application]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PublishMicroApplication" >}}
 [Register the API Gateway client]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.RegisterApiGatewayClient" >}}
-[Set up the developer workspace]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" >}}
