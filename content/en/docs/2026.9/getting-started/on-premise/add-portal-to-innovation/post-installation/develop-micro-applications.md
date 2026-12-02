@@ -7,7 +7,7 @@ weight: 40
 
 # {{% param title %}}
 
-After the [developer workspace][Set up the developer workspace] is set up, create and change micro-applications in Cursor. The workspace file `docs/client-developer-guide.md` is the contract for SDK methods and manifests. The rules below are the ones that keep an application inside that contract.
+After the [developer workspace][Set up the developer workspace] is set up, create and change micro-applications in Cursor.
 
 ## Create a micro-application
 
@@ -16,7 +16,9 @@ After the [developer workspace][Set up the developer workspace] is set up, creat
 ## Change a micro-application
 
 1. Use the agent that created the application, or create a new agent.
-1. Describe the change to make.
+1. In the Agent chat, type `/cortex-portal-develop-app` and press `Enter`.
+
+The skill guides you through the steps required to make changes to a micro-application.
 
 When a browser is open in the Cursor sidebar, Design Mode can be used while making the change.
 
@@ -25,7 +27,7 @@ When a browser is open in the Cursor sidebar, Design Mode can be used while maki
 Review the generated code before committing it.
 
 1. Use the agent that created the application, or create a new agent.
-1. In the Agent chat, type `/cortex-portal-code-review` and press Enter.
+1. In the Agent chat, type `/cortex-portal-code-review` and press `Enter`.
 
 ## Remove a micro-application
 
@@ -34,7 +36,7 @@ Removing an application that has not been committed to Git cannot be restored.
 {{% /alert %}}
 
 1. Use the agent that created the application, or create a new agent.
-1. In the Agent chat, type `/cortex-portal-remove-app` and press Enter.
+1. In the Agent chat, type `/cortex-portal-remove-app` and press `Enter`.
 
 The skill deletes `apps/microApplications/<id>/` and the staged copy of that application after you confirm.
 
