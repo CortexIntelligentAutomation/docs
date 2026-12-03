@@ -166,6 +166,12 @@
         [Cortex.Faqs.ChangeLoggingLevels]
             [Cortex.Faqs.ChangeLoggingLevels.FlowLogging]
                 MainDoc = "/docs/faqs/change-logging-levels/change-flow-logging/"
+        [Cortex.Faqs.ConfigurePortal]
+            MainDoc = "/docs/faqs/configure-portal/"
+            CreateMicroApplication = "/docs/faqs/configure-portal/create-micro-application"
+            PublishMicroApplication = "/docs/faqs/configure-portal/publish-micro-application"
+            RegisterApiGatewayClient = "/docs/faqs/configure-portal/register-api-gateway-client"
+            SetUpPortalSdk = "/docs/faqs/configure-portal/set-up-portal-sdk"
     [Cortex.GettingStarted]
         MainDoc = "/docs/getting-started/"
         [Cortex.GettingStarted.OnPremise]
@@ -192,6 +198,7 @@
                     AssignCertificateFriendlyNameNew2 = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/installation/install-web-application-server/prerequisites/#assign-certificate-friendly-name"
                     CertificateRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/prerequisites#certificate-requirements"
                     CertificateRequirementsNew = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#certificate-requirements"
+                    WebApplicationServerCertificateRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#web-application-server"
                     ConfigureCodeAnalyser = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/post-installation/configure-code-analyser"
                     ConfigureCortexGatewayInstallationScriptNew = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/install-web-application-server/perform-gateway-installation/#configure-cortex-gateway-installation-script"
                     ConfigureCortexGatewayInstallationScriptNew2 = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/installation/install-web-application-server/perform-gateway-installation/#configure-cortex-gateway-installation-script"
@@ -225,6 +232,20 @@
                     PreInstallation = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/pre-installation"
                     Prerequisites = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/prerequisites"
                     Requirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements"
+                    HardwareRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#hardware-requirements"
+                    SoftwareRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#software-requirements"
+                    DomainRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#domain-requirements"
+                    ActiveDirectoryRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#active-directory-requirements"
+                    DnsRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#dns-requirements"
+                    LicensingRequirementsNew = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#licensing-requirements"
+                    FilesystemRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#filesystem-requirements"
+                    ServiceRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#service-requirements"
+                    SecurityRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#security-requirements"
+                    InstallationUser = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#installation-user"
+                    IisApplicationPoolUser = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#iis-application-pool-user"
+                    PortRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#port-requirements"
+                    TlsRequirements = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#tls-requirements"
+                    EncryptionRequirementsNew2 = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/requirements#encryption-requirements"
                     SetupGateway = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/setup-gateway"
                     SetupGatewayNew = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/installation/setup-gateway"
                     TryItOut = "/docs/getting-started/on-premise/install-innovation-only/multiple-server-with-ha/try-it-out"
@@ -243,6 +264,7 @@
                     AssignCertificateFriendlyNameNew = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/installation/install-web-application-server/#assign-certificate-friendly-name"
                     CertificateRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/prerequisites#certificate-requirements"
                     CertificateRequirementsNew = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#certificate-requirements"
+                    WebApplicationServerCertificateRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#web-application-server"
                     ConfigureCodeAnalyser = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/post-installation/configure-code-analyser"
                     ConfigureCortexGatewayInstallationScript = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/install-web-application-server/#configure-cortex-gateway-installation-script"
                     ConfigureCortexGatewayInstallationScriptNew = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/installation/install-web-application-server/#configure-cortex-gateway-installation-script"
@@ -267,6 +289,20 @@
                     PreInstallation = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/pre-installation"
                     Prerequisites = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/prerequisites"
                     Requirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements"
+                    HardwareRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#hardware-requirements"
+                    SoftwareRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#software-requirements"
+                    DomainRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#domain-requirements"
+                    ActiveDirectoryRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#active-directory-requirements"
+                    DnsRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#dns-requirements"
+                    LicensingRequirementsNew = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#licensing-requirements"
+                    FilesystemRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#filesystem-requirements"
+                    ServiceRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#service-requirements"
+                    SecurityRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#security-requirements"
+                    InstallationUser = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#installation-user"
+                    IisApplicationPoolUser = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#iis-application-pool-user"
+                    PortRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#port-requirements"
+                    TlsRequirements = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#tls-requirements"
+                    EncryptionRequirementsNew2 = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/requirements#encryption-requirements"
                     SetupGateway = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/setup-gateway"
                     SetupGatewayNew = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/installation/setup-gateway"
                     TryItOut = "/docs/getting-started/on-premise/install-innovation-only/single-server-without-ha/try-it-out"
@@ -420,6 +456,27 @@
                     TroubleshootingModelNotOnGPU = "/docs/getting-started/on-premise/add-flow-documentation-to-cortex/advanced/troubleshooting/#the-model-is-not-loaded-on-to-the-gpu"
                     TroubleshootingInferenceUnavailable = "/docs/getting-started/on-premise/add-flow-documentation-to-cortex/advanced/troubleshooting/#a-job-fails-with-the-reason-inferenceunavailable"
                     ScheduleDocumentationGeneration = "/docs/getting-started/on-premise/add-flow-documentation-to-cortex/advanced/schedule-documentation-generation"
+            [Cortex.GettingStarted.OnPremise.AddPortalToInnovation]
+                MainDoc = "/docs/getting-started/on-premise/add-portal-to-innovation/"
+                Architecture = "/docs/getting-started/on-premise/add-portal-to-innovation/architecture"
+                ConfigurePortalInstallationScript = "/docs/getting-started/on-premise/add-portal-to-innovation/installation/install-portal#configure-cortex-portal-installation-script"
+                Installation = "/docs/getting-started/on-premise/add-portal-to-innovation/installation"
+                InstallPortal = "/docs/getting-started/on-premise/add-portal-to-innovation/installation/install-portal"
+                DevelopMicroApplications = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/develop-micro-applications"
+                PostInstallation = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation"
+                PreInstallation = "/docs/getting-started/on-premise/add-portal-to-innovation/pre-installation"
+                PrepareReferenceFlows = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace#prepare-the-reference-flows"
+                PublishMicroApplication = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application"
+                PublishMicroApplicationUpgrade = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application#after-a-portal-upgrade"
+                RegisterApiGatewayClient = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client"
+                RegisterApiGatewayClientSdk = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client#register-portal-sdk-workspace"
+                Requirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements"
+                PortalRequirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements/portal"
+                DeveloperWorkstationRequirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements/developer-workstation"
+                TryItOut = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/try-it-out"
+                [Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace]
+                    MainDoc = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace"
+                    InstallPnpmAndDependencies = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#install-pnpm-and-dependencies"
             [Cortex.GettingStarted.OnPremise.AddConfigurationPortalToCortex]
                 MainDoc = "/docs/getting-started/on-premise/add-configuration-portal-to-cortex/"
                 PreInstallation = "/docs/getting-started/on-premise/add-configuration-portal-to-cortex/pre-installation"
@@ -2873,6 +2930,8 @@
                 [Cortex.Reference.Messages.Validation.Errors]
                     MainDoc = "/docs/reference/messages/validation/errors/"
         [Cortex.Reference.Troubleshooting]
+            [Cortex.Reference.Troubleshooting.CortexPortal]
+                MainDoc = "/docs/reference/troubleshooting/cortex-portal/"
             [Cortex.Reference.Troubleshooting.Installation]
                 TroubleshootingDuringInstallation = "/docs/reference/troubleshooting/installation#ts-during-installation"
                 TroubleshootingNoInnovation = "/docs/reference/troubleshooting/installation#ts-no-innovation"
@@ -3121,6 +3180,9 @@
     [Google.Authentication]
         [Google.Authentication.LessSecureApps]
             MainDoc = "https://support.google.com/accounts/answer/6010255"
+[Git]
+    [Git.Install]
+        Windows = "https://git-scm.com/install/windows"
 [GitHub]
     [GitHub.Cortex]
         [GitHub.Cortex.Observability]
@@ -3193,6 +3255,8 @@
             [Grafana.SelfManaged.Downloads.Promtail]
                 [Grafana.SelfManaged.Downloads.Promtail.3_0_0]
                     PromtailInstallZip = "https://github.com/grafana/loki/releases/download/v3.0.0/promtail-windows-amd64.exe.zip"
+[Grok]
+    Pricing = "https://grok.com/pricing"
 [IETF]
     [IETF.Email]
         RFC5321 = "https://www.ietf.org/rfc/rfc5321.txt"
@@ -3530,6 +3594,8 @@
             LogonTypes = "https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types"
             NamingConventions = "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/naming-conventions-for-computer-domain-site-ou"
 [MSDotNet]
+    [MSDotNet.DotNet10]
+        HostingBundle = "https://dotnet.microsoft.com/en-us/download/dotnet/10.0"
     [MSDotNet.Framework472]
         MainDoc = "https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472"
 [MSDownload]
@@ -3549,6 +3615,10 @@
 [MSSupport]
     [MSSupport.Troubleshooting]
         DynamicPorts = "https://support.microsoft.com/kb/929851"
+[NodeJs]
+    v24 = "https://nodejs.org/en/download/archive/v24"
+[Nvm]
+    Download = "https://www.nvmnode.com/guide/download.html"
 [OpenAI]
     MainDoc = "https://openai.com/"
     ApiKey = "https://platform.openai.com/"
