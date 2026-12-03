@@ -43,7 +43,7 @@ No additional licensing requirements are needed beyond those required for the We
 
 ## Web Browser Requirements
 
-Gateway supports the latest versions of the following browsers:
+Portal supports the latest versions of the following browsers:
 
 * Chrome
 * Edge

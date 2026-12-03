@@ -19,7 +19,7 @@ This guide describes how to perform the steps required before starting the insta
 
 {{% alert title="Note" %}}
 `Cortex Innovation {{< version >}} - Portal SDK.zip` is for micro-application development on a workstation. It is not copied to the Web Application Server. The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.<br>  
-`Cortex Innovation 2026.9 - Portal Studio packages.zip` contains the flows required by the example applications. It is not copied to the Web Application Server.  The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.  
+`Cortex Innovation {{< version >}} - Portal Studio packages.zip` contains the flows required by the example applications. It is not copied to the Web Application Server.  The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.  
 {{% /alert %}}
 
 ## Install the .NET 10 Hosting Bundle

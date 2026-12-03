@@ -13,13 +13,13 @@ Use these steps on a developer workstation after the portal installation has bee
     ```
 
 {{% alert title="Important" color="warning" %}}
-If Grok Build (nee Cursor) was started previous to this step, please close all instance of Grok Build (nee Cursor), and open it again.
+If [Grok Build][] (nee Cursor) was started previous to this step, please close all instance of [Grok Build][] (nee Cursor), and open it again.
 {{% /alert %}}
 
-## Initialise Grok Build (nee Cursor) workspace
+## Initialise [Grok Build][] (nee Cursor) workspace
 
 1. Extract `Cortex Innovation {{< version >}} - Portal SDK.zip` to a folder on the workstation, for example `C:\Install\Cortex Innovation {{< version >}} - Portal SDK`.
-1. Open Grok Build (nee Cursor)
+1. Open [Grok Build][] (nee Cursor)
 1. Within the repositories side menu:
     1. Click on the add repository icon
     1. Select `Use Existing...` > `Open Folder`
@@ -38,7 +38,7 @@ If Grok Build (nee Cursor) was started previous to this step, please close all i
 
 ## Configure the BFF host
 
-Within Grok Build (nee Cursor), on the previoulsy set up workspace:
+Within [Grok Build][] (nee Cursor), on the previoulsy set up workspace:
 1. Open a new `Terminal` using the `+` button, select `Terminal` then:
     1. Run the following command to start up the dev environment:
         ```powershell
@@ -58,7 +58,7 @@ Within Grok Build (nee Cursor), on the previoulsy set up workspace:
 The catalogue lists only applications that have been built and staged.  
 This is usually done for newly created application, but the demo catalogue can be initialised by performing the following steps:
 
-Within Grok Build (nee Cursor), on the previoulsy set up workspace:
+Within [Grok Build][] (nee Cursor), on the previoulsy set up workspace:
 1. Open a `Terminal` using the `+` button, select `Terminal` then:
 1. Run the following command to start up the dev environment:
     ```powershell
@@ -69,7 +69,7 @@ This builds `apps/microApplications/calculator` and `apps/microApplications/onbo
 
 ## Start the workspace
 
-Within Grok Build (nee Cursor), on the previoulsy set up workspace:
+Within [Grok Build][] (nee Cursor), on the previoulsy set up workspace:
 
 1. Open a `Terminal` using the `+` button, select `Terminal` then:
     1. Run the following command to start up the dev environment:
@@ -131,6 +131,7 @@ To be able to try them, two packages must be configured:
 
 Creating, changing, and removing micro-applications is covered in [Develop micro-applications][].
 
+[Grok Build]: {{< url path="Grok.Pricing" >}}
 [Configure {{% ctx %}} Portal Installation Script]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.ConfigurePortalInstallationScript" >}}
 [Create a package]: {{< url path="Cortex.Tutorials.Administration.PackageManagement.CreatePackage" >}}
 [Develop micro-applications]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.DevelopMicroApplications" >}}

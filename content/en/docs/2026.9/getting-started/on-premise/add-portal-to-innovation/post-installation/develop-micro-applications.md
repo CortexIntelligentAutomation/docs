@@ -20,7 +20,7 @@ After the [developer workspace][Set up the developer workspace] is set up, creat
 
 The skill guides you through the steps required to make changes to a micro-application.
 
-When a browser is open in the Grok Build (nee Cursor) sidebar, Design Mode can be used while making the change.
+When a browser is open in the [Grok Build][] (nee Cursor) sidebar, Design Mode can be used while making the change.
 
 ## Review the code
 
@@ -50,6 +50,7 @@ The skill deletes `apps/microApplications/<id>/` and the staged copy of that app
 
 1. [Publish a micro-application][]
 
+[Grok Build]: {{< url path="Grok.Pricing" >}}
 [CORTEX Service Portal]: {{< url path="Cortex.ServicePortal.MainDoc" >}}
 [Publish a micro-application]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PublishMicroApplication" >}}
 [Set up the developer workspace]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" >}}
