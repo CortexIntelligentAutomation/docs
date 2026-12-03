@@ -123,29 +123,11 @@ To be able to try them, two packages must be configured:
 
 ## Open the reference applications
 
-1. Sign out and sign in with a domain account, or stay signed in as `dev`.
+1. Sign in with a domain account, or the local admin user.
 1. Confirm that the catalogue lists Calculator and Onboard User.
 1. Open an application by selecting its name.
 
-Calculator is an example. It can be removed later. In the Agent chat, type `/cortex-portal-remove-app` and press Enter.
-
-## What to read in the workspace
-
-1. Open `portal-release.json` and confirm `releaseVersion`, `gitCommit`, and the component versions.
-1. Read `AGENTS.md` and the blueprint pair in `docs/ai/`.
-1. See `docs/testing.md` for the verify commands.
-1. Open a Windows PowerShell (x64) window as administrator.
-1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
-
-    ```powershell
-    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
-    ```
-
-1. Type the following command into PowerShell to list the BFF content root and the staging paths.
-
-    ```powershell
-    node scripts/portal-workspace-profile.mjs
-    ```
+`Calculator` and `Onboard User` are examples. They can be removed later, but it is recommended to keep them in your local workspace as reference applications.
 
 Creating, changing, and removing micro-applications is covered in [Develop micro-applications][].
 

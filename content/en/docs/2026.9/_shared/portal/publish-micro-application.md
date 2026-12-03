@@ -2,68 +2,25 @@ Publish a micro-application after it has been implemented under `apps/microAppli
 
 ## Verify
 
-1. Open a Windows PowerShell (x64) window as administrator.
-1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
+Within `Cursor`, on the previoulsy set up workspace:
+1. Create an agent for that repository by clicking the `+` button.
+1. In the Agent chat, type `/cortex-portal-verify-app` and press Enter.
 
-    ```powershell
-    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
-    ```
+The skill verifies the application, then guides you through the steps required to add a micro-application to the apps catalogue, and approve it locally.
 
-1. In the Agent chat, type `/cortex-portal-verify-app` and press Enter, or type the following command into PowerShell:
+{{% alert title="Note" %}}
+The publish and approve steps can also be done using the `/cortex-portal-publish-app` skill.
+{{% / alert %}}
 
-    ```powershell
-    pnpm verify
-    ```
-
-    `pnpm verify` includes `pnpm build`.
-
-## Publish and approve
-
-1. Open a Windows PowerShell (x64) window as administrator.
-1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
-
-    ```powershell
-    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
-    ```
-
-1. In the Agent chat, type `/cortex-portal-publish-app` and press Enter.
-    * When the skill asks to add the application to the local catalogue, answer `yes`.
-    * When the skill asks to approve the application, answer `yes`. The application is then listed for signed-in users.
-
-    The same actions can be run from the workspace folder. Replace `<id>` with the application id. Type the following commands into the same PowerShell window:
-
-    ```powershell
-    pnpm --filter @cortex/<id> build
-    node scripts/stage-micro-applications.mjs --apps <id>
-    node scripts/stage-micro-applications.mjs --apps <id> --approve
-    ```
-
-    `pnpm build` refreshes every built application and keeps the approval flags that are already set. Staging with `--apps` and without `--approve` leaves that application unapproved, so the catalogue omits it until it is approved.
-
-1. If `pnpm dev` is already running, restart it so the BFF reloads the registry and the `/data` files.
-1. In the browser, reload the portal. A normal reload is enough. The catalogue returns a cache-busted address for `remoteEntry.js`.
 
 ## Where the files go
 
-1. Open a Windows PowerShell (x64) window as administrator.
-1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
-
-    ```powershell
-    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
-    ```
-
-1. Type the following command into PowerShell to list the staging folders for this workspace.
-
-    ```powershell
-    node scripts/portal-workspace-profile.mjs
-    ```
-
-| What | Where |
-|------|--------|
-| Source you edit | `apps/microApplications/<id>/` |
-| Staged build | Each BFF apps folder for that id, including `remoteEntry.js` and `application.manifest.json` |
-| Approval registry | `approved-micro-applications.json` under each BFF data folder. This file is not served as static files. |
-| Browser address | `/apps/<id>/remoteEntry.js` on the portal origin |
+| What              | Where                                                                                        |
+|-------------------|----------------------------------------------------------------------------------------------|
+| Source you edit   | `/apps/microApplications/<id>/`                                                              |
+| Staged build      | Each BFF apps folder for that id, including `remoteEntry.js` and `application.manifest.json` |
+| Approval registry | `approved-micro-applications.json` under each BFF data folder.                               |
+| Browser address   | `/apps/<id>/remoteEntry.js` on the portal origin                                             |
 
 Keep source changes in `apps/microApplications/<id>/`. The staged files and the approval registry are outputs of build, publish, and approve.
 
@@ -77,21 +34,13 @@ Keep source changes in `apps/microApplications/<id>/`. The staged files and the 
 
 Replace the workspace, or take a new SDK drop. Copy only `apps/microApplications/` into the new workspace.
 
-1. Open a Windows PowerShell (x64) window as administrator.
-1. Navigate PowerShell to inside the extracted folder using the following command, modifying the path as necessary:
-
-    ```powershell
-    cd "C:\Install\Cortex Innovation {{< version >}} - Portal SDK"
-    ```
-
-1. Type the following commands into PowerShell:
-
-    ```powershell
-    pnpm install
-    pnpm build
-    ```
-
-Verify and publish each application again. Approve the applications again when the new workspace does not already list them as approved.
+Within `Cursor`, on the previoulsy set up workspace:
+1. Open a new `Terminal` using the `+` button, select `Terminal` then:
+    1. Run the following command:
+        ```powershell
+        pnpm install
+        pnpm build
+        ```
 
 ### Known Limitations
 
