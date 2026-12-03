@@ -7,7 +7,7 @@ weight: 40
 
 # {{% param title %}}
 
-After the [developer workspace][Set up the developer workspace] is set up, create and change micro-applications in Cursor. The workspace file `docs/client-developer-guide.md` is the contract for SDK methods and manifests. The rules below are the ones that keep an application inside that contract.
+After the [developer workspace][Set up the developer workspace] is set up, create and change micro-applications in Grok Build (nee Cursor). The workspace file `docs/client-developer-guide.md` is the contract for SDK methods and manifests. The rules below are the ones that keep an application inside that contract.
 
 ## Create a micro-application
 
@@ -18,7 +18,7 @@ After the [developer workspace][Set up the developer workspace] is set up, creat
 1. Use the agent that created the application, or create a new agent.
 1. Describe the change to make.
 
-When a browser is open in the Cursor sidebar, Design Mode can be used while making the change.
+When a browser is open in the Grok Build (nee Cursor) sidebar, Design Mode can be used while making the change.
 
 ## Review the code
 

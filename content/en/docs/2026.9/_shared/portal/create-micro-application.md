@@ -1,4 +1,4 @@
-Open the Portal SDK workspace in Cursor.
+Open the Portal SDK workspace in Grok Build (nee Cursor).
 
 1. Create an agent for that repository.
 1. In the Agent chat, type `/cortex-portal-create-app` and press Enter.

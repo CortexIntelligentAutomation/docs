@@ -11,9 +11,9 @@ Complete this after the portal website and its health endpoint have been checked
 
 ## Register {{% ctx %}} Portal
 
-1. In a browser, open the {{% ctx %}} Portal, for example `https://localhost/portal`.
+1. In a browser, open the {{% ctx %}} Portal, for example `https://localhost/portal`. If `ApplicationName` is not `portal`, use the name configured in [Configure {{% ctx %}} Portal Installation Script][].
 1. Sign in with the `Local Portal Admin` account.
-1. The portal opens `Portal Setup - API Gateway client`. The address is `/api-gateway-client` on the portal, for example `https://localhost/portal/api-gateway-client`. If `ApplicationName` is not `portal`, use the name configured in [Configure {{% ctx %}} Portal Installation Script][] in both addresses.
+1. The portal opens the `Portal Setup - API Gateway client` page.
 1. On that page, register the portal's client with the {{% ctx %}} API Gateway as follows:
     | Name                              | Description                                                                                                                                                                                                                             |
     |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -23,7 +23,7 @@ Complete this after the portal website and its health endpoint have been checked
     | `Client secret`                   | If `Credential Kind` is `Client secret`, configure this value with a secret. Store it for future use.                                                                                                                                   |
     | `Client certificate (PEM)`        | If `Credential Kind` is `Client certificate`, configure this value with the client certificate.                                                                                                                                         |
     | `Private key (PEM)`               | If `Credential Kind` is `Client certificate`, configure this value with the private key.                                                                                                                                                |
-1. Click on the `Register API Gateway client button`, then click the `Go to home` button.
+1. Click on the `Register API Gateway client` button, then click the `Go to home` button.
 1. The {{% ctx %}} Portal home page should display.
 
 [Configure {{% ctx %}} Portal Installation Script]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.ConfigurePortalInstallationScript" >}}

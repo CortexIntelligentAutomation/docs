@@ -1,7 +1,7 @@
 ---
 title: "Create a Micro-application"
 linkTitle: "Create a Micro-application"
-description: "Instructions on how to create a {{% ctx %}} Portal micro-application in Cursor."
+description: "Instructions on how to create a {{% ctx %}} Portal micro-application in Grok Build (nee Cursor)."
 weight: 30
 ---
 
