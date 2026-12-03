@@ -7,7 +7,7 @@ To resolve the issue, use the `/cortex-portal-develop-app`, providing the error.
 
 ## ESLint reports `no-native-form-controls`
 
-Replace the HTML control with a ui-kit control. When the ui-kit has no control for that case, contact [{{% ctx %}} Service Portal][CORTEX Service Portal] and ask for a ui-kit extension. Keep the micro-application on `@platform/ui-kit`.
+Replace the HTML control with a ui-kit control. When the ui-kit has no control for that case, contact [{{% ctx %}} Service Portal][{{% ctx %}} Service Portal] and ask for a ui-kit extension. Keep the micro-application on `@platform/ui-kit`.
 
 ## API calls return 401
 
@@ -37,10 +37,10 @@ The prebuilt host executable is about 107 MB. Hosts such as GitHub reject files 
 
 ## An agent changed files outside the micro-application
 
-Revert the platform files. The skills are expected to change `apps/microApplications/` and, in some cases, `pnpm-lock.yaml`. Contact [{{% ctx %}} Service Portal][CORTEX Service Portal] and include the prompt and the list of files the agent changed. See [Develop micro-applications][].
+Revert the platform files. The skills are expected to change `apps/microApplications/` and, in some cases, `pnpm-lock.yaml`. Contact [{{% ctx %}} Service Portal][{{% ctx %}} Service Portal] and include the prompt and the list of files the agent changed. See [Develop micro-applications][].
 
 [After a portal upgrade]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PublishMicroApplicationUpgrade" >}}
-[CORTEX Service Portal]: {{< url path="Cortex.ServicePortal.MainDoc" >}}
+[{{% ctx %}} Service Portal]: {{< url path="Cortex.ServicePortal.MainDoc" >}}
 [Develop micro-applications]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.DevelopMicroApplications" >}}
 [Prepare the reference flows]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PrepareReferenceFlows" >}}
 [Publish a micro-application]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PublishMicroApplication" >}}
