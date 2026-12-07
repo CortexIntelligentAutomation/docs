@@ -1,4 +1,8 @@
-Use these steps on a developer workstation after the portal installation has been tested and the installed portal's API Gateway client has been registered. See [Try it out][] and [Register the API Gateway client][]. These steps do not change the portal on the Web Application Server.
+Use these steps on a developer workstation after the portal installation has been tested and the installed portal's API Gateway client has been registered. See [Try it out][] and [Register the API Gateway client][]. 
+
+{{% alert title="Note" %}}
+These steps do not change the {{% ctx %}} Portal on the Web Application Server.
+{{% /alert %}}
 
 Please ensure that the [Developer Workstation Requirements][] have been read and met before taking these steps.
 
