@@ -477,6 +477,7 @@
                 [Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace]
                     MainDoc = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace"
                     InstallPnpmAndDependencies = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#install-pnpm-and-dependencies"
+                    StartWorkspace = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#start-the-workspace"
             [Cortex.GettingStarted.OnPremise.AddConfigurationPortalToCortex]
                 MainDoc = "/docs/getting-started/on-premise/add-configuration-portal-to-cortex/"
                 PreInstallation = "/docs/getting-started/on-premise/add-configuration-portal-to-cortex/pre-installation"
