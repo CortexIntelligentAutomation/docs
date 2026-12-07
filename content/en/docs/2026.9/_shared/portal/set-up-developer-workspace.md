@@ -1,6 +1,26 @@
 Use these steps on a developer workstation after the portal installation has been tested and the installed portal's API Gateway client has been registered. See [Try it out][] and [Register the API Gateway client][]. These steps do not change the portal on the Web Application Server.
 
-{{< section "/portal/developer-workstation-requirements.md" >}}
+Please ensure that the [Developer Workstation Requirements][] have been read and met before taking these steps.
+
+## Make Artefacts Available
+
+1. Copy the following artefacts to a folder on the workstation, e.g. `C:\Install`:
+    * Cortex Innovation {{< version >}} - Portal SDK.zip
+    * Cortex Innovation {{< version >}} - Portal Studio packages.zip
+1. Open a Windows PowerShell (x64) window.
+1. Navigate PowerShell to inside the folder containing the artefacts using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install"
+    ```
+
+1. Ensure that the artefacts have not been blocked by the operating system by running the following command:
+
+    ```powershell
+    Unblock-File -Path ".\Cortex Innovation {{< version >}} - Portal SDK.zip", ".\Cortex Innovation {{< version >}} - Portal Studio packages.zip"
+    ```
+
+1. Extract each file to a folder with the same name in the same folder, e.g. extract `Cortex Innovation {{< version >}} - Portal SDK.zip` to `C:\Install\Cortex Innovation {{< version >}} - Portal SDK`.
 
 ## Setup local admin user
 
@@ -18,7 +38,6 @@ If [Grok Build][] (nee Cursor) was started previous to this step, please close a
 
 ## Initialise [Grok Build][] (nee Cursor) workspace
 
-1. Extract `Cortex Innovation {{< version >}} - Portal SDK.zip` to a folder on the workstation, for example `C:\Install\Cortex Innovation {{< version >}} - Portal SDK`.
 1. Open [Grok Build][] (nee Cursor)
 1. Within the repositories side menu:
     1. Click on the add repository icon
@@ -88,18 +107,18 @@ Within [Grok Build][] (nee Cursor), on the previoulsy set up workspace:
 
 ## Sign in and register the API Gateway client
 
-The local development environment needs the 
+The local development environment needs its own API Gateway client registration, separate from the installed {{% ctx %}} Portal.
 
 1. Sign in with the previously configured local admin user.
 1. Open `http://localhost:5173/api-gateway-client` and register the workspace client with the {{% ctx %}} API Gateway as follows:
-    | Name                              | Description                                                                                                                                                                                                                             |
-    |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | `API Gateway basic auth username` | Configure this value with a username that can be used to make HTTPS requests to the API Gateway Service using Basic Authentication. This username will be used by {{% ctx %}} Portal for all HTTPS requests to the API Gateway Service. |
-    | `API Gateway basic auth password` | Configure this value with the password for the username specified for `PI Gateway basic auth username`.                                                                                                                                 |
-    | `Credential kind`                 | Select between `Client secret` and `Client certificate`.                                                                                                                                                                                |
-    | `Client secret`                   | If `Credential Kind` is `Client secret`, configure this value with a secret. Store it for future use.                                                                                                                                   |
-    | `Client certificate (PEM)`        | If `Credential Kind` is `Client certificate`, configure this value with the client certificate.                                                                                                                                         |
-    | `Private key (PEM)`               | If `Credential Kind` is `Client certificate`, configure this value with the private key.                                                                                                                                                |
+    | Name                              | Description |
+    |-----------------------------------|-------------|
+    | `API Gateway basic auth username` | The {{% ctx %}} API Gateway Basic Auth user, i.e. the value used for `ServiceFabricApiGatewayBasicAuthUsername` when installing {{% ctx %}} Gateway. See the {{% ctx %}} Gateway installation script configuration for a [single server without HA][Gateway Single Server] or [multiple servers with HA][Gateway Multiple Server] for the value specified. |
+    | `API Gateway basic auth password` | The password for the user specified in `API Gateway basic auth username`, in plain text (not {{% ctx %}} Encrypted). |
+    | `Credential kind`                 | The type of credential the workspace uses to authenticate as the API Gateway client. Select `Client secret` or `Client certificate`. |
+    | `Client secret`                   | If `Credential kind` is `Client secret`, enter a secret of your choice, in plain text (not {{% ctx %}} Encrypted). Store it securely for future use. |
+    | `Client certificate (PEM)`        | If `Credential kind` is `Client certificate`, configure this value with the client certificate. |
+    | `Private key (PEM)`               | If `Credential kind` is `Client certificate`, configure this value with the private key. |
 
 ## Prepare the reference flows
 
@@ -135,6 +154,9 @@ Creating, changing, and removing micro-applications is covered in [Develop micro
 [Configure {{% ctx %}} Portal Installation Script]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.ConfigurePortalInstallationScript" >}}
 [Create a package]: {{< url path="Cortex.Tutorials.Administration.PackageManagement.CreatePackage" >}}
 [Develop micro-applications]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.DevelopMicroApplications" >}}
+[Developer Workstation Requirements]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.DeveloperWorkstationRequirements" >}}
+[Gateway Multiple Server]: {{< url path="Cortex.GettingStarted.OnPremise.InstallInnovationOnly.MultipleServerWithHA.ConfigureCortexGatewayInstallationScriptNew2" >}}
+[Gateway Single Server]: {{< url path="Cortex.GettingStarted.OnPremise.InstallInnovationOnly.SingleServerWithoutHA.ConfigureCortexGatewayInstallationScriptNew" >}}
 [Import individual flows]: {{< url path="Cortex.Tutorials.Administration.StudioImport.ImportIndividualFlows" >}}
 [Manage flow access]: {{< url path="Cortex.Tutorials.Administration.StudioAuthorisation.ManageFlowAccess" >}}
 [Publish a package version]: {{< url path="Cortex.Tutorials.Administration.PackageManagement.PublishPackage" >}}

@@ -9,11 +9,44 @@ weight: 10
 
 This guide describes how to try out a new {{% ctx %}} Portal installation to make sure it is working. Please ensure that [Install Portal][] has been completed before taking these steps.
 
-## Test access to {{% ctx %}} Portal
+In the URLs below, if `ApplicationName` is not `portal`, use the name configured in [Configure {{% ctx %}} Portal Installation Script][].
 
-1. In a browser, open the {{% ctx %}} Portal website, for example `https://localhost/portal`, and wait for the page to load. If `ApplicationName` is not `portal`, use the name configured in [Configure {{% ctx %}} Portal Installation Script][] in both URLs.
-1. Confirm `https://localhost/portal/api/v1/health` returns successfully. 
-1. Confirm the sign-in page is displayed. Users of the installed portal sign in with domain credentials. 
+## Check the {{% ctx %}} Portal is running
+
+1. In a browser, open `https://localhost/portal/api/v1/health`. No sign-in is needed.
+1. Confirm that a response similar to the following is displayed, with `status` set to `ok`:
+
+    ```json
+    {
+      "status": "ok",
+      "components": {
+        "bff": "<version>",
+        ...
+      },
+      "releaseVersion": "<version>",
+      ...
+    }
+    ```
+
+    This confirms that the {{% ctx %}} Portal is running in IIS, and shows the versions of its components. It does not check the connection to the {{% ctx %}} API Gateway.
+
+1. In a browser, open `https://localhost/portal/api/v1/host-config`. No sign-in is needed.
+1. Confirm that `apiGatewayClientSetupRequired` is `true`. This is expected until the API Gateway client has been registered.
+
+## Test sign-in to the {{% ctx %}} Portal
+
+1. In a browser, open the {{% ctx %}} Portal website, for example `https://localhost/portal`, and wait for the sign-in page to load.
+1. Sign in with the local admin user, using the `LocalAdminUsername` and the password set during installation.
+1. Confirm that the `Portal Setup - API Gateway client` page is displayed. This page is completed in [Register the API Gateway client][].
+
+{{% alert title="Note" %}}
+Users can sign in to the {{% ctx %}} Portal in two ways:
+
+* Local admin users, created during installation, are checked by the {{% ctx %}} Portal. They are the only users given the `Platform.Admin` role, which is needed to register the API Gateway client.
+* Any other username is checked by the {{% ctx %}} API Gateway, so any domain user that the {{% ctx %}} API Gateway accepts can sign in. There is no separate list of allowed users in the {{% ctx %}} Portal.
+
+Until the API Gateway client has been registered, every user who signs in is sent to the `Portal Setup - API Gateway client` page. Users without the `Platform.Admin` role see a message that an administrator must finish the setup.
+{{% /alert %}}
 
 ## Next Steps?
 
