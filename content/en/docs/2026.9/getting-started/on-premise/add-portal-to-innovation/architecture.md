@@ -13,11 +13,11 @@ weight: 10
 
 ## Components
 
-| Component                                      | Purpose                                                                                                                                                  | Server&nbsp;Role                  |
-|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|
-| {{% ctx %}} Portal                             | Web portal for hosting micro applications developed using the [Portal SDK][Set up the developer workspace].                                              | Web Application Server  |
-| [{{% ctx %}} Gateway][Gateway Guide]           | Web portal for creating automation solutions and managing their full life-cycle, including design, development, testing, deployment, monitoring, maintenance and ultimately end-of-life.<br><br>The portal is added to this site. When `ImportCertificate` is `$false`, the portal uses the certificate already assigned to the site. | Web Application Server <br><br>Existing CORTEX installation |
-| [{{% ctx %}} API Gateway][API Gateway Service] | {{< section "/architecture/components/purpose/api-gateway-service.md" >}}                                                                                | Application Server <br><br>Existing {{% ctx %}} installation |
+| Component                                      | Purpose                                                                                                                                                                                                                                                                            | Server&nbsp;Role                                                 |
+|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| {{% ctx %}} Portal                             | Web portal for hosting micro applications developed using the [Portal SDK][Set up the developer workspace].                                                                                                                                                                        | Web Application Server                                           |
+| [{{% ctx %}} Gateway][Gateway Guide]           | Web portal for creating automation solutions and managing their full life-cycle, including design, development, testing, deployment, monitoring, maintenance and ultimately end-of-life.<br><br>The portal is added to this site, and uses the certificate already assigned to it. | Web Application Server <br><br>Existing {{% ctx %}} installation |
+| [{{% ctx %}} API Gateway][API Gateway Service] | {{< section "/architecture/components/purpose/api-gateway-service.md" >}}                                                                                                                                                                                                          | Application Server <br><br>Existing {{% ctx %}} installation     |
 
 ## Recommended Architecture
 
@@ -33,10 +33,10 @@ This guide currently only describes how to add the {{% ctx %}} Portal to an exis
 
 The portal uses the {{% ctx %}} API Gateway for sign-in and for invoking flows:
 
-* Sign-in. The {{% ctx %}} API Gateway checks the user's domain credentials, and the browser receives an encrypted session cookie.
+* Sign-in. Domain users are checked by the {{% ctx %}} API Gateway. The local admin user, created during installation, is checked by the portal itself. In both cases, the browser receives an encrypted session cookie.
 * Flows. The portal invokes flows on target packages. {{% ctx %}} API Gateway credentials stay on the portal server.
 
-The [API Gateway client setup][Register the API Gateway client] must be completed before being able to use the CORTEX Portal and will be completed as part of the Post-Installation steps.
+The [API Gateway client setup][Register the API Gateway client] must be completed before the {{% ctx %}} Portal can be used. It is completed as part of the Post-Installation steps.
 
 ## Next Steps?
 

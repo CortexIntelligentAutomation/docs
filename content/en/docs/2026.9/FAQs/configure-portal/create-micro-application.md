@@ -7,7 +7,7 @@ weight: 30
 
 # {{% param title %}}
 
-After the [developer workspace][Set up the developer workspace] is set up:
+Please ensure that the [developer workspace][Set up the developer workspace] has been set up before taking these steps.
 
 {{< section "/portal/create-micro-application.md" >}}
 

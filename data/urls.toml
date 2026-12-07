@@ -469,14 +469,14 @@
                 PublishMicroApplication = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application"
                 PublishMicroApplicationUpgrade = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/publish-micro-application#after-a-portal-upgrade"
                 RegisterApiGatewayClient = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client"
-                RegisterApiGatewayClientSdk = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/register-api-gateway-client#register-portal-sdk-workspace"
                 Requirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements"
                 PortalRequirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements/portal"
                 DeveloperWorkstationRequirements = "/docs/getting-started/on-premise/add-portal-to-innovation/requirements/developer-workstation"
                 TryItOut = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/try-it-out"
                 [Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace]
                     MainDoc = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace"
-                    InstallPnpmAndDependencies = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#install-pnpm-and-dependencies"
+                    InstallPnpmAndDependencies = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#initialise-the-workspace"
+                    RegisterApiGatewayClient = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#sign-in-and-register-the-api-gateway-client"
                     StartWorkspace = "/docs/getting-started/on-premise/add-portal-to-innovation/post-installation/set-up-developer-workspace/#start-the-workspace"
             [Cortex.GettingStarted.OnPremise.AddConfigurationPortalToCortex]
                 MainDoc = "/docs/getting-started/on-premise/add-configuration-portal-to-cortex/"

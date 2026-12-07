@@ -20,10 +20,10 @@ The client credential is stored {{% ctx %}} Encrypted on the Web Application Ser
 1. On that page, register the portal's client with the {{% ctx %}} API Gateway as follows:
     | Name                              | Description |
     |-----------------------------------|-------------|
-    | `API Gateway basic auth username` | The {{% ctx %}} API Gateway Basic Auth user, i.e. the value used for `ServiceFabricApiGatewayBasicAuthUsername` when installing {{% ctx %}} Gateway. See the {{% ctx %}} Gateway installation script configuration for a [single server without HA][Gateway Single Server] or [multiple servers with HA][Gateway Multiple Server] for the value specified.<br /><br />This username will be used by {{% ctx %}} Portal for all HTTPS requests to the API Gateway Service. |
+    | `API Gateway basic auth username` | The {{% ctx %}} API Gateway Basic Auth user, i.e. the value used for `ServiceFabricApiGatewayBasicAuthUsername` when installing {{% ctx %}} Gateway. See the {{% ctx %}} Gateway installation script configuration for a [single server without HA][Gateway Single Server] or [multiple servers with HA][Gateway Multiple Server] for the value specified. |
     | `API Gateway basic auth password` | The password for the user specified in `API Gateway basic auth username`, in plain text (not {{% ctx %}} Encrypted). |
     | `Credential kind`                 | The type of credential the {{% ctx %}} Portal uses to authenticate as the API Gateway client. Select `Client secret` or `Client certificate`. |
-    | `Client secret`                   | If `Credential kind` is `Client secret`, enter a secret of your choice, in plain text (not {{% ctx %}} Encrypted). Store it securely for future use. |
+    | `Client secret`                   | If `Credential kind` is `Client secret`, enter a secret of your choice, in plain text (not {{% ctx %}} Encrypted). Store it securely: the same secret is needed to register a developer workspace, or to register the {{% ctx %}} Portal again. |
     | `Client certificate (PEM)`        | If `Credential kind` is `Client certificate`, configure this value with the client certificate. |
     | `Private key (PEM)`               | If `Credential kind` is `Client certificate`, configure this value with the private key. |
 1. Click on the `Register API Gateway client` button, then click the `Go to home` button.

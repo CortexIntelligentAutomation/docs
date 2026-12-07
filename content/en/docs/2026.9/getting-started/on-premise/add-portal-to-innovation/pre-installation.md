@@ -11,15 +11,30 @@ This guide describes how to perform the steps required before starting the insta
 
 ## Make Installation Artefacts Available
 
-1. Copy the following artefacts to a folder on the server:
+1. Copy the following artefacts to a folder on the server, e.g. `C:\Install`:
    * Cortex Innovation {{< version >}} - Portal Application Server Scripts.zip
    * Cortex Innovation {{< version >}} - Portal package.zip
+1. Open a Windows PowerShell (x64) window as administrator.
+1. Navigate PowerShell to inside the folder containing the artefacts using the following command, modifying the path as necessary:
+
+    ```powershell
+    cd "C:\Install"
+    ```
+
+1. Ensure that the artefacts have not been blocked by the operating system by running the following command:
+
+    ```powershell
+    Unblock-File -Path ".\Cortex Innovation {{< version >}} - Portal Application Server Scripts.zip", ".\Cortex Innovation {{< version >}} - Portal package.zip"
+    ```
+
 1. Extract the `Cortex Innovation {{< version >}} - Portal Application Server Scripts.zip` file to a folder with the same name.
 1. Extract the `Cortex Innovation {{< version >}} - Portal package.zip` file to a folder with the same name.
 
 {{% alert title="Note" %}}
-`Cortex Innovation {{< version >}} - Portal SDK.zip` is for micro-application development on a workstation. It is not copied to the Web Application Server. The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.<br>  
-`Cortex Innovation {{< version >}} - Portal Studio packages.zip` contains the flows required by the example applications. It is not copied to the Web Application Server.  The workstation steps are in {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.  
+The following artefacts are not copied to the Web Application Server:
+
+* `Cortex Innovation {{< version >}} - Portal SDK.zip` is for micro-application development on a workstation. See {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" title="Set up the developer workspace" >}}.
+* `Cortex Innovation {{< version >}} - Portal Studio packages.zip` contains the flows used by the example applications. It is copied to the developer workstation, and its flows are imported into {{% ctx %}} Studio. See {{< ahref path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PrepareReferenceFlows" title="Prepare the reference flows" >}}.
 {{% /alert %}}
 
 ## Install the .NET 10 Hosting Bundle

@@ -7,27 +7,29 @@ weight: 20
 
 # {{% param title %}}
 
-Developing micro-applications uses a separate workstation and will be required for all Developer Workstations.
+Micro-applications are developed on a separate workstation, not on the Web Application Server. These requirements apply to every workstation used to develop micro-applications.
 
 {{% alert title="Note" %}}These requirements do not apply to the Web Application Server.{{% /alert %}}
 
 ## Hardware Requirements
 
-| Workstation&nbsp;role | CPU&nbsp;cores&nbsp;(>&nbsp;2GHz) | RAM&nbsp;(GB) | Disk&nbsp;(GB) |
-| ---------------- | ------------------- | -------- | ---- |
+| Workstation&nbsp;role                                                                                  | CPU&nbsp;cores&nbsp;(>&nbsp;2GHz)         | RAM&nbsp;(GB)                                   | Disk&nbsp;(GB)                                                                                      |
+|--------------------------------------------------------------------------------------------------------|-------------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------------|
 | Portal&nbsp;SDK developer<br>*[Grok Build][] (nee Cursor) Agents + Debug {{% ctx %}} Portal + Browser* | 8+&nbsp;*Recommended*<br>4&nbsp;*Minimum* | 32+&nbsp;*Recommended*[^1]<br>16&nbsp;*Minimum* | 150+&nbsp;*Recommended*<br>100&nbsp;*Minimum*<br>30+&nbsp;free&nbsp;on&nbsp;installation&nbsp;drive |
 
-[^1]: 32 GB is recommended if you run Grok Build Agents, and debugging the CORTEX Portal at the same time.
+[^1]: 32 GB is recommended if Grok Build Agents are run while debugging the {{% ctx %}} Portal at the same time.
 
 ## Software Requirements
 
-| Workstation&nbsp;role | [Grok Build][]&nbsp;(nee&nbsp;Cursor) | Git | Node.js | PNPM |
-| ---------------- | ---------------- | ---------------- | --- | ------- | ---- |
+| Workstation&nbsp;role                                                                                  | [Grok Build][]&nbsp;(nee&nbsp;Cursor)                                | Git     | Node.js                           | PNPM     |
+|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|---------|-----------------------------------|----------|
 | Portal&nbsp;SDK developer<br>*[Grok Build][] (nee Cursor) Agents + Debug {{% ctx %}} Portal + Browser* | A&nbsp;valid&nbsp;[Grok Build][]&nbsp;(nee&nbsp;Cursor)&nbsp;license | [Git][] | [Node.js 24][]&nbsp;or&nbsp;later | [PNPM][] |
 
-## Domain Requirements
+If [Node.js][Node.js 24] is installed with [nvm][], run `nvm use 24` in the workspace folder.
 
-The workstation must have access to the {{% ctx %}} API Gateway on the installation where the Portal is installed.
+## Network Requirements
+
+The workstation must be able to reach the {{% ctx %}} API Gateway used by the installed {{% ctx %}} Portal.
 
 ## DNS Requirements
 
@@ -53,9 +55,9 @@ It is advisable that the following antivirus exclusions are created on the works
 
 Process Exclusions:
 
-* eng\bff-host\Cortex.Portal.Bff.exe
+* `eng\bff-host\Cortex.Portal.Bff.exe`, in the extracted `Cortex Innovation {{< version >}} - Portal SDK` folder
 
-In the `portal-release.json` file (at the root folder of the SDK when extracted), the executable SHA256 (see `bffEexecutableSha256`) is available to narrow down exclusion to the current version of the exe.
+To limit the exclusion to the current version of the executable, use its SHA-256 hash, given by `bffExecutableSha256` in the `portal-release.json` file at the root of the extracted SDK folder.
 
 ### Port Requirements
 
