@@ -25,7 +25,7 @@ Micro-applications are developed on a separate workstation, not on the Web Appli
 |--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|---------|-----------------------------------|----------|
 | Portal&nbsp;SDK developer<br>*[Grok Build][] (nee Cursor) Agents + Debug {{% ctx %}} Portal + Browser* | A&nbsp;valid&nbsp;[Grok Build][]&nbsp;(nee&nbsp;Cursor)&nbsp;license | [Git][] | [Node.js 24][]&nbsp;or&nbsp;later | [PNPM][] |
 
-If [Node.js][Node.js 24] is installed with [nvm][], run `nvm use 24` in the workspace folder.
+{{% alert title="Note" %}}If {{< ahref path="NodeJs.v24" title="Node.js" >}} is installed with {{< ahref path="Nvm.Download" title="nvm" >}}, run `nvm use 24` in the workspace folder.{{% /alert %}}
 
 ## Network Requirements
 
@@ -57,14 +57,16 @@ Process Exclusions:
 
 * `eng\bff-host\Cortex.Portal.Bff.exe`, in the extracted `Cortex Innovation {{< version >}} - Portal SDK` folder
 
-To limit the exclusion to the current version of the executable, use its SHA-256 hash, given by `bffExecutableSha256` in the `portal-release.json` file at the root of the extracted SDK folder.
+To limit the exclusion to the current version of the executable, use its SHA-256 hash, given by `bffExecutableSha256` in the `portal-release.json` file. 
+
+{{% alert title="Note" %}}`portal-release.json` can be found at the root folder of the extracted SDK.{{% /alert %}}
 
 ### Port Requirements
 
 The {{% ctx %}} Portal SDK requires the following ports to be available:
 
-* 5001 for BFF
-* 5173 for {{% ctx %}} Portal
+* `5001` for BFF
+* `5173` for {{% ctx %}} Portal
 
 ## Next Steps?
 
@@ -75,7 +77,6 @@ The {{% ctx %}} Portal SDK requires the following ports to be available:
 [Single server without HA]: {{< url path="Cortex.GettingStarted.OnPremise.InstallInnovationOnly.SingleServerWithoutHA.DnsRequirements" >}}
 [Grok Build]: {{< url path="Grok.Pricing" >}}
 [Node.js 24]: {{< url path="NodeJs.v24" >}}
-[nvm]: {{< url path="Nvm.Download" >}}
 [PNPM]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.InstallPnpmAndDependencies" >}}
 [Pre-Installation]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.PreInstallation" >}}
 [Set up the developer workspace]: {{< url path="Cortex.GettingStarted.OnPremise.AddPortalToInnovation.SetUpDeveloperWorkspace.MainDoc" >}}

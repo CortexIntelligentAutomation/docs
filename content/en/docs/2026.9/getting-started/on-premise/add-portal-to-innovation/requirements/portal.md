@@ -1,7 +1,7 @@
 ---
 title: "Portal"
 linkTitle: "Portal"
-description: "Information about the requirements required on the Web Application Server for installation of the {{% ctx %}} Portal."
+description: "Information about the requirements on the Web Application Server for installation of the {{% ctx %}} Portal."
 weight: 10
 ---
 
@@ -15,15 +15,19 @@ The {{% ctx %}} Portal must be installed on the Web Application Server where {{%
 
 ## Hardware Requirements
 
-No additional hardware requirements are needed beyond those required for the Web Application Server. See the Web Application Server requirements for a [single server without HA][] or [multiple servers with HA][].
+In addition to the requirements for the Web Application Server, see [single server without HA][] or [multiple servers with HA][], the following following need to be added to the Web Application Server hardware requirements:
+
+| CPU&nbsp;Cores&nbsp;(>&nbsp;2GHz)          | RAM&nbsp;(GB)                              | Disk&nbsp;(GB)                             |
+|--------------------------------------------|--------------------------------------------|--------------------------------------------|
+| +2&nbsp;*Recommended*<br>+1&nbsp;*Minimum* | +2&nbsp;*Recommended*<br>+1&nbsp;*Minimum* | +5&nbsp;*Recommended*<br>+1&nbsp;*Minimum* |
 
 ## Software Requirements
 
 In addition to the requirements for installing the Web Application Server, see [single server without HA][Single server software] or [multiple servers with HA][Multiple server software], the following is also required:
 
-| Server Role              | .Net                                           |
-|--------------------------|------------------------------------------------|
-| Web Application Server  | [.NET 10 Hosting Bundle][NET 10 Hosting Bundle] |
+| Server Role            | .Net                                            |
+|------------------------|-------------------------------------------------|
+| Web Application Server | [.NET 10 Hosting Bundle][NET 10 Hosting Bundle] |
 
 ## Domain Requirements
 

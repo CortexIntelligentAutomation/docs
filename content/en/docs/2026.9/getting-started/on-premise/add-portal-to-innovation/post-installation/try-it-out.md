@@ -42,8 +42,8 @@ In the URLs below, if `ApplicationName` is not `portal`, use the name configured
 {{% alert title="Note" %}}
 Users can sign in to the {{% ctx %}} Portal in two ways:
 
-* Local admin users, created during installation, are checked by the {{% ctx %}} Portal. They are the only users given the `Platform.Admin` role, which is needed to register the API Gateway client.
-* Any other username is checked by the {{% ctx %}} API Gateway, so any domain user that the {{% ctx %}} API Gateway accepts can sign in. There is no separate list of allowed users in the {{% ctx %}} Portal.
+* `LocalAdminUsername` user, created during installation, is checked by the {{% ctx %}} Portal. It is currently the only user given the `Platform.Admin` role, which is needed to register the API Gateway client.
+* `Domain` users are checked by the {{% ctx %}} API Gateway against the LDAP server configured when the Application Server was installed (see {{< ahref path="Cortex.GettingStarted.OnPremise.InstallInnovationOnly.SingleServerWithoutHA.ConfigureInstallationScriptNew" title="single server without HA" >}} or {{< ahref path="Cortex.GettingStarted.OnPremise.InstallInnovationOnly.MultipleServerWithHA.ConfigureInstallationScriptNew" title="multiple servers with HA" >}}). Currently, any domain user that the {{% ctx %}} API Gateway accepts can sign in; there is no separate list of allowed users in the {{% ctx %}} Portal.
 
 Until the API Gateway client has been registered, every user who signs in is sent to the `Portal Setup - API Gateway client` page. Users without the `Platform.Admin` role see a message that an administrator must finish the setup.
 {{% /alert %}}

@@ -46,7 +46,9 @@ To find whether the .NET 10 Hosting Bundle is installed:
 1. On the Start menu, choose `Run`.
 1. In the open box, enter `appwiz.cpl`.
 1. In Programs and Features, look for an entry whose name starts with `Microsoft .NET 10` and includes `Windows Server Hosting`.
-1. If that entry is present, the .NET 10 Hosting Bundle is installed and no further steps need to be taken. If it is not installed, continue with the following steps to install it.
+1. If that entry is present, the .NET 10 Hosting Bundle is installed and no further steps need to be taken.
+
+{{% alert title="Note" %}}If it is not installed, continue with the following steps to install it.{{% /alert %}}
 
 To install the .NET 10 Hosting Bundle:
 
