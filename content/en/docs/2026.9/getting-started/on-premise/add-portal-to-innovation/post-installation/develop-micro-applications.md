@@ -7,9 +7,11 @@ weight: 40
 
 # {{% param title %}}
 
-A micro-application is a small web application that users open from the apps catalogue in the {{% ctx %}} Portal.
+A micro-application is a web application that users open from the apps catalogue in the {{% ctx %}} Portal.
 
-Micro-applications are created and changed by chatting with an agent in [Grok Build][] (nee Cursor). The {{% ctx %}} Portal SDK includes skills that guide the agent: they ask the questions needed, write the code, check it, and publish it. There is no need to run commands in a terminal.
+Micro-applications are created and changed using skills used by an agent in [Grok Build][] (nee Cursor).  
+  
+The {{% ctx %}} Portal SDK includes skills that guide the agent: they ask the questions needed, write the code, check it, and publish it. There is no need to run commands in a terminal.
 
 Please ensure that the [developer workspace][Set up the developer workspace] has been set up before taking these steps. To see the micro-application in the {{% ctx %}} Portal while working on it, [start the workspace][Start the workspace].
 
@@ -36,6 +38,13 @@ The following skills are available:
 | `/cortex-portal-code-review`      | Review the changes made before committing them.                       |
 | `/cortex-portal-check-compliance` | Check that the changes keep to the {{% ctx %}} Portal platform rules. |
 | `/cortex-portal-security-review`  | Review changes that affect sign-in, sessions or secrets.              |
+
+The {{% ctx %}} Portal SDK also includes the following skills. They are mainly used by the agent itself and are not needed to follow the steps on this page:
+
+| Skill                      | Use it to                                                                                                                                                                       |
+|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/cortex-portal-tdd-cycle` | Ask the agent to write the tests before the code. Optional: tests are always written, whichever order is used.                                                                  |
+| `/cortex-portal-verify`    | Check the whole workspace (lint, test and build) and report the results, without publishing. To check and publish a micro-application, use `/cortex-portal-verify-app` instead. |
 
 ## Create a Micro-application
 
